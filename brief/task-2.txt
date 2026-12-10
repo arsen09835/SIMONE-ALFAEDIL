@@ -1,0 +1,383 @@
+TASK
+Produce a layout specification using this coordinate blueprint and the original
+Italian copy. Do not rewrite, shorten, reorder, or invent content.
+Do not build a website unless separately instructed.
+
+PRIMARY READING PATH
+Desktop and mobile:
+One persistent left reading edge.
+Headline → explanation → CTA.
+Introduction → supporting photograph.
+Coordination problem → company response → guarantees.
+Service title → description directly underneath.
+Final explanation → CTA directly underneath.
+
+CONTENT IDENTIFIERS
+H/S/P/CTA/N = original hero headline, supporting sentence,
+complete paragraph, button label, and microtext.
+I = “Una casa che ti somiglia.”
+I1/I2 = original introduction paragraphs.
+W = complete original heading beginning “Chiavi in mano a 370°.”
+W1/W2/W3 = original explanatory paragraphs.
+G = “Le Nostre Garanzie”
+G1–G4 = original guarantee title/description pairs.
+T = “Quello che facciamo.”
+S1–S7 = original service title/description pairs.
+F/FP = original final invitation headline and paragraph.
+
+Use all original copy.
+Keep service order and “370°”.
+If original copy is missing, request it instead of generating replacements.
+
+COORDINATE CONVENTION
+All dimensions are pixels.
+Format: (x, y, width, height).
+x is page-relative; y is local to the named section.
+Absolute page y = section origin + local y.
+Text heights are reference line-box slots, not clipping heights.
+
+────────────────────────────────────
+1. TYPOGRAPHIC CALIBRATION
+────────────────────────────────────
+
+Font: Arial, actual weights 400 and 700.
+
+Desktop:
+H: 64/68, weight 700, tracking -0.02em.
+S: 24/32, weight 400.
+Section headings: 44/50, weight 700.
+Guarantee heading: 26/32, weight 700.
+Guarantee titles: 22/28, weight 700.
+Service titles: 24/28, weight 700.
+Descriptions: 18/28, weight 400.
+CTA: 16/20, weight 700.
+Microtext: 15/22, weight 400.
+
+Mobile:
+H: 40/44, weight 700, tracking -0.02em.
+S: 22/30, weight 400.
+Section headings: 30/36, weight 700.
+Guarantee heading: 28/34, weight 700.
+Guarantee titles: 20/26, weight 700.
+Service titles: 21/28, weight 700.
+Descriptions: 18/28, weight 400.
+CTA and microtext unchanged.
+
+Everything is left-aligned.
+Body tracking and word spacing are 0.
+No hyphenation, justification, ellipses, or line clamps.
+Remove automatic paragraph and heading margins.
+
+────────────────────────────────────
+2. DESKTOP FRAME AND SECTION ORIGINS
+────────────────────────────────────
+
+Reference viewport: 1440×900.
+Reading container: x=330, width=780.
+Primary paragraph width: 680.
+No alternating left/right section layouts.
+
+Header: page y=0, height=80.
+Hero: page y=80, height=486.
+Introduction: page y=662, height=574.
+Why/guarantees: page y=1332, height=944.
+Services: page y=2372, height=694.
+Final invitation: page y=3162, height=328.
+
+Header:
+Logo = (120, 28, 160, 24), page coordinates.
+“Servizi” anchor = (1236, 16, 84, 48), page coordinates.
+Not sticky.
+No header CTA competing with the first CTA.
+
+────────────────────────────────────
+3. DESKTOP ELEMENT MAP
+────────────────────────────────────
+
+HERO
+H = (330, 40, 780, 136)
+Force:
+“Ristrutturazioni”
+“chiavi in mano a Firenze”
+
+S = (330, 200, 780, 32)
+P = (330, 256, 680, 84)
+CTA = (330, 368, 264, 52)
+N = (330, 432, 350, 22)
+
+No photograph in the hero.
+Do not introduce an empty image placeholder beside the text.
+The hero’s unused lateral space is intentional.
+
+INTRODUCTION
+I = (330, 0, 780, 50)
+I1 = (330, 78, 680, 84)
+I2 = (330, 182, 680, 112)
+
+Project photograph = (330, 334, 780, 240)
+Use one real completed project.
+No captions or text overlays unless separately supplied.
+Crop to keep the principal architectural subject inside the frame.
+Do not turn this into a slider.
+
+WHY / GUARANTEES
+W = (330, 0, 780, 100)
+Force:
+“Chiavi in mano a 370°.”
+“La cura fa quel giro in più.”
+
+W1 = (330, 128, 680, 28)
+W2 = (330, 176, 680, 56)
+W3 = (330, 252, 680, 112)
+
+Emphasize “un unico interlocutore” inside W3.
+No separate oversized number or statistic.
+
+G = (330, 412, 780, 32)
+
+Guarantee rows:
+Row tops: 468, 580, 692, 832.
+Row heights: 112, 112, 140, 112.
+
+Within each row:
+Title = (330, rowTop+20, 240, 56)
+Description = (602, rowTop+20, 508, descriptionHeight)
+
+Description heights:
+G1: 56
+G2: 56
+G3: 84
+G4: 56
+
+Titles and descriptions align at their first line box.
+Do not vertically center shorter titles against longer descriptions.
+The left title column is an index; the right column is its immediate answer.
+All four descriptions remain visible.
+
+Add a 1px separator at each row’s bottom.
+Do not enclose each guarantee in a separate large card.
+
+SERVICES
+T = (330, 0, 780, 50)
+Accordion starts at local y=82.
+
+Initial row tops:
+S1: 82
+S2: 262
+S3: 334
+S4: 406
+S5: 478
+S6: 550
+S7: 622
+
+Closed trigger height: 72.
+Title = (330, rowTop+22, 728, 28)
+Expansion symbol = (1082, rowTop+26, 20, 20)
+
+Do not add service numbers in this blueprint.
+Title, paragraph, and page copy all start at x=330.
+
+Open description:
+x=330, y=rowTop+72, width=728.
+Reference description heights S1–S7:
+84, 84, 84, 84, 84, 84, 84.
+
+Open row height = 72 + descriptionHeight + 24.
+Initial S1 height=180; all other rows=72.
+A 1px separator sits at each row bottom.
+The entire trigger width is clickable.
+Descriptions are normal, selectable text.
+
+FINAL INVITATION
+F = (330, 0, 780, 100)
+FP = (330, 128, 680, 56)
+CTA = (330, 212, 264, 52)
+
+Do not move this CTA to the right edge.
+The last action must remain on the same reading axis as the first.
+
+────────────────────────────────────
+4. MOBILE FRAME AND SECTION ORIGINS
+────────────────────────────────────
+
+Reference viewport: 390×844.
+Reading container: x=24, width=342.
+
+Header: page y=0, height=64.
+Hero: page y=64, height=538.
+Introduction: page y=650, height=664.
+Why/guarantees: page y=1370, height=1354.
+Services: page y=2780, height=880.
+Final invitation: page y=3724, height=388.
+
+Header:
+Logo = (24, 20, 140, 24), page coordinates.
+“Servizi” anchor = (288, 8, 78, 48), page coordinates.
+No sticky top header or third control.
+
+────────────────────────────────────
+5. MOBILE ELEMENT MAP
+────────────────────────────────────
+
+HERO
+H = (24, 24, 342, 132)
+Force:
+“Ristrutturazioni”
+“chiavi in mano”
+“a Firenze”
+
+S = (24, 176, 342, 60)
+P = (24, 256, 342, 140)
+CTA = (24, 420, 342, 52)
+N = (24, 484, 342, 22)
+
+No image before or immediately after the hero CTA.
+Keep the first screen focused on meaning and action.
+Absolute CTA top=484, bottom=536.
+
+INTRODUCTION
+I = (24, 0, 342, 72)
+I1 = (24, 96, 342, 140)
+I2 = (24, 256, 342, 196)
+Project photograph = (24, 484, 342, 180)
+
+The photograph follows both paragraphs.
+Do not place it between the title and explanation.
+
+WHY / GUARANTEES
+W = (24, 0, 342, 108)
+W1 = (24, 132, 342, 56)
+W2 = (24, 208, 342, 112)
+W3 = (24, 340, 342, 196)
+G = (24, 576, 342, 34)
+
+Guarantee row tops:
+642, 806, 970, 1162.
+Row heights:
+164, 164, 192, 192.
+
+Within each row:
+Title = (24, rowTop+16, 342, 26)
+Description = (24, rowTop+54, 342, descriptionHeight)
+
+Description heights:
+84, 84, 112, 112.
+
+No side-by-side title/description columns on mobile.
+No paragraph indentation.
+No guarantee numbering.
+A 1px separator marks each row bottom.
+
+SERVICES
+T = (24, 0, 342, 36)
+Accordion starts at local y=64.
+
+Initial row tops:
+64, 352, 424, 520, 616, 712, 808.
+
+Closed trigger heights:
+96, 72, 96, 96, 96, 96, 72.
+
+Title:
+x=24, width=294, y=rowTop+20.
+Title height: 56 for two lines, 28 for one line.
+Expansion symbol:
+x=346, width=20, height=20,
+y=rowTop+(triggerHeight−20)/2.
+
+Open description:
+x=24, width=342, y=rowTop+triggerHeight.
+
+Description heights S1–S7:
+168, 168, 140, 168, 196, 168, 168.
+
+Open row height = triggerHeight + descriptionHeight + 24.
+Initial S1 height=288.
+Every service title is readable without opening it.
+
+FINAL INVITATION
+F = (24, 0, 342, 108)
+FP = (24, 132, 342, 84)
+CTA = (24, 240, 342, 52)
+Reserve 96px below the CTA.
+
+────────────────────────────────────
+6. STRUCTURAL DECORATION
+────────────────────────────────────
+
+One repeated entry marker is permitted:
+A horizontal rule, 1px high.
+Desktop: x=330, width=64, local y=-24
+at introduction, why, and services.
+Mobile: x=24, width=40, local y=-20
+at those same sections.
+
+Its purpose is to mark the next reading entry point.
+Do not animate it.
+Do not add a continuous page-length line, arrow network,
+floating shapes, or animated scroll-progress bar.
+
+Keep the photograph static.
+Do not animate paragraph arrival.
+The layout’s repeated left edge provides the direction.
+
+────────────────────────────────────
+7. RESPONSIVE AND INTERACTION CALIBRATION
+────────────────────────────────────
+
+Desktop ≥1024:
+Reading width=780, centered.
+Paragraph width=min(680, readingWidth).
+Keep all text and CTA starts on the same left edge.
+
+Tablet 768–1023:
+Reading width=min(680, viewportWidth−64), centered.
+H=52/56; headings=36/42; body=18/28.
+Guarantees stack title above description.
+Service descriptions remain below their own titles.
+Photograph width matches the reading container; height=220.
+
+Mobile ≤767:
+Reading width=min(430, viewportWidth−48), centered.
+Below 360px, H=36/41.
+Body always remains 18/28.
+Recalculate text height from actual line count.
+Move every downstream block by the resulting height difference.
+Preserve the specified gaps.
+
+Do not artificially reduce the page length by:
+shrinking paragraphs, hiding guarantees,
+making titles one line, or clipping descriptions.
+
+Accordion:
+S1 initially open; six others closed.
+Maximum one open; all may be closed.
+Height transition=240ms.
+Curve=cubic-bezier(0.2,0.8,0.2,1).
+No animation on the initial open state.
+No automatic scrolling to the section top.
+Preserve the clicked header’s screen position if an earlier row closes.
+Enter/Space activation; explicit expanded-state semantics.
+Reduced motion: transition duration 0.
+
+CTA:
+Desktop=264×52; mobile=full reading width×52.
+Label region: x=24,y=16,width=buttonWidth−72,height=20.
+Optional arrow: x=buttonWidth−36,y=20,width=12,height=12.
+Hover: arrow moves 2px over 120ms on hover-capable devices.
+Press: scale 0.985 over 80ms.
+Focus outline: 3px, offset 3px.
+All buttons use the same supplied destination.
+
+Mobile sticky CTA:
+Only visible after the hero CTA exits above the viewport.
+Hidden when the final CTA is visible.
+Bar height=76+bottom safe-area inset.
+At reference viewport with zero inset:
+bar=(0,768,390,76), viewport coordinates.
+button=(24,780,342,52), viewport coordinates.
+Maintain bottom clearance.
+No looping or attention-seeking animation.
+
+No scroll-jacking, autoplay, ambient movement,
+or delayed text appearance.

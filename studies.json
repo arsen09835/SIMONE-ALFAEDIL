@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "task": 1,
+    "prompt": 1,
+    "palette": "calm-light",
+    "paletteLabel": "Calm · Light",
+    "title": "Blue chalk",
+    "layout": "Split composition",
+    "display": "Inter",
+    "body": "Inter"
+  },
+  {
+    "id": 2,
+    "task": 2,
+    "prompt": 2,
+    "palette": "golden-hour",
+    "paletteLabel": "Sanctuary Breath",
+    "title": "Sanctuary dossier",
+    "layout": "One reading axis",
+    "display": "Inter / Raleway",
+    "body": "Noto Sans"
+  },
+  {
+    "id": 3,
+    "task": 1,
+    "prompt": 2,
+    "palette": "calm-dark",
+    "paletteLabel": "Calm · Dark",
+    "title": "Night atelier",
+    "layout": "Split composition",
+    "display": "Raleway",
+    "body": "Noto Sans"
+  },
+  {
+    "id": 4,
+    "task": 2,
+    "prompt": 1,
+    "palette": "trustworthy",
+    "paletteLabel": "Trustworthy",
+    "title": "Cobalt ledger",
+    "layout": "One reading axis",
+    "display": "Inter",
+    "body": "Inter"
+  },
+  {
+    "id": 5,
+    "task": 3,
+    "prompt": 1,
+    "palette": "calm-dark",
+    "paletteLabel": "Calm · Dark",
+    "title": "Constructed type",
+    "layout": "Image-led composition",
+    "display": "Big Shoulders Display / Inter",
+    "body": "Inter"
+  },
+  {
+    "id": 6,
+    "task": 3,
+    "prompt": 2,
+    "palette": "golden-hour",
+    "paletteLabel": "Sanctuary Breath",
+    "title": "Material folio",
+    "layout": "Image-led composition",
+    "display": "Inter / Raleway",
+    "body": "Noto Sans"
+  }
+]

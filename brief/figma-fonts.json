@@ -1,0 +1,579 @@
+[
+  {
+    "id": "6:688",
+    "name": "80 years designing homes",
+    "segments": [
+      {
+        "font": {
+          "family": "Inter",
+          "style": "Thin",
+          "variationSettings": {
+            "wght": 100,
+            "slnt": 0
+          }
+        },
+        "size": 68,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 95.19999694824219
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": "80"
+      },
+      {
+        "font": {
+          "family": "Inter",
+          "style": "Medium",
+          "variationSettings": {
+            "slnt": 0,
+            "wght": 100
+          }
+        },
+        "size": 68,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 95.19999694824219
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": " "
+      },
+      {
+        "font": {
+          "family": "Inter",
+          "style": "Thin",
+          "variationSettings": {
+            "wght": 100,
+            "slnt": 0
+          }
+        },
+        "size": 68,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 95.19999694824219
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": "years"
+      },
+      {
+        "font": {
+          "family": "Inter",
+          "style": "Medium",
+          "variationSettings": {
+            "slnt": 0,
+            "wght": 100
+          }
+        },
+        "size": 68,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 95.19999694824219
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": " "
+      },
+      {
+        "font": {
+          "family": "Inter",
+          "style": "Thin",
+          "variationSettings": {
+            "wght": 100,
+            "slnt": 0
+          }
+        },
+        "size": 68,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 95.19999694824219
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": "designing"
+      },
+      {
+        "font": {
+          "family": "Inter",
+          "style": "Medium",
+          "variationSettings": {
+            "slnt": 0,
+            "wght": 100
+          }
+        },
+        "size": 68,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 95.19999694824219
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": " "
+      },
+      {
+        "font": {
+          "family": "Inter",
+          "style": "Thin",
+          "variationSettings": {
+            "wght": 100,
+            "slnt": 0
+          }
+        },
+        "size": 68,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 95.19999694824219
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": "homes"
+      }
+    ]
+  },
+  {
+    "id": "6:693",
+    "name": "that speak about you",
+    "segments": [
+      {
+        "font": {
+          "family": "Inter",
+          "style": "Thin",
+          "variationSettings": {
+            "wght": 100,
+            "slnt": 0
+          }
+        },
+        "size": 80,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 112
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": "that"
+      },
+      {
+        "font": {
+          "family": "Inter",
+          "style": "Medium",
+          "variationSettings": {
+            "slnt": 0,
+            "wght": 100
+          }
+        },
+        "size": 80,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 112
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": " "
+      },
+      {
+        "font": {
+          "family": "Inter",
+          "style": "Thin",
+          "variationSettings": {
+            "wght": 100,
+            "slnt": 0
+          }
+        },
+        "size": 80,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 112
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": "speak"
+      },
+      {
+        "font": {
+          "family": "Inter",
+          "style": "Medium",
+          "variationSettings": {
+            "slnt": 0,
+            "wght": 100
+          }
+        },
+        "size": 80,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 112
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": " "
+      },
+      {
+        "font": {
+          "family": "Inter",
+          "style": "Thin",
+          "variationSettings": {
+            "wght": 100,
+            "slnt": 0
+          }
+        },
+        "size": 80,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 112
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": "about"
+      },
+      {
+        "font": {
+          "family": "Inter",
+          "style": "Medium",
+          "variationSettings": {
+            "slnt": 0,
+            "wght": 100
+          }
+        },
+        "size": 80,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 112
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": " "
+      },
+      {
+        "font": {
+          "family": "Inter",
+          "style": "Thin",
+          "variationSettings": {
+            "wght": 100,
+            "slnt": 0
+          }
+        },
+        "size": 80,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 112
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": "you"
+      }
+    ]
+  },
+  {
+    "id": "6:937",
+    "name": "At Espacio Home Design we create spaces for people to build their stories. ",
+    "segments": [
+      {
+        "font": {
+          "family": "Inter",
+          "style": "Regular",
+          "variationSettings": {
+            "wght": 400,
+            "slnt": 0
+          }
+        },
+        "size": 14.399999618530273,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20.15999984741211
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": "At Espacio Home Design we create spaces "
+      }
+    ]
+  },
+  {
+    "id": "6:1007",
+    "name": "Kitchens",
+    "segments": [
+      {
+        "font": {
+          "family": "Inter",
+          "style": "Regular",
+          "variationSettings": {
+            "wght": 400,
+            "slnt": 0
+          }
+        },
+        "size": 16,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 22.399999618530273
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": "Kitchens"
+      }
+    ]
+  },
+  {
+    "id": "6:3021",
+    "name": "Plan better, build Together.",
+    "segments": [
+      {
+        "font": {
+          "family": "Big Shoulders Display",
+          "style": "ExtraBold",
+          "variationSettings": {
+            "wght": 800
+          }
+        },
+        "size": 160,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 176
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": "Plan better,\nbuild Together."
+      }
+    ]
+  },
+  {
+    "id": "6:3022",
+    "name": "G Mining Services is a specialized mining consultancy and construction firm",
+    "segments": [
+      {
+        "font": {
+          "family": "Noto Sans",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500,
+            "wdth": 100,
+            "CTGR": 0
+          }
+        },
+        "size": 32,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 41.599998474121094
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": "G Mining Services is a specialized minin"
+      }
+    ]
+  },
+  {
+    "id": "6:3046",
+    "name": "IMPACTFUL STATISTICS",
+    "segments": [
+      {
+        "font": {
+          "family": "Noto Sans",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500,
+            "wdth": 100,
+            "CTGR": 0
+          }
+        },
+        "size": 32,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 41.599998474121094
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": "IMPACTFUL STATISTICS"
+      }
+    ]
+  },
+  {
+    "id": "6:3345",
+    "name": "Contact us today!",
+    "segments": [
+      {
+        "font": {
+          "family": "Big Shoulders Display",
+          "style": "ExtraBold",
+          "variationSettings": {
+            "wght": 800
+          }
+        },
+        "size": 160,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 176
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": "Contact us today!"
+      }
+    ]
+  },
+  {
+    "id": "6:1516",
+    "name": "RIGHT AT HOME",
+    "segments": [
+      {
+        "font": {
+          "family": "Inter",
+          "style": "Bold",
+          "variationSettings": {
+            "wght": 700,
+            "slnt": 0
+          }
+        },
+        "size": 13.899999618530273,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 30
+        },
+        "tracking": {
+          "unit": "PIXELS",
+          "value": 3
+        },
+        "sample": "RIGHT AT HOME"
+      }
+    ]
+  },
+  {
+    "id": "6:1521",
+    "name": "We build houses designed with more of what you need (like natural light) an",
+    "segments": [
+      {
+        "font": {
+          "family": "Inter",
+          "style": "Regular",
+          "variationSettings": {
+            "wght": 400,
+            "slnt": 0
+          }
+        },
+        "size": 40,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 48
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": "We build houses designed with more of wh"
+      }
+    ]
+  },
+  {
+    "id": "6:1899",
+    "name": "Building houses that feel like home - by design.",
+    "segments": [
+      {
+        "font": {
+          "family": "Inter",
+          "style": "Regular",
+          "variationSettings": {
+            "wght": 400,
+            "slnt": 0
+          }
+        },
+        "size": 69,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 88
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": "Building houses that\nfeel like home - by"
+      }
+    ]
+  },
+  {
+    "id": "6:1667",
+    "name": "\"We can’t get over the amazing work this team at Inland does! Just finished",
+    "segments": [
+      {
+        "font": {
+          "family": "Inter",
+          "style": "Regular",
+          "variationSettings": {
+            "wght": 400,
+            "slnt": 0
+          }
+        },
+        "size": 30,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 36
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": "\"We can’t get over the amazing work this"
+      }
+    ]
+  },
+  {
+    "id": "7:6459",
+    "name": "Via Bezzecca 2 – Firenze",
+    "segments": [
+      {
+        "font": {
+          "family": "Raleway",
+          "style": "Medium",
+          "variationSettings": {
+            "wght": 500
+          }
+        },
+        "size": 14,
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 50
+        },
+        "tracking": {
+          "unit": "PERCENT",
+          "value": 0
+        },
+        "sample": "Via Bezzecca 2 – Firenze"
+      }
+    ]
+  }
+]

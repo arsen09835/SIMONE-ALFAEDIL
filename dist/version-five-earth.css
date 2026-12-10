@@ -1,0 +1,149 @@
+@font-face{font-family:'Public Sans';src:url('assets/fonts/public-sans-light.ttf') format('truetype');font-style:normal;font-weight:300 500;font-display:swap}
+@font-face{font-family:'Public Sans';src:url('assets/fonts/public-sans-semibold.ttf') format('truetype');font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:'Public Sans';src:url('assets/fonts/public-sans-bold.font');font-style:normal;font-weight:700 900;font-display:swap}
+@font-face{font-family:'Roboto Mono';src:url('assets/fonts/roboto-mono-regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+/* The four supplied colors are the complete interface palette for Version 5. */
+.homepage.study-5{
+ --paper:#F7F5F0;--ink:#2A3324;--primary:#E07A1F;--secondary:#DCE0D2;--accent:#E07A1F;
+ --photo:#DCE0D2;--band:#DCE0D2;--muted:#2A3324;--line:#DCE0D2;
+ --cta-bg:#E07A1F;--cta-ink:#2A3324;--focus:#E07A1F;--radius:7px;
+ --body:'Public Sans',sans-serif;--display:'Public Sans',sans-serif;
+ --section-size:48px;--section-leading:1.2;--body-leading:1.7;
+ font-family:var(--body);background:var(--paper);color:var(--ink);font-weight:300;
+}
+.homepage.study-5 h1,.homepage.study-5 h2,.homepage.study-5 h3{font-family:'Public Sans',sans-serif;letter-spacing:0;text-wrap:pretty}
+.homepage.study-5 p{font-weight:300;line-height:1.7}
+.homepage.study-5 .section-title{font-family:'Public Sans',sans-serif;font-weight:300;font-size:48px;line-height:1.2;letter-spacing:0}
+.homepage.study-5 .site-header{background:#2A3324;color:#F7F5F0;--line:#DCE0D2;--ink:#F7F5F0}
+.homepage.study-5 .cta{font-family:'Public Sans',sans-serif;font-weight:600;border-radius:7px;background:#E07A1F;color:#2A3324;border-color:#E07A1F}
+.homepage.study-5 .cta:hover{background:#DCE0D2;color:#2A3324;border-color:#DCE0D2}
+.homepage.study-5 .earth-eyebrow{font-family:'Roboto Mono',monospace;font-size:13px;font-weight:400;line-height:1.5;letter-spacing:.035em;text-transform:uppercase}
+/* One continuous dark panel, with the parchment bands requested at right/bottom. */
+.homepage.study-5 .hero.hero--earth{position:relative;width:100%;margin:0;padding:0 0 144px;isolation:isolate;color:#F7F5F0;background:#F7F5F0}
+.homepage.study-5 .hero--earth::before{content:'';position:absolute;inset:0 12% 144px 0;background:#2A3324;z-index:-1}
+.homepage.study-5 .earth-hero-shell{width:min(1360px,calc(100% - 112px));margin-inline:auto;display:grid;grid-template-columns:44% 56%;align-items:start;position:relative;padding-block:76px 52px}
+.homepage.study-5 .earth-hero-copy{position:relative;padding-left:60px;z-index:2;min-width:0}
+.homepage.study-5 .hero-signpost{position:relative;margin-bottom:28px;max-width:440px}
+.homepage.study-5 .hero-signpost .earth-eyebrow{color:#DCE0D2}
+.homepage.study-5 .hero-direction{position:absolute;left:-62px;top:-9px;display:block;width:24.01px;height:42.99px;border-top:1px solid #DCE0D2;padding-top:8px;transform:rotate(-90deg);transform-origin:center;color:#DCE0D2}
+.homepage.study-5 .hero-direction>span{transform:rotate(180deg);display:block;width:24.01px;height:27.988px;background:currentColor;mask:url('assets/images/earthblock-direction.svg') center/contain no-repeat}
+.homepage.study-5 .hero--earth .hero-title{font-family:'Public Sans',sans-serif;font-size:clamp(48px,4.35vw,64px);line-height:1.1;font-weight:700;letter-spacing:-.035em!important;max-width:540px;margin:0;text-align:left}
+.homepage.study-5 .hero--earth .hero-explanation{max-width:470px;margin-top:28px;text-align:left;color:#F7F5F0}
+.homepage.study-5 .hero--earth .hero-action{margin-top:28px}
+.homepage.study-5 .hero--earth .reassurance{font-size:14px;line-height:1.5;color:#DCE0D2;margin-top:12px;max-width:350px}
+/* Natural aspect ratios keep the counter perspective and the worker's leftward gaze intact. */
+.homepage.study-5 .earth-hero-collage{--large-h:clamp(300px,27.1vw,410px);--small-h:calc(var(--large-h)/1.618);--large-w:calc(var(--large-h)*4/3);--craft-w:calc(var(--small-h)*.75);position:relative;justify-self:end;width:calc(var(--large-w) + var(--craft-w));height:calc(var(--large-h) + var(--small-h)*.88);margin-top:82px}
+.homepage.study-5 .hero-photo{position:absolute;margin:0;overflow:hidden}
+.homepage.study-5 .hero-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.homepage.study-5 .hero-photo--main{right:0;top:0;width:var(--large-w);height:var(--large-h);z-index:1}
+.homepage.study-5 .hero-photo--craft{left:0;top:calc(var(--large-h) - var(--small-h));width:var(--craft-w);height:var(--small-h);z-index:2}
+.homepage.study-5 .hero-photo--bath{left:var(--craft-w);top:calc(var(--large-h) - var(--small-h)*.12);width:calc(var(--small-h)*1.12);height:var(--small-h);z-index:3;clip-path:polygon(0 0,100% 0,100% 77%,50% 100%,0 77%)}
+.homepage.study-5 .hero-photo--bath img{object-position:50% 45%}
+/* An intentionally quiet introduction, entirely set on parchment. */
+.homepage.study-5 section.introduction.introduction--earth{display:grid;grid-template-columns:1fr 1fr;width:min(1200px,calc(100% - 112px));background:#F7F5F0;margin:0 auto;padding-block:104px 120px;color:#2A3324}
+.homepage.study-5 .earth-intro-copy{grid-column:2;min-width:0}
+.homepage.study-5 .introduction--earth .section-title{max-width:600px}
+.homepage.study-5 .introduction--earth .intro-prose{display:block;margin-top:32px;max-width:none}
+.homepage.study-5 .introduction--earth .intro-prose p+p{margin-top:24px}
+/* Left aligned narrative, then a centered group of four guarantees. */
+.homepage.study-5 .why.why--earth{overflow:hidden;--paper:#2A3324;--ink:#F7F5F0;--muted:#DCE0D2;--line:#DCE0D2;background:#2A3324;color:#F7F5F0;margin-top:0;padding-block:96px 112px}
+.homepage.study-5 .why--earth .why-grid{display:block;max-width:1200px;margin-inline:auto}
+.homepage.study-5 .earth-why-heading{position:relative;isolation:isolate;max-width:930px}
+.homepage.study-5 .earth-why-heading .earth-eyebrow{color:#DCE0D2;margin-bottom:32px}
+.homepage.study-5 .why--earth .why-title{font-size:48px;line-height:1.2;font-weight:300;max-width:930px;position:relative;z-index:1;text-align:left}
+.homepage.study-5 .why--earth .why-story{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:96px;margin-top:48px;max-width:none;text-align:left}
+.homepage.study-5 .why--earth .why-response{margin:0}
+.homepage.study-5 .why-orbit{position:absolute;width:292px;height:292px;left:260px;top:0;border:1px solid #DCE0D2;border-radius:50%;opacity:.14;z-index:0;pointer-events:none;background:conic-gradient(from 220deg,transparent 55%,#E07A1F 100%);mask:radial-gradient(transparent 68.5%,#2A3324 69%);transform:rotate(-110deg)}
+.homepage.study-5 .why-orbit>i{position:absolute;top:-3px;left:50%;width:7px;height:7px;background:#E07A1F;border-radius:50%}
+.homepage.study-5 .is-orbiting .why-orbit{animation:why-orbit-turn 2s cubic-bezier(.15,.55,.3,1) both}
+@keyframes why-orbit-turn{from{transform:rotate(-110deg)}to{transform:rotate(610deg)}}
+.homepage.study-5 .why--earth .guarantee-label{text-align:center;font-family:'Public Sans',sans-serif;font-weight:300;font-size:28px;line-height:1.3;margin:104px auto 0}
+.homepage.study-5 .why--earth .guarantees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 80px;max-width:1060px;margin:48px auto 0}
+.homepage.study-5 .why--earth .guarantee{display:block;border:0;padding:0;min-height:0;text-align:center}
+.homepage.study-5 .why--earth .guarantee h3{font-family:'Public Sans',sans-serif;font-weight:600;font-size:20px;line-height:1.4;letter-spacing:0}
+.homepage.study-5 .why--earth .guarantee p{max-width:460px;margin:16px auto 0}
+/* Each pair of subdivisions is a golden rectangle. The second collage mirrors the first. */
+.homepage.study-5 .earth-collage-section{width:min(1200px,calc(100% - 112px));margin:112px auto 0}
+.homepage.study-5 .golden-collage{--joint-x:61.803398875%;position:relative;display:grid;width:100%;aspect-ratio:1.61803398875;grid-template-columns:1.61803398875fr 1fr;grid-template-rows:1.61803398875fr 1fr;gap:4px;list-style:none}
+.homepage.study-5 summary.golden-collage{cursor:pointer}
+.homepage.study-5 summary.golden-collage::-webkit-details-marker{display:none}
+.homepage.study-5 summary.golden-collage::marker{content:''}
+.homepage.study-5 .collage-slot{position:relative;display:block;min-width:0;min-height:0;background:#DCE0D2;overflow:hidden}
+.homepage.study-5 .collage-slot--large{grid-column:1;grid-row:1/3}
+.homepage.study-5 .collage-slot--upper{grid-column:2;grid-row:1}
+.homepage.study-5 .collage-slot--lower{grid-column:2;grid-row:2}
+.homepage.study-5 .collage-slot i{position:absolute;inset:24px;border:1px solid #2A3324;opacity:.16;clip-path:polygon(0 0,28px 0,28px 1px,1px 1px,1px 28px,0 28px,0 0,100% 0,100% 28px,calc(100% - 1px) 28px,calc(100% - 1px) 1px,calc(100% - 28px) 1px,calc(100% - 28px) 0,100% 0,100% 100%,calc(100% - 28px) 100%,calc(100% - 28px) calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) calc(100% - 28px),100% calc(100% - 28px),100% 100%,0 100%,0 calc(100% - 28px),1px calc(100% - 28px),1px calc(100% - 1px),28px calc(100% - 1px),28px 100%,0 100%)}
+.homepage.study-5 .golden-collage--right{--joint-x:38.196601125%;grid-template-columns:1fr 1.61803398875fr}
+.homepage.study-5 .golden-collage--right .collage-slot--large{grid-column:2}
+.homepage.study-5 .golden-collage--right .collage-slot--upper,.homepage.study-5 .golden-collage--right .collage-slot--lower{grid-column:1}
+.homepage.study-5 .collage-label{position:absolute;left:var(--joint-x);top:61.803398875%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;min-height:112px;min-width:260px;padding:24px 36px;background:#F7F5F0;color:#2A3324;font-family:'Public Sans',sans-serif;font-size:32px;line-height:1.2;font-weight:300;white-space:nowrap;z-index:1}
+.homepage.study-5 summary:hover .collage-label{color:#E07A1F}
+.homepage.study-5 details[open] .collage-label{background:#F7F5F0}
+.homepage.study-5 summary:focus-visible{outline:2px solid #E07A1F;outline-offset:8px}
+.homepage.study-5 .service-directory-content{padding-top:64px}
+.homepage.study-5 .service-directory-content .accordion{margin-top:40px}
+.homepage.study-5 .service-directory-content .service-row{display:block;border-color:#DCE0D2}
+.homepage.study-5 .service-directory-content .service-row::after{display:none}
+.homepage.study-5 .service-directory-content .service-trigger{font-family:'Public Sans',sans-serif;font-weight:600;font-size:20px;line-height:1.45;padding:28px 0;min-height:80px}
+.homepage.study-5 .service-directory-content .panel-inner{padding:0 48px 28px 0}
+.homepage.study-5 .service-directory-content .plus::before,.homepage.study-5 .service-directory-content .plus::after{background:#2A3324}
+.homepage.study-5 .invitation.surface{--paper:#F7F5F0;--ink:#2A3324;--muted:#2A3324;--line:#DCE0D2;--cta-bg:#E07A1F;--cta-ink:#2A3324;background:#F7F5F0}
+.homepage.study-5 .invitation-copy h2{font-family:'Public Sans',sans-serif;font-weight:300;font-size:48px;line-height:1.2;letter-spacing:0}
+.homepage.study-5 .mobile-contact{background:#F7F5F0;border-color:#DCE0D2}
+@media(min-width:1600px){.homepage.study-5 .hero--earth::before{right:max(12%,calc((100% - 1400px)/2))}}
+@media(max-width:1199px) and (min-width:901px){
+ .homepage.study-5 .earth-hero-shell{width:calc(100% - 80px);grid-template-columns:46% 54%}
+ .homepage.study-5 .earth-hero-copy{padding-left:48px;padding-right:24px}
+ .homepage.study-5 .hero-direction{left:-51px}
+ .homepage.study-5 .hero--earth .hero-title{font-size:48px}
+ .homepage.study-5 .earth-hero-collage{--large-h:clamp(230px,25vw,300px);margin-top:115px}
+}
+@media(max-width:900px){
+ .homepage.study-5 .hero.hero--earth{padding-bottom:96px}
+ .homepage.study-5 .hero--earth::before{right:10%;bottom:160px}
+ .homepage.study-5 .earth-hero-shell{width:calc(100% - 64px);display:block;padding-block:48px 0}
+ .homepage.study-5 .earth-hero-copy{padding-left:50px;max-width:650px}
+ .homepage.study-5 .hero--earth .hero-title{font-size:56px;max-width:570px}
+ .homepage.study-5 .earth-hero-collage{--large-h:clamp(270px,49vw,390px);margin:56px 0 0 auto}
+ .homepage.study-5 section.introduction.introduction--earth{width:calc(100% - 64px);grid-template-columns:24% 76%;padding-block:72px 88px}
+ .homepage.study-5 .why--earth .why-story{gap:48px}
+ .homepage.study-5 .why--earth .guarantees{gap:40px}
+ .homepage.study-5 .earth-collage-section{width:calc(100% - 64px);margin-top:80px}
+}
+@media(max-width:767px){
+ .homepage.study-5 .site-header{height:64px}
+ .homepage.study-5 .earth-hero-shell{width:calc(100% - 40px);padding-top:36px}
+ .homepage.study-5 .earth-hero-copy{padding-left:0;padding-right:22px}
+ .homepage.study-5 .hero-signpost{margin-left:44px;margin-bottom:28px}
+ .homepage.study-5 .hero-direction{left:-44px;top:0}
+ .homepage.study-5 .hero-signpost .earth-eyebrow{font-size:13px;line-height:1.6}
+ .homepage.study-5 .hero--earth .hero-title{font-size:clamp(36px,9.8vw,52px);line-height:1.1;max-width:500px;margin-bottom:0}
+ .homepage.study-5 .hero--earth .hero-explanation{margin-top:24px}
+ .homepage.study-5 .hero--earth .hero-action{margin-top:24px}
+ .homepage.study-5 .hero--earth .reassurance{font-size:14px;line-height:1.5}
+ .homepage.study-5 .earth-hero-collage{--large-h:min(clamp(150px,47vw,300px),calc((100vw - 55px)/1.797));margin-top:40px}
+ .homepage.study-5 .hero.hero--earth{padding-bottom:72px}
+ .homepage.study-5 .hero--earth::before{bottom:144px}
+ .homepage.study-5 section.introduction.introduction--earth{width:calc(100% - 40px);grid-template-columns:8% 92%;padding-block:56px 72px}
+ .homepage.study-5 .section-title,.homepage.study-5 .why--earth .why-title,.homepage.study-5 .invitation-copy h2{font-size:32px;line-height:1.22}
+ .homepage.study-5 .introduction--earth .intro-prose{margin-top:28px}
+ .homepage.study-5 .why.why--earth{padding:64px 24px 72px}
+ .homepage.study-5 .earth-why-heading .earth-eyebrow{font-size:12px;margin-bottom:28px}
+ .homepage.study-5 .why-orbit{width:220px;height:220px;left:auto;right:0;top:12px}
+ .homepage.study-5 .why--earth .why-story{display:block;margin-top:32px}
+ .homepage.study-5 .why--earth .why-response{margin-top:24px}
+ .homepage.study-5 .why--earth .guarantee-label{font-size:24px;margin-top:64px}
+ .homepage.study-5 .why--earth .guarantees{grid-template-columns:1fr;gap:40px;margin-top:32px}
+ .homepage.study-5 .why--earth .guarantee h3{font-size:19px}
+ .homepage.study-5 .why--earth .guarantee p{margin-top:12px}
+ .homepage.study-5 .earth-collage-section{width:calc(100% - 40px);margin-top:64px}
+ .homepage.study-5 .golden-collage{gap:3px}
+ .homepage.study-5 .collage-slot i{inset:12px}
+ .homepage.study-5 .collage-label{min-width:150px;min-height:72px;padding:16px 20px;font-size:23px}
+ .homepage.study-5 .service-directory-content{padding-top:40px}
+ .homepage.study-5 .service-directory-content .service-trigger{font-size:18px;padding:24px 0;gap:18px}
+ .homepage.study-5 .service-directory-content .panel-inner{padding:0 0 24px}
+}
+@media(prefers-reduced-motion:reduce){.homepage.study-5 .is-orbiting .why-orbit{animation:none}}
+
+.homepage.study-5 .guarantee-label::before,.homepage.study-5 .guarantee-label::after{display:none}

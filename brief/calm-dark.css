@@ -1,0 +1,15 @@
+:root {
+  /* MoodPalette AI — Calm Palette */
+  --color-primary: #7EA7C8;
+  --color-secondary: #AED1E0;
+  --color-accent: #C4DFB9;
+  --color-background: #0F172A;
+  --color-text: #F1F5F9;
+
+  /* RGB Values */
+  --color-primary-rgb: 126, 167, 200;
+  --color-secondary-rgb: 174, 209, 224;
+  --color-accent-rgb: 196, 223, 185;
+  --color-background-rgb: 15, 23, 42;
+  --color-text-rgb: 241, 245, 249;
+}

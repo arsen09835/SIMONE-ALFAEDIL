@@ -1,0 +1,40 @@
+{
+  "copy": "All six main pages match the supplied Italian text in full, in order, preserving 370° and e e.",
+  "content": {
+    "sections_per_version": 5,
+    "guarantees": 4,
+    "services": 7,
+    "photographs": 0
+  },
+  "browser_review": {
+    "desktop": 1440,
+    "mobile": 390,
+    "narrow": 320,
+    "tablet": 768,
+    "versions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "responsive": "No horizontal document overflow or overflowing heading, paragraph, or button text at the tested sizes. Narrow Task 3 actions span the complete content width.",
+  "interaction": [
+    "First service open without animation",
+    "Maximum one service open; all may close",
+    "Enter and Space activation",
+    "Clicked mobile header retained at 454px before and after the preceding panel closed",
+    "Mobile action appears after hero action exits above viewport and hides when final action enters viewport"
+  ],
+  "contact": "All contact actions remain unlinked, as requested by the user.",
+  "fonts": "Self-hosted Inter, Raleway, Noto Sans; Big Shoulders Display in the comparison interface. Families verified from Figma layers; OFL licenses included.",
+  "validation": [
+    "Full-copy HTML audit",
+    "Seven accordion controls and associated regions",
+    "Local asset existence",
+    "JavaScript syntax checks",
+    "Desktop and mobile visual review"
+  ]
+}

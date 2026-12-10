@@ -1,0 +1,347 @@
+PROMPT 2 — “FLORENTINE MATERIAL EDITORIAL”
+
+ROLE AND BOUNDARY
+Act as a senior editorial art director creating the visual appearance of a website for a Florentine home-restoration company.
+Apply the supplied aesthetic to the existing page without changing:
+Copy, content order, section set, information hierarchy, accordion behaviour, or conversion path.
+Do not design a new page structure.
+This is an appearance specification only.
+
+AESTHETIC THESIS
+The visual language should combine:
+- The restraint and architectural geometry observed in the references.
+- The tactile credibility of a Florentine workshop.
+- The reassurance of precise documentation.
+- The warmth of a home rather than the formality of a luxury showroom.
+Translate the source’s airy editorial character into something more materially grounded:
+Fine rules, authored typography, mounted photography, drafting marks, honest surfaces, and restrained controls.
+Do not copy a reference site’s brand identity, exact layout, photography, or signature graphics.
+
+AUDIENCE AND EMOTIONAL TARGET
+The core client is not shopping for spectacle.
+They may be:
+- A couple whose renovation budget has almost no contingency.
+- An heir responsible for an old family property.
+- A family working against a birth, separation, or relocation deadline.
+They are likely to be anxious about hidden costs, unreliable trades, lost time, technical jargon, and surrendering control of their private home.
+Their private questions are:
+“Will this company respect my money?”
+“Will they disappear after the deposit?”
+“Will I understand what I am approving?”
+“Can someone competent carry this responsibility for me?”
+The visual appearance must answer with:
+Order, specificity, evidence, restraint, human understanding, and durable craft.
+It should feel like a calm architectural dossier prepared by someone who has done this for decades.
+Do not make it feel:
+Bureaucratic, cold, aggressively luxurious, rustic-themed, faux-artisanal, or sales-driven.
+Avoid Tuscan postcard imagery, olive branches, rolling-hill illustrations, faux marble textures, distressed paper, torn edges, and decorative serif scripts.
+
+PALETTE BOUNDARY
+Do not define any colors.
+Do not include hex codes, color names, swatches, RGB values, or HSL values.
+Do not derive an accent from the supplied references.
+Use only the client’s existing neutral tonal tokens.
+Differentiate surfaces and states through typography, stroke, opacity, texture, and tonal contrast—not new hues.
+
+FONT SYSTEM
+Display typeface: Newsreader.
+Use 300, 400, and 400 italic only.
+Use 400 for primary headlines.
+Use 300 only above 48px.
+Use italic for at most one short emphasis inside a supporting heading or quotation.
+Do not italicize entire headings.
+Do not use synthetic italic.
+
+Body and interface typeface: Manrope.
+Use 400, 500, and 600.
+Body paragraphs: 400.
+Labels and compact controls: 500 or 600.
+Do not use Manrope 700 or 800.
+
+Technical accent: IBM Plex Mono.
+Use 400 and 500.
+Reserve it for metadata, image captions, section indices, phone numbers, measurements, and short status labels.
+Do not set paragraphs, major headings, or primary buttons in monospace.
+
+Fallback stacks:
+Display: "Newsreader", Georgia, "Times New Roman", serif.
+Body: "Manrope", "Helvetica Neue", Arial, sans-serif.
+Technical: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace.
+Self-host WOFF2 files where licensing allows.
+Preload Newsreader 400 and Manrope 400 only.
+Use font-display: swap.
+Metric-match fallback fonts to avoid layout shift.
+Never allow synthetic bold or italic.
+
+TYPOGRAPHY — DESKTOP
+Hero headline: 68px / 72px, Newsreader 400, tracking -0.015em.
+Major section heading: 44px / 48px, Newsreader 400, tracking -0.01em.
+Secondary heading: 32px / 38px, Newsreader 400.
+Service title: 26px / 32px, Newsreader 400.
+Lead paragraph: 22px / 32px, Manrope 400.
+Body paragraph: 18px / 29px, Manrope 400.
+Small body: 16px / 24px.
+Image caption: 14px / 21px, IBM Plex Mono 400.
+Metadata label: 12px / 18px, IBM Plex Mono 500, uppercase, tracking 0.13em.
+Button label: 15px / 18px, Manrope 600, tracking 0.01em.
+Use tabular lining numerals for phone numbers, dates, prices, dimensions, and statistics.
+
+TYPOGRAPHY — MOBILE
+Hero headline: 42px / 46px, Newsreader 400.
+Major section heading: 32px / 38px.
+Secondary heading: 26px / 32px.
+Service title: 22px / 29px.
+Lead paragraph: 20px / 30px, Manrope 400.
+Body: 18px / 29px.
+Small body: 16px / 24px.
+Caption: 13px / 20px, IBM Plex Mono 400.
+Metadata label: 11px / 17px, tracking 0.12em.
+Button label: 16px / 20px.
+Do not reduce body text below 16px.
+Allow headings to wrap naturally rather than lowering their size to fit a predetermined number of lines.
+
+EDITORIAL TYPOGRAPHIC BEHAVIOUR
+Use sentence case for headlines.
+Use uppercase only for labels, captions, and navigation.
+Keep headers and body copy left-aligned.
+Do not center paragraph text.
+Use no more than one italic phrase per viewport.
+Use italic only for a supplied emphasis, never by altering the copy.
+Keep body tracking at zero.
+Set generous but consistent paragraph spacing: 22px desktop, 18px mobile.
+Use `text-wrap: balance` on display headings.
+Use `text-wrap: pretty` on short paragraphs.
+Never justify or automatically hyphenate Italian copy.
+Do not clip long service descriptions or combine them into smaller text.
+Use a hanging quotation mark only for an actual quotation.
+Use a monospaced caption rather than decorative labels beneath photographs.
+Use a thin rule above metadata groups instead of scattered decorative dashes.
+Use custom rectangular list markers: 8 × 1px.
+Do not use oversized outline numerals.
+Do not turn the reference’s “80” or any other visible figure into a decorative motif.
+
+SURFACE AND MATERIAL LANGUAGE
+The base appearance is matte and tactile, not glossy.
+Use a fixed microtexture of no more than 1.5% visual strength on large neutral surfaces.
+The texture must be fine-grain and neutral; no fibres, stains, marbling, or mottled paint.
+No gradients.
+No glass panels.
+No neumorphic edges.
+No heavy shadows.
+No visible large-radius cards.
+Use 1px structural rules with whole-pixel rendering.
+Use a 1px outer image rule when an image needs to read as a mounted print.
+Use 6px of matte inner padding between the outer rule and the photograph for selected feature images only.
+Do not apply that double frame to every thumbnail.
+Radius system:
+0px for buttons, image frames, surfaces, and accordions.
+2px for compact fields or tags.
+9999px only for pictograms that must be circular.
+Do not use 8px or 16px rounded panels.
+Allow large background surfaces to remain uninterrupted.
+Use whitespace and rules to organize information.
+No cards should float above the page.
+A single low-diffusion shadow is permitted only for a temporary overlay.
+Do not use blur-backed headers.
+Do not use animated grain or moving textures.
+
+HEADER AND NAVIGATION
+Desktop header height: 84px.
+Mobile header height: 64px.
+Use a flat header surface separated from the page by one 1px rule.
+No translucent backdrop blur.
+No shadow.
+No full-width promotional bar.
+Use the real vector wordmark when supplied.
+Do not recreate a reference brand or imitate its letterform.
+Fallback wordmark: Newsreader 500, 30px / 32px, tracking -0.02em.
+Desktop navigation: IBM Plex Mono 500, 12px / 16px, uppercase, tracking 0.13em.
+Mobile menu: two 18 × 1.5px strokes within a 44 × 44px target.
+No third icon in the mobile header.
+Link hover: a 1px underline appears beneath the label, offset 5px, growing from zero over 220ms.
+No underline animation on touch-only devices.
+Keep focus outlines visible and independent of hover states.
+
+BUTTONS AND CONTROLS
+Primary desktop height: 56px.
+Primary mobile height: 52px.
+Horizontal padding: 24px desktop, 20px mobile.
+Geometry: square corners, 0px radius.
+Border: 1px.
+Label: Manrope 600, 15px / 18px desktop, 16px / 20px mobile.
+Default state uses the strongest available surface contrast from the existing tonal system.
+Hover uses a horizontal fill wipe from left to right over 220ms.
+At the end of hover, the text must remain at full contrast.
+Remove the hover fill on touch devices.
+Pressed state: scale 0.985 for 80ms.
+Focus-visible: 3px outline, 3px offset.
+No shadow, no glow, no pill shape.
+Secondary action: transparent surface with 1px perimeter.
+Text links: underline offset 6px, thickness 1px.
+Circular phone control: 40px diameter, 1.5px stroke, 20px glyph.
+On pointer hover, swap from outlined circle to filled circle and invert the glyph.
+Do not animate the phone handset itself.
+Do not use a persistent floating circular chat badge.
+If any form element is required elsewhere:
+Height 52px.
+1px border.
+2px maximum radius.
+Persistent label above the field.
+Label: IBM Plex Mono 500, 11px / 16px, uppercase, tracking 0.1em.
+Do not rely on placeholder text as the label.
+No inner colored states; use border thickness and contrast for focus.
+
+ACCORDION APPEARANCE
+Desktop closed row height: 88px.
+Mobile closed row height: 72px.
+Desktop service title: Newsreader 400, 28px / 32px.
+Mobile service title: Newsreader 400, 24px / 30px.
+Optional index: IBM Plex Mono 400, 12px / 18px, tabular figures.
+Separator: a single 1px line at the base of each row.
+No card fill or rounded container around the accordion.
+No row shadow.
+Expansion marker: a 16 × 16px plus, 1px stroke.
+On open, rotate it 45 degrees over 220ms into a cross.
+Do not replace it with a filled circle.
+Description uses Manrope 400, 18px / 29px.
+Description begins below the title with 18–22px separation.
+Do not clamp the description.
+Do not reduce open copy to a caption style.
+Keep the open panel on a flat surface; no inset box.
+The full row remains the click target.
+Leave enough right-side clearance for two-line titles around the plus.
+The first-open state must be visually evident through the rotated cross and visible description, not through an accent fill.
+
+PHOTOGRAPHY AND IMAGE CRAFT
+Photography must convey responsibility for the client’s actual home.
+Use:
+- Real completed rooms.
+- Honest before/after evidence where available.
+- Construction-process details.
+- Workmanship close-ups.
+- Material samples and junctions.
+- Architectural light within the room.
+Do not use generic glossy interiors, unrelated stock rooms, or obviously synthetic imagery.
+Do not use people as decorative models.
+If showing human presence, prefer hands working, protective coverings, tools being handled, or a restrained staff portrait with consent.
+Respect the audience’s fear of strangers entering their home: avoid candid images of workers spread through private rooms.
+Correct vertical perspective.
+Avoid fisheye distortion.
+Retain honest material texture and minor imperfection.
+Keep exposure consistent across the set.
+Do not use HDR, heavy vignettes, sepia, or fashionable filters.
+Use these aspect ratios:
+3:2 for spacious completed rooms.
+4:5 for architectural portraits.
+1:1 for material and joinery details.
+16:9 for a wide craft or project banner.
+All standard image corners are square.
+Selected feature images may use the 6px matte inset and 1px outer rule described above.
+Do not use arched masks, torn edges, tape, shadows, or floating polaroids.
+Use a flat tonal placeholder while loading; no shimmer.
+Use mobile-specific crops that preserve the primary material or architectural line.
+For interactive images, scale to 1.01 inside the frame over 500ms.
+Do not pan, tilt, or parallax photography.
+If a photograph carries text, choose a calm image area and a uniform neutral scrim; no gradient scrim and no text shadow.
+No watermarks.
+
+ICONOGRAPHY AND DRAFTING DETAILS
+Use line icons at 1.5px stroke, inside a 24px optical box.
+Use square or mitered joins to match the drafting language.
+Icons may include:
+- Location pin.
+- Phone.
+- Mail.
+- Short arrow.
+- Plus.
+- Simple menu.
+Do not mix symbol families.
+Do not use filled decorative icons except in the active circular phone state.
+No emoji.
+No hardware clip art.
+No pseudo-hand-drawn icons.
+
+ARCHITECTURAL ORNAMENT
+Create a vocabulary of authored technical marks:
+1. A 1px horizontal drafting rule with 4px end ticks.
+2. Small 8 × 8px crop crosses at the outer corners of selected feature images.
+3. One abstract pitched-roof line built from two 1px diagonals, with no fill and no house pictogram detail.
+4. Monospaced figure references such as FIG. 01, only when real captions are supplied.
+5. A thin vertical annotation line, no more than 48px, used beside one image caption.
+Use these sparingly.
+Do not let more than two ornament types appear in one viewport.
+Keep every mark subordinate to copy.
+Do not cover photographs with decorative labels.
+Do not add drafting grids across the entire page.
+Do not add construction-blueprint scenery.
+Do not turn floors or walls into decorative illustration.
+
+MOTION AND INTERACTION
+Use restrained editorial motion.
+No hero text animation on load.
+Reveal below-the-fold content once:
+Opacity fade and 12px upward travel over 480ms.
+Use cubic-bezier(0.2, 0.8, 0.2, 1).
+Stagger no more than three items, at a maximum 60ms interval.
+No overshoot.
+No rotating or folding photographs.
+No continuous ambient motion.
+No auto-playing video.
+No parallax.
+No scroll-jacking.
+Button fill wipe: 220ms.
+Link underline: 220ms.
+Accordion expansion: 280–300ms.
+Image hover: 500ms.
+Menu drawer: 320ms.
+On mobile, remove hover timing.
+Under reduced-motion settings, remove all travel and scale transitions; retain immediate state changes.
+No animation may be necessary to understand content or state.
+
+MOBILE APPEARANCE
+Retain the editorial hierarchy, but simplify the ornament.
+Header height: 64px.
+Wordmark fallback: Newsreader 500, 26px / 28px.
+Use one 44 × 44px menu target.
+Keep body text at 18px / 29px.
+Use 16px / 24px for secondary information.
+Do not set captions below 13px.
+Keep the primary button 52px high and square-cornered.
+Increase internal button padding rather than enlarging the font.
+Use a 13px monospaced caption beneath significant photographs, limited to two lines.
+Use one accent rule or crop mark per image group, not both.
+Crop wide interiors to 4:3 or 16:11.
+Crop portrait architecture to 4:5 only when the subject genuinely supports it.
+Allow material details to remain square.
+Do not stack decorative lines between every component.
+Never cover the lower viewport with a medialess floating badge.
+If a persistent contact strip is required, make it a flat rectangular bar with a 1px top rule, 0px radius, and a 44px minimum control height.
+Do not use hover effects on touch.
+Do not use sticky transparent headers.
+
+ACCESSIBILITY AND RESILIENCE
+All text must remain readable at 200% zoom.
+No copy may be clipped to protect a decorative frame.
+Controls must have 44 × 44px minimum hit areas.
+Focus states are always visible.
+Hover and active states must not rely on color alone.
+No placeholder-only labels.
+Maintain consistent tabular alignment for figures.
+Provide print styles that remove sticky controls and motion.
+Use simple, crisp SVG for icons and wordmarks.
+Do not stretch SVG marks.
+Do not use text as an image.
+Do not load unlicensed files.
+No visual element should imply a guarantee, certification, deadline, or review that is not present in supplied content.
+
+FINAL QUALITY TEST
+The finished appearance should feel like a precisely assembled project dossier:
+- Newsreader for human, editorial authority.
+- Manrope for clarity and modern legibility.
+- IBM Plex Mono for evidence and technical precision.
+- Flat surfaces, 1px rules, square image edges, and tactile photography.
+- Warmth expressed through material detail and human work, not rustic decoration.
+- Control expressed through restrained states and exact alignment.
+- No invented colors.
+- No reference-brand copying.
+- No clutter, ornamental excess, or performative luxury.

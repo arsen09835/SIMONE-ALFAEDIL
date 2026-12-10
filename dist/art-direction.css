@@ -1,0 +1,213 @@
+/* Six art directions. Reading order and all supplied text remain in build.py. */
+.homepage{--page-measure:1200px;--page-inset:32px;--display-weight:500;--hero-weight:500}
+.homepage.task-2{--page-measure:780px}
+.homepage main>.surface,.homepage.task-2 main>.surface{width:100%;margin-inline:0;padding-inline:max(var(--page-inset),calc((100% - var(--page-measure))/2))}
+.homepage .surface{color:var(--ink)}
+.homepage .surface p{color:inherit}
+.homepage .hero{padding-block:56px 48px}
+.homepage .site-header{height:88px}
+.homepage.aesthetic-2 .site-header{height:84px}
+.homepage .header-inner{border-inline:1px solid var(--line);padding-inline:24px}
+.homepage .logo-slot i{display:none}
+.homepage .logo-slot{opacity:.55}
+.homepage .section-jump{height:44px}
+.homepage .section-jump span+span{width:18px}
+.homepage .hero-title,.homepage.aesthetic-2 .hero-title{font-weight:var(--hero-weight);text-wrap:initial}
+.homepage .hero-lead{font-size:22px!important;line-height:32px!important;margin-top:24px}
+.homepage .hero-explanation{margin-top:24px}
+.homepage .hero-action{margin-top:28px}
+.homepage .hero-copy .reassurance{margin-top:12px}
+.homepage .hero-image{align-self:stretch;min-height:480px;aspect-ratio:auto;height:auto}
+.homepage.task-3 .hero-image{height:auto;min-height:520px;align-self:stretch}
+.homepage .introduction{margin-top:96px}
+.homepage .why.surface{padding-block:88px 96px}
+.homepage .invitation.surface{padding-block:72px 96px;margin-top:112px}
+.homepage.task-2 .invitation.surface{margin-top:96px}
+.homepage .section-title{font-weight:var(--display-weight)}
+.homepage .cta{height:56px;letter-spacing:.005em;overflow:hidden}
+.homepage .cta:focus-visible{outline-color:var(--cta-bg);outline-offset:4px}
+.homepage .button-vector{width:16px;height:16px}
+.homepage .button-vector::before{width:16px;top:7px}
+.homepage .button-vector::after{top:4.25px}
+.homepage.aesthetic-1 .cta{transition:border-color 160ms cubic-bezier(.2,.8,.2,1),transform 80ms ease}
+.homepage.aesthetic-2 .cta::before{background:color-mix(in srgb,var(--cta-bg) 92%,var(--cta-ink))}
+.homepage .service-trigger{padding-block:24px;min-height:80px}
+.homepage .service-trigger>span{text-wrap:pretty}
+.homepage .service-trigger:focus-visible{outline-offset:2px;z-index:2;position:relative}
+.homepage .service-row{transition:border-color 160ms ease}
+@media(hover:hover) and (pointer:fine){.homepage .service-row:has(.service-trigger:hover){border-bottom-color:var(--ink)}.homepage .service-trigger:hover .plus{opacity:1}}
+.homepage .panel-inner{padding-bottom:28px}
+.homepage .guarantee-label{font-size:24px;font-weight:400;line-height:32px}
+.homepage .guarantee h3{font-weight:500}
+.homepage .guarantees{row-gap:36px}
+.homepage .guarantee{padding-top:16px}
+.homepage .guarantee p{margin-top:14px}
+.homepage .roof-motif{width:384px;height:340px;top:200px;opacity:.1}
+.homepage .roof-motif i{top:300px;left:-100px;width:450px;transform:rotate(-46deg)}
+.homepage .roof-motif i+i{top:-24px;left:212px;transform:rotate(46deg)}
+.homepage.task-3 .roof-motif{left:auto;right:max(0px,calc((100% - var(--page-measure))/2));top:96px}
+.homepage .invitation-copy h2{max-width:760px}
+.homepage .task-2 .roof-motif{display:none}
+
+/* 01 — Blue chalk / precise split. Strong slate field anchors the guarantees. */
+.homepage.study-1{--h1-size:72px;--h1-leading:76px;--section-size:44px;--section-leading:48px;--photo:#9AC5D8}
+.study-1 .hero-title{letter-spacing:-.03em!important}
+.study-1 .hero-lead{max-width:620px}
+.study-1 .intro-grid>.section-title{position:relative}
+.study-1 .intro-grid>.section-title::before,.study-1 .intro-grid>.section-title::after{content:'';position:absolute;background:var(--primary)}
+.study-1 .intro-grid>.section-title::before{left:-26px;top:12px;width:12px;height:1.5px}
+.study-1 .intro-grid>.section-title::after{left:-20.75px;top:6.75px;width:1.5px;height:12px}
+.study-1 .why.surface{--paper:#2C3E50;--ink:#F5F9FC;--line:color-mix(in srgb,#F5F9FC 28%,transparent);background:var(--paper)}
+.study-1 .why-title{font-size:42px;line-height:48px}
+.study-1 .why-last{font-size:32px;line-height:38px;margin-top:16px}
+.study-1 .guarantee-label{color:#B6D7A8}
+.study-1 .invitation.surface{background:#B6D7A8}
+.study-1 .invitation-copy h2{font-size:44px;line-height:48px;letter-spacing:-.035em}
+
+/* 02 — Sanctuary dossier / a continuous editorial reading edge. */
+.homepage.study-2{--h1-size:72px;--h1-leading:78px;--hero-weight:100;--display-weight:400;--photo:#8A9A86}
+.study-2 .hero-title{font-family:'Inter',sans-serif;letter-spacing:-.03em!important}
+.study-2 .hero-lead{max-width:680px}
+.study-2 .section-title{font-size:48px;line-height:54px}
+.study-2 .intro-image{height:260px;margin-top:48px}
+.study-2 .why.surface{background:#E3DAC9;--line:color-mix(in srgb,#556347 28%,transparent)}
+.study-2 .why::before{top:56px}
+.study-2 .why-title{font-size:44px;line-height:50px}
+.study-2 .guarantee{padding-block:24px}
+.study-2 .guarantee p{margin-top:0}
+.study-2 .guarantee h3{font-weight:400}
+.study-2 .invitation.surface{background:transparent;border-top:1px solid var(--line)}
+.study-2 .invitation-copy h2{max-width:760px}
+.study-2 .image-slot__well{border-bottom:3px solid #C49A6C}
+
+/* 03 — Night atelier / luminous mounted plane, pale guarantee chapter. */
+.homepage.study-3{--h1-size:72px;--h1-leading:78px;--display-weight:400;--hero-weight:400;--photo:#AED1E0}
+.study-3 .hero-title{letter-spacing:-.04em!important}
+.study-3 .hero-title .headline-line:last-child{color:#C4DFB9}
+.study-3 .hero-lead{max-width:600px}
+.study-3 .hero-image{min-height:520px}
+.study-3 .section-title{letter-spacing:-.035em}
+.study-3 .why.surface{--paper:#F1F5F9;--ink:#0F172A;--line:color-mix(in srgb,#0F172A 22%,transparent);background:var(--paper)}
+.study-3 .why-last{font-size:32px;line-height:38px;margin-top:16px}
+.study-3 .guarantee h3{font-weight:400}
+.study-3 .invitation.surface{background:color-mix(in srgb,#7EA7C8 8%,#0F172A);border-top:1px solid var(--line)}
+.study-3 .invitation-copy h2{font-size:48px;line-height:54px}
+
+/* 04 — Cobalt ledger / the same uninterrupted axis, with decisive colour fields. */
+.homepage.study-4{--h1-size:68px;--h1-leading:74px;--section-size:44px;--section-leading:50px}
+.study-4 .hero.surface{--paper:#2563EB;--ink:#F8FAFC;--muted:#F8FAFC;--cta-bg:#F8FAFC;--cta-ink:#2563EB;--line:color-mix(in srgb,#F8FAFC 25%,transparent);background:var(--paper);padding-block:64px 64px}
+.study-4 .hero-title{letter-spacing:-.03em!important}
+.study-4 .hero-copy .reassurance{color:#F8FAFC}
+.study-4 .why-title{letter-spacing:-.035em}
+.study-4 .guarantee h3{font-size:21px}
+.study-4 .invitation.surface{--paper:#0F172A;--ink:#F8FAFC;--cta-bg:#F8FAFC;--cta-ink:#0F172A;background:var(--paper)}
+.study-4 .invitation-copy h2{font-size:48px;line-height:54px}
+
+/* 05 — Constructed type / G Mining's condensed face, adapted to domestic scale. */
+.homepage.study-5{--h1-size:92px;--h1-leading:94px;--hero-weight:800;--section-size:56px;--section-leading:58px;--photo:#7EA7C8}
+.study-5 .hero-title{font-family:'Big Shoulders Display',sans-serif;letter-spacing:-.02em!important}
+.study-5 .hero-lead{max-width:500px}
+.study-5 .hero-image{min-height:580px}
+.study-5 .section-title{font-family:'Big Shoulders Display',sans-serif;font-weight:800;letter-spacing:-.01em}
+.study-5 .why.surface{--paper:#F1F5F9;--ink:#0F172A;--line:color-mix(in srgb,#0F172A 24%,transparent);background:var(--paper)}
+.study-5 .why-title{font-size:56px;line-height:58px}
+.study-5 .guarantee-label{position:relative}
+.study-5 .guarantee-label::before,.study-5 .guarantee-label::after{content:'';position:absolute;background:#7EA7C8}
+.study-5 .guarantee-label::before{left:-26px;top:12px;width:12px;height:1.5px}
+.study-5 .guarantee-label::after{left:-20.75px;top:6.75px;width:1.5px;height:12px}
+.study-5 .guarantee p{margin-top:0}
+.study-5 .service-trigger{font-size:25px;line-height:30px}
+.study-5 .invitation.surface{--ink:#0F172A;--cta-bg:#0F172A;--cta-ink:#F1F5F9;background:#C4DFB9}
+.study-5 .invitation-copy h2{font-family:'Big Shoulders Display',sans-serif;font-size:64px;line-height:66px;max-width:840px}
+
+/* 06 — Material folio / light display type, oak media plane, stone services. */
+.homepage.study-6{--h1-size:76px;--h1-leading:82px;--hero-weight:100;--display-weight:400;--photo:#C49A6C}
+.study-6 .hero-title{font-family:'Inter',sans-serif;letter-spacing:-.03em!important}
+.study-6 .hero-title .headline-line:last-child{font-family:'Raleway',sans-serif;font-weight:400;letter-spacing:-.035em}
+.study-6 .intro-grid>.section-title{font-size:60px;line-height:66px;max-width:1000px;letter-spacing:-.04em}
+.study-6 .why-title{font-size:48px;line-height:54px;letter-spacing:-.035em}
+.study-6 .guarantee p{margin-top:0}
+.study-6 .guarantee h3{font-weight:400}
+.study-6 .services.surface{background:#E3DAC9;padding-block:80px 88px;--line:color-mix(in srgb,#556347 26%,transparent)}
+.study-6 .services .section-title{font-size:54px;line-height:60px}
+.study-6 .invitation.surface{background:transparent;padding-top:0}
+.study-6 .invitation-copy h2{font-family:'Inter',sans-serif;font-weight:100;font-size:64px;line-height:70px;letter-spacing:-.04em;max-width:1000px}
+.study-6 .roof-motif{opacity:.14}
+
+@media(min-width:1024px){
+ .homepage.task-3 .hero-grid{gap:72px}
+ .homepage.study-5 .hero-title{font-size:clamp(72px,6.39vw,92px);line-height:1.04}
+ .homepage.study-6 .hero-title{font-size:clamp(64px,5.28vw,76px);line-height:1.08}
+}
+@media(max-width:1023px){
+ .homepage[data-study],.homepage.aesthetic-2{--page-measure:680px;--h1-size:52px;--h1-leading:58px;--section-size:36px;--section-leading:42px}
+ .homepage .header-inner{padding-inline:0;border-inline:0}
+ .homepage .hero{padding-block:40px}
+ .homepage .hero-image,.homepage.task-3 .hero-image{height:280px;min-height:0;align-self:auto}
+ .homepage .why.surface{padding-block:64px 72px}
+ .homepage .invitation.surface{padding-block:64px 96px}
+ .homepage .guarantees{display:block;margin-top:28px}
+ .homepage .guarantee{padding:24px 0;border-top:0;border-bottom:1px solid var(--line)}
+ .homepage .guarantee p{margin-top:12px}
+ .homepage .why-title,.homepage .section-title,.homepage .invitation-copy h2{font-size:36px;line-height:42px}
+ .homepage .why-last{font-size:inherit;line-height:inherit;margin-top:0}
+ .homepage.task-2 .intro-image{height:220px}
+ .homepage .service-trigger{padding-block:24px}
+ .homepage.task-3 .service-row.is-open::after{height:var(--title-height,28px)}
+ .study-2 .why::before{top:40px}
+ .study-4 .hero.surface{padding-block:48px}
+ .study-5 .hero-title{font-size:64px;line-height:66px}
+ .study-6 .invitation.surface{padding-top:0}
+}
+@media(max-width:767px){
+ .homepage[data-study],.homepage.aesthetic-2{--page-measure:430px;--page-inset:20px;--h1-size:40px;--h1-leading:44px;--section-size:30px;--section-leading:36px}
+ .homepage.task-2{--page-inset:24px}
+ .homepage.task-2 .header-inner{width:min(430px,calc(100% - 48px))}
+ .homepage.aesthetic-2{--h1-size:42px;--h1-leading:46px}
+ .homepage.study-2,.homepage.study-6{--hero-weight:400}
+ .homepage .site-header,.homepage.aesthetic-2 .site-header{height:64px}
+ .homepage .hero{padding-block:24px}
+ .homepage .hero-lead{font-size:22px!important;line-height:30px!important;margin-top:20px}
+ .homepage .hero-explanation{margin-top:20px}
+ .homepage .hero-action{margin-top:24px}
+ .homepage .hero-image{height:200px;min-height:0}
+ .homepage.task-3 .hero-image{height:96px;width:96px;min-height:0}
+ .homepage.task-3 .hero-lead{font-size:20px!important;line-height:27px!important;margin-top:0}
+ .homepage.task-3 .hero-explanation{margin-top:24px}
+ .homepage .introduction{margin-top:48px}
+ .homepage .why.surface{padding-block:48px 56px}
+ .homepage .invitation.surface,.homepage.task-2 .invitation.surface{margin-top:64px;padding-block:48px calc(96px + env(safe-area-inset-bottom))}
+ .homepage .why-title,.homepage .section-title,.homepage .invitation-copy h2{font-size:30px;line-height:36px}
+ .homepage.aesthetic-2 .why-title,.homepage.aesthetic-2 .section-title,.homepage.aesthetic-2 .invitation-copy h2{font-size:32px;line-height:38px}
+ .homepage .guarantee-label{font-size:26px;line-height:32px}
+ .homepage .guarantee{padding:16px 0 24px}
+ .homepage .guarantee h3{font-size:20px;line-height:26px}
+ .homepage .guarantee p{margin-top:12px}
+ .homepage .cta{height:52px}
+ .homepage .service-trigger,.homepage.task-3 .service-trigger{font-size:21px;line-height:28px;min-height:72px;padding-block:20px}
+ .homepage .panel-inner{padding-bottom:24px}
+ .homepage .plus{margin-right:5px}
+ .homepage.task-3 .service-row.is-open::after{height:var(--title-height,28px)}
+ .homepage.task-2 .intro-image{height:180px;margin-top:32px}
+ .homepage.aesthetic-2 .crop:not(.crop-a){display:none}
+ .study-1 .intro-grid>.section-title::before,.study-1 .intro-grid>.section-title::after,.study-5 .guarantee-label::before,.study-5 .guarantee-label::after{display:none}
+ .study-2 .why::before{top:28px}
+ .study-4 .hero.surface{padding-block:32px}
+ .study-5 .hero-title{font-size:50px;line-height:52px}
+ .study-5 .section-title,.study-5 .why-title,.study-5 .invitation-copy h2{font-size:38px;line-height:40px}
+ .study-6 .services.surface{padding-block:48px 56px}
+ .study-6 .invitation.surface{padding-top:0}
+ .study-6 .invitation-copy h2{font-weight:400}
+}
+@media(max-width:359px){
+ .homepage[data-study],.homepage.aesthetic-2{--h1-size:36px;--h1-leading:41px}
+ .homepage.task-3 .hero-image{width:100%;height:200px}
+ .homepage.task-3 .hero-lead{font-size:22px!important;line-height:30px!important}
+ .study-5 .hero-title{font-size:44px;line-height:46px}
+}
+@media(prefers-reduced-motion:reduce){.homepage .cta:active{transform:none}}
+@media print{
+ .homepage .surface{background:white!important;color:black!important;padding:0!important}
+ .homepage .roof-motif,.homepage .image-slot,.homepage::before{display:none!important}
+ .homepage .service-panel{display:block!important;overflow:visible!important;height:auto!important}
+}

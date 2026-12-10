@@ -1,0 +1,51 @@
+.homepage.study-5 .subpage-content {
+  width: min(1200px, calc(100% - 112px));
+  padding-top: clamp(56px, 8vw, 112px);
+}
+.homepage.study-5 .subpage-content > h1 {
+  margin-bottom: 56px;
+  color: #2A3324;
+  font-size: clamp(36px, 4.5vw, 64px);
+  font-weight: 300;
+  line-height: 1.15;
+}
+.homepage.study-5 .subpage-content .accordion {
+  max-width: 100%;
+}
+.homepage.study-5 .subpage-content .service-row {
+  display: block;
+  border-color: #DCE0D2;
+}
+.homepage.study-5 .subpage-content .service-row::after {
+  display: none;
+}
+.homepage.study-5 .subpage-content .service-trigger {
+  padding: 28px 0;
+  font-family: 'Public Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.homepage.study-5 .subpage-content .panel-inner {
+  max-width: 1000px;
+  padding: 0 48px 28px 0;
+}
+.homepage.study-5 .header-nav a[aria-current='page'] {
+  box-shadow: inset 0 -2px #E07A1F;
+}
+@media (max-width: 767px) {
+  .homepage.study-5 .subpage-content {
+    width: calc(100% - 40px);
+    padding-top: 48px;
+  }
+  .homepage.study-5 .subpage-content > h1 {
+    margin-bottom: 36px;
+  }
+  .homepage.study-5 .subpage-content .service-trigger {
+    font-size: 19px;
+    padding-block: 24px;
+  }
+  .homepage.study-5 .subpage-content .panel-inner {
+    padding-right: 0;
+  }
+}

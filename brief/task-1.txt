@@ -1,0 +1,417 @@
+TASK
+Produce a layout specification from this blueprint and the supplied Italian copy.
+Do not rewrite the copy, invent additional sections, or substitute another layout.
+Do not build a website unless a separate instruction explicitly requests implementation.
+
+PRIMARY READING PATH
+Desktop:
+Hero headline → supporting sentence → explanation → CTA.
+Then section title on the left → explanation on the right.
+Then guarantees → services → final invitation.
+
+Mobile:
+Headline → supporting sentence → explanation → CTA → project photograph.
+Then all remaining content in its original order, in one column.
+
+CONTENT IDENTIFIERS
+H = “Ristrutturazioni chiavi in mano a Firenze”
+S = “Se lo puoi immaginare, noi lo possiamo realizzare.”
+P = complete hero paragraph beginning “Diamo forma ai tuoi sogni”
+CTA = “Richiedi un sopralluogo”
+N = “Senza impegno, per capire da dove partire”
+I = “Una casa che ti somiglia.”
+I1/I2 = the two original introduction paragraphs, in order.
+W = “Chiavi in mano a 370°. La cura fa quel giro in più.”
+W1/W2/W3 = the three original explanatory paragraphs, in order.
+G = “Le Nostre Garanzie”
+G1–G4 = the four original guarantee title/description pairs, in order.
+T = “Quello che facciamo.”
+S1–S7 = the seven original service title/description pairs, in order.
+F = “Il primo passo è un sopralluogo, senza impegno.”
+FP = original paragraph beginning “Vediamo insieme gli spazi”
+
+Use every supplied paragraph. Preserve “370°”.
+Do not silently correct, shorten, or merge source text.
+
+COORDINATE CONVENTION
+All measurements are pixels.
+Element format: ID = (x, y, width, height).
+x is measured from the page’s left edge.
+y is measured from the beginning of the named section.
+Absolute page y = section origin + element y.
+Text coordinates refer to line boxes, not visible glyph outlines.
+Heights are reference content slots, never clipping masks.
+
+────────────────────────────────────
+1. TYPOGRAPHIC CALIBRATION
+────────────────────────────────────
+
+Use Arial throughout, with actual 400 and 700 font weights.
+Do not substitute a different font without recalculating wrapping.
+
+Desktop:
+H: 64px / 68px, weight 700, tracking -0.02em.
+S: 24px / 32px, weight 400.
+Main section headings: 40px / 46px, weight 700.
+Guarantee heading: 26px / 32px, weight 700.
+Guarantee titles: 22px / 28px, weight 700.
+Service titles: 24px / 28px, weight 700.
+All descriptive paragraphs: 18px / 28px, weight 400.
+CTA label: 16px / 20px, weight 700.
+N: 15px / 22px, weight 400.
+
+Mobile:
+H: 39px / 44px, weight 700, tracking -0.02em.
+S: 22px / 30px, weight 400.
+Main section headings: 30px / 36px, weight 700.
+Guarantee heading: 28px / 34px, weight 700.
+Guarantee titles: 20px / 26px, weight 700.
+Service titles: 21px / 28px, weight 700.
+All descriptive paragraphs: 18px / 28px, weight 400.
+CTA and N: same as desktop.
+
+Global:
+Left alignment.
+Word spacing 0.
+Body tracking 0.
+No automatic hyphenation.
+No justified text.
+No automatic uppercase conversion.
+No line clamping or ellipses.
+Use explicit spacing below; remove browser-default heading/paragraph margins.
+
+────────────────────────────────────
+2. DESKTOP GRID AND SECTION ORIGINS
+────────────────────────────────────
+
+Reference viewport: 1440 × 900.
+Main container: x=120, width=1200.
+12 columns, each 78px, with eleven 24px gutters.
+
+Column starts:
+120, 222, 324, 426, 528, 630,
+732, 834, 936, 1038, 1140, 1242.
+
+Header: page y=0, height=80.
+Hero: page y=80, height=560.
+Introduction: page y=736, height=216.
+Why/guarantees: page y=1064, height=568.
+Services: page y=1744, height=612.
+Final invitation: page y=2468, height=236.
+
+Header is not sticky.
+Logo region: (120, 28, 160, 24), page coordinates.
+“Servizi” anchor region: (1236, 16, 84, 48), page coordinates.
+Use the actual company logo/name if supplied.
+Do not invent a company name.
+Do not add a second hero-competing CTA in the header.
+
+────────────────────────────────────
+3. DESKTOP ELEMENT MAP
+────────────────────────────────────
+
+HERO
+H = (120, 40, 690, 204)
+Force these headline lines:
+“Ristrutturazioni”
+“chiavi in mano”
+“a Firenze”
+
+S = (120, 264, 640, 32)
+P = (120, 320, 640, 84)
+CTA = (120, 432, 264, 52)
+N = (120, 494, 350, 22)
+
+Project image = (834, 40, 486, 480)
+Use one authentic completed-project photograph.
+Crop within this box; do not change the box to accommodate the photograph.
+Keep the important architectural subject visible.
+No text over the image.
+No carousel, image collage, floating badge, or background video.
+
+Visual priority:
+H is the strongest text object.
+S is clearly subordinate to H.
+P is clearly subordinate to S.
+CTA is separated from P by 28px.
+N remains attached to CTA, not to the image.
+
+INTRODUCTION
+I = (120, 0, 384, 92)
+Force:
+“Una casa che ti”
+“somiglia.”
+
+I1 = (528, 0, 600, 84)
+I2 = (528, 104, 600, 112)
+
+The title and first paragraph share the same top line-box position.
+Do not vertically center the title against the complete paragraph stack.
+The right reading column starts at x=528 and stays there.
+
+WHY / GUARANTEES
+First part of W = (120, 0, 384, 92), 40/46:
+“Chiavi in mano”
+“a 370°.”
+
+Second part of W = (120, 104, 384, 72), 30/36:
+“La cura fa quel”
+“giro in più.”
+
+W1 = (528, 0, 600, 28)
+W2 = (528, 48, 600, 56)
+W3 = (528, 124, 600, 112)
+
+Within W3, emphasize only “un unico interlocutore” using weight 700.
+Do not extract “30 anni” into a separate oversized statistic.
+
+G = (120, 284, 384, 32)
+
+Guarantees form a 2×2 arrangement in the right eight columns:
+G1 title = (528, 284, 384, 28)
+G1 description = (528, 324, 384, 84)
+
+G2 title = (936, 284, 384, 28)
+G2 description = (936, 324, 384, 56)
+
+G3 title = (528, 444, 384, 28)
+G3 description = (528, 484, 384, 84)
+
+G4 title = (936, 444, 384, 28)
+G4 description = (936, 484, 384, 84)
+
+Read order: G1 → G2 → G3 → G4.
+All descriptions are visible without interaction.
+
+Optional structural separators:
+Four 1px horizontal rules, each 384px wide,
+at x=528/936 and y=272/432.
+No large icons or extra decorative shapes.
+
+SERVICES
+T = (120, 0, 384, 92)
+Force:
+“Quello che”
+“facciamo.”
+
+Accordion region = (528, 0, 792, 612)
+
+Initial row tops, relative to the services section:
+S1: 0
+S2: 180
+S3: 252
+S4: 324
+S5: 396
+S6: 468
+S7: 540
+
+Closed trigger height: 72.
+Title box: x=560, y=rowTop+22, width=700, height=28.
+Optional index: x=528, y=rowTop+26, width=20, height=20.
+Expansion symbol: x=1292, y=rowTop+26, width=20, height=20.
+The entire 792px-wide trigger is clickable.
+
+Open description:
+x=560, y=rowTop+72, width=728.
+Reference description heights for S1–S7:
+84, 84, 84, 84, 84, 84, 84.
+Open row height = 72 + descriptionHeight + 24.
+
+Initial state:
+S1 open, S2–S7 closed.
+Initial S1 height = 180.
+Every other initial row height = 72.
+
+A 1px separator sits at the bottom of each row.
+Do not put the descriptive text inside the clickable trigger.
+
+FINAL INVITATION
+F = (120, 0, 720, 92), 40/46.
+FP = (120, 116, 600, 56)
+CTA = (1056, 46, 264, 52)
+
+The final CTA is the desktop terminal point on the right.
+Do not insert an image, testimonial, or extra offer into this section.
+
+────────────────────────────────────
+4. MOBILE GRID AND SECTION ORIGINS
+────────────────────────────────────
+
+Reference viewport: 390 × 844.
+Content: x=20, width=350.
+Header: page y=0, height=64.
+Hero: page y=64, height=762.
+Introduction: page y=874, height=452.
+Why/guarantees: page y=1382, height=1278.
+Services: page y=2716, height=880.
+Final invitation: page y=3660, height=388.
+
+Mobile header:
+Logo region = (20, 20, 140, 24), page coordinates.
+“Servizi” anchor = (292, 8, 78, 48), page coordinates.
+No third header control.
+No sticky top header.
+
+────────────────────────────────────
+5. MOBILE ELEMENT MAP
+────────────────────────────────────
+
+HERO
+H = (20, 24, 350, 132)
+Force:
+“Ristrutturazioni”
+“chiavi in mano”
+“a Firenze”
+
+S = (20, 176, 350, 60)
+P = (20, 256, 350, 140)
+CTA = (20, 420, 350, 52)
+N = (20, 484, 350, 22)
+Project image = (20, 538, 350, 200)
+
+Absolute hero CTA top = 484.
+Absolute hero CTA bottom = 536.
+At the reference viewport, the primary action is available before scrolling.
+The image comes after the complete message and action.
+
+INTRODUCTION
+I = (20, 0, 350, 72)
+I1 = (20, 96, 350, 140)
+I2 = (20, 256, 350, 196)
+
+Do not indent either paragraph.
+Do not insert a photograph between I1 and I2.
+
+WHY / GUARANTEES
+W = (20, 0, 350, 108)
+W1 = (20, 132, 350, 56)
+W2 = (20, 208, 350, 112)
+W3 = (20, 340, 350, 196)
+G = (20, 576, 350, 34)
+
+G1 title = (20, 638, 350, 26)
+G1 description = (20, 676, 350, 84)
+
+G2 title = (20, 792, 350, 26)
+G2 description = (20, 830, 350, 84)
+
+G3 title = (20, 946, 350, 26)
+G3 description = (20, 984, 350, 112)
+
+G4 title = (20, 1128, 350, 26)
+G4 description = (20, 1166, 350, 112)
+
+Each title is followed by its description before the next guarantee.
+No horizontal guarantee grid on mobile.
+No hidden guarantee descriptions.
+
+SERVICES
+T = (20, 0, 350, 36)
+Accordion begins at local y=64.
+
+Initial row tops:
+S1: 64
+S2: 352
+S3: 424
+S4: 520
+S5: 616
+S6: 712
+S7: 808
+
+Closed trigger heights:
+96, 72, 96, 96, 96, 96, 72.
+
+Title:
+x=52, width=266, y=rowTop+20.
+Title height is 56 for two-line titles, 28 for one-line titles.
+Optional index: x=20, y=rowTop+24, width=20, height=20.
+Expansion symbol:
+x=346, width=20, height=20,
+y=rowTop+(triggerHeight−20)/2.
+
+Open description:
+x=52, width=318, y=rowTop+triggerHeight.
+Description heights for S1–S7:
+168, 196, 168, 196, 196, 168, 196.
+
+Open row height = triggerHeight + descriptionHeight + 24.
+Initial S1 height = 288.
+Do not shrink long titles below 21px.
+Do not indent descriptions farther than the title.
+
+FINAL INVITATION
+F = (20, 0, 350, 108)
+FP = (20, 132, 350, 84)
+CTA = (20, 240, 350, 52)
+Reserve the remaining 96px below for bottom clearance.
+
+────────────────────────────────────
+6. RESPONSIVE AND INTERACTION CALIBRATION
+────────────────────────────────────
+
+Desktop ≥1024:
+Container width = min(1200, viewportWidth−64).
+Center the container.
+Keep 24px gutters.
+Recalculate the 12 column widths.
+Preserve the specified column assignments.
+Recalculate text heights and downstream section origins.
+Do not proportionally scale the whole page.
+
+Tablet 768–1023:
+Use one column, maximum width 680, centered.
+H: 52/56.
+Main headings: 36/42.
+Body: 18/28.
+Move the hero photograph below CTA/N.
+Use the mobile content order.
+Services use descriptions below titles.
+
+Mobile ≤767:
+Content width = min(430, viewportWidth−40), centered.
+Below 360px, H becomes 36/41.
+All body text remains 18/28.
+Rewrap naturally and add the resulting height differences downstream.
+Never preserve reference y positions by clipping or reducing body text.
+
+Vertical recalculation:
+Each next section starts after the actual preceding height,
+plus the gap shown by the reference section-origin map.
+
+Accordion:
+Maximum one service open; all may be closed.
+Animate height over 260ms.
+Timing curve: cubic-bezier(0.2, 0.8, 0.2, 1).
+Initial S1 is immediately visible; no opening animation on page load.
+If closing a preceding row would move the clicked header,
+compensate only enough to preserve that header’s screen position.
+Do not scroll to the section top.
+Keyboard activation: Enter/Space.
+Expose expanded state and associated panel.
+Reduced-motion preference: instantaneous state change.
+
+CTA geometry:
+Desktop 264×52; mobile full content width×52.
+Label region: local x=24, y=16, width=buttonWidth−72, height=20.
+Optional arrow: local x=buttonWidth−36, y=20, width=12, height=12.
+Hover-capable devices: arrow moves 2px over 120ms.
+Pressed state: scale 0.985 over 80ms.
+No continuous button animation.
+Visible focus outline: 3px, offset 3px.
+All CTA instances use the same supplied destination.
+
+Mobile sticky CTA:
+Appears only after the hero CTA has exited above the viewport.
+Disappears when the final CTA intersects the viewport.
+Bar height = 76 + bottom safe-area inset.
+At 390×844 with zero inset:
+bar = (0, 768, 390, 76), viewport coordinates.
+button = (20, 780, 350, 52), viewport coordinates.
+Add safe-area accommodation without covering content.
+The bar must not repeatedly slide in and out during minor scroll changes.
+
+No scroll-jacking.
+No autoplay media.
+No ambient motion.
+No delayed hero text reveals.
+Closed service titles remain fully readable.

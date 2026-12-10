@@ -1,0 +1,33 @@
+{
+  "H": "Ristrutturazioni chiavi in mano a Firenze",
+  "S": "Se lo puoi immaginare, noi lo possiamo realizzare.",
+  "P": "Diamo forma ai tuoi sogni e seguiamo noi tutto il lavoro, dalla prima idea alla casa pronta, che sarai felice di chiamare TUA. Ti contattiamo quando serve il tuo sì. Del resto ci occupiamo noi.",
+  "CTA": "Richiedi un sopralluogo",
+  "N": "Senza impegno, per capire da dove partire",
+  "I": "Una casa che ti somiglia.",
+  "I1": "Fare lavori in casa significa intervenire nel luogo in cui vuoi stare bene ogni giorno. Sapere che chi ci lavorerà ne comprende l’importanza ti aiuta ad affrontare le scelte con più serenità.",
+  "I2": "È quindi importante affidarsi a professionisti che comprendano la tua idea di casa e e sappiano tradurla in spazi ben rifiniti e funzionali. Portiamo in ogni lavorazione l’esperienza dei nostri artigiani fiorentini, per un risultato che rispecchi le tue esigenze e duri nel tempo.",
+  "W": "Chiavi in mano a 370°. La cura fa quel giro in più.",
+  "W1": "Coordinare da soli artigiani, materiali e appuntamenti richiede tempo.",
+  "W2": "Quando ci si trova a decidere tutto da soli, tra pareri diversi e soluzioni che non convincono, anche il risultato comincia a sembrare incerto.",
+  "W3": "Per questo abbiamo scelto il chiavi in mano fin dagli inizi: da oltre 30 anni offriamo un unico interlocutore che segue l’intero processo, dalla prima idea alla riconsegna delle chiavi. Gestiamo noi le lavorazioni e forniture e ti coinvolgiamo quando serve una tua decisione.",
+  "G": "Le Nostre Garanzie",
+  "guarantees": [
+    {"title": "Chiarezza su costi e spese.", "description": "Mettiamo in chiaro lavorazioni, materiali, costi e tempi, così sai cosa aspettarti prima che inizi il cantiere."},
+    {"title": "Sempre al corrente.", "description": "Saprai come avanzano i lavori, quali scelte servono e chi contattare per avere una risposta."},
+    {"title": "Il tempo necessario per farlo bene.", "description": "Dedichiamo a ogni fase il tempo necessario, anche alle lavorazioni che non vedrai più. Per un risultato da apprezzare oggi e negli anni."},
+    {"title": "Rispetto per i vostri spazi.", "description": "Proteggiamo ciò che va conservato e lavoriamo con ordine, anche quando l’intervento riguarda solo una parte della casa."}
+  ],
+  "T": "Quello che facciamo.",
+  "services": [
+    {"title": "Ristrutturazioni complete chiavi in mano", "description": "Rinnoviamo l’intero appartamento con un unico coordinamento, dalle demolizioni alle finiture. Alle opere murarie e agli impianti si aggiungono pavimenti, rivestimenti, cartongessi, tinteggiature e posa di porte e infissi."},
+    {"title": "Rifacimento del bagno", "description": "Nuove tubazioni e scarichi, impermeabilizzazione e sostituzione delle superfici: il rinnovo del bagno comprende tutte le lavorazioni, fino alla posa di pavimenti e rivestimenti e al montaggio di sanitari, docce e rubinetteria."},
+    {"title": "Impianti elettrici, idraulici e termici", "description": "Installiamo o sostituiamo reti elettriche e idrico-sanitarie, sistemi di riscaldamento e climatizzazione. L’intervento si conclude con le verifiche finali e il rilascio della documentazione di conformità prevista."},
+    {"title": "Restauro e risanamento conservativo", "description": "Case storiche e rustici richiedono lavorazioni compatibili con le strutture esistenti. Recuperiamo murature, solai ed elementi di valore, preservando il carattere dell’edificio attraverso materiali adeguati e tecniche conservative."},
+    {"title": "Frazionamenti e cambi di destinazione d’uso", "description": "Per dividere un immobile in più appartamenti o trasformare altri locali in abitazioni, modifichiamo la distribuzione degli spazi e adeguiamo gli impianti. Il servizio comprende il coordinamento tecnico e gli aggiornamenti catastali necessari."},
+    {"title": "Nuove costruzioni e ampliamenti", "description": "Costruiamo abitazioni da zero e aggiungiamo nuovi spazi alle case esistenti. Il percorso costruttivo parte da scavi e fondazioni, comprende le strutture portanti e le coperture e arriva al completamento degli interni."},
+    {"title": "Tetti, coperture e facciate", "description": "Manutenzioni e rifacimenti per proteggere l’esterno della casa: impermeabilizzazioni, isolamento termico, ripristino degli intonaci e nuove tinteggiature. Completiamo le opere con la sistemazione di grondaie e pluviali."}
+  ],
+  "F": "Il primo passo è un sopralluogo, senza impegno.",
+  "FP": "Vediamo insieme gli spazi, ascoltiamo cosa vorresti cambiare e ti aiutiamo a capire come procedere."
+}
