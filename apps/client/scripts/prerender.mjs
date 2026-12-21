@@ -328,11 +328,11 @@ async function run() {
     writeFileSync(htmlPath, rendered);
     console.log("[prerender] home page baked into dist/index.html");
 
-    // Bake the three explicitly requested empty page shells as separate static
-    // entry points. They contain shared navigation/footer but no main content.
+    // Bake the three routes as separate static
+    // entry points, including the populated services and gallery pages.
     for (const [slug, title] of [
       ["servizi", "Servizi"],
-      ["lavori", "Lavori"],
+      ["lavori", "Galleria lavori"],
       ["richiedi-un-sopralluogo", "Richiedi un sopralluogo"],
     ]) {
       window.history.replaceState(null, "", `/${slug}/`);
@@ -343,7 +343,7 @@ async function run() {
       const directory = resolve(cwd, "dist", slug);
       mkdirSync(directory, { recursive: true });
       writeFileSync(resolve(directory, "index.html"), pageHtml);
-      console.log(`[prerender] blank page baked into dist/${slug}/index.html`);
+      console.log(`[prerender] page baked into dist/${slug}/index.html`);
     }
   } catch (e) {
     return warnAndSkip("render failed", e);

@@ -15,10 +15,10 @@ const photographs = [
 
 const heroPhotographs = [
   { image: 'home.hero-tuscan-loft.webp', alt: 'Interno toscano con parete in mattoni, travi a vista, scala e pouf blu', width: 1024, height: 1536 },
-  { image: 'home.hero-brick-living-room.png', alt: 'Soggiorno con mattoni a vista, poltrone e lucernari', width: 1359, height: 2048 },
+  { image: 'home.hero-brick-living-room.png', alt: 'Soggiorno con mattoni a vista, poltrone e lucernari', width: 1359, height: 2048, desktopPosition: '50% 55%' },
   { image: 'home.hero-open-plan-updated.webp', alt: 'Soggiorno e cucina contemporanea con tavolo da pranzo', width: 1448, height: 1086, position: '73.4% center' },
-  { image: 'home.hero-airy-kitchen-updated.png', alt: 'Cucina moderna con mobili scuri e pianta', width: 1086, height: 1448 },
-  { image: 'home.hero-parquet-updated.webp', alt: 'Soggiorno luminoso con parquet e divani chiari', width: 1448, height: 1086, position: '3% center' },
+  { image: 'home.hero-airy-kitchen-updated.png', alt: 'Cucina moderna con mobili scuri e pianta', width: 1086, height: 1448, desktopPosition: '50% 50%' },
+  { image: 'home.hero-parquet-updated.webp', alt: 'Soggiorno luminoso con parquet e divani chiari', width: 1448, height: 1086, position: '3% center', desktopPosition: 'left 55%' },
   { image: 'home.hero-taupe-kitchen-updated.webp', alt: 'Cucina con finiture in legno e accesso al balcone', width: 1086, height: 1448 },
   { image: 'home.hero-loft-staircase.webp', alt: 'Soppalco ristrutturato con parapetto in legno e lucernari', width: 1637, height: 961, position: '100% center' },
 ];
@@ -45,7 +45,7 @@ export function HeroProjectSlideshow() {
         <img key={item.image} className={`hero-image ${item.width > item.height ? 'hero-image-landscape' : 'hero-image-portrait'} ${index === active ? 'is-on' : ''}`}
           data-image-slot={index === 0 ? 'home.hero' : undefined}
           src={'/assets/slots/' + item.image} alt={item.alt} aria-hidden={index !== active}
-          style={{ objectPosition: item.position }} width={item.width} height={item.height} fetchPriority={index === 0 ? 'high' : 'low'} loading="eager" />
+          style={{ '--mobile-position': item.position ?? (item.width > item.height ? 'center' : 'center bottom'), '--desktop-position': item.desktopPosition ?? item.position ?? 'center' } as React.CSSProperties} width={item.width} height={item.height} fetchPriority={index === 0 ? 'high' : 'low'} loading="eager" />
       ))}
     </div>
   );

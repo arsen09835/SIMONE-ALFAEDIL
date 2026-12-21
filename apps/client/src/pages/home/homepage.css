@@ -360,61 +360,6 @@
   .alfa-site .header-inner { width: calc(100% - 24px); gap: 6px; }
   .alfa-site .header-call { padding-inline: 8px; }
 }
-/* Architectural linework is fixed to each section, behind the independently
-   animated photos and raised copy panels. */
-.alfa-site .hero, .alfa-site .introduction, .alfa-site .common-options-section, .alfa-site .why-section { position: relative; isolation: isolate; }
-.alfa-site .hero::before, .alfa-site .hero::after, .alfa-site .hero-rooftops,
-.alfa-site .introduction::after, .alfa-site .why-section::before, .alfa-site .why-section::after {
-  content: ''; position: absolute; z-index: -1; pointer-events: none;
-  background-repeat: no-repeat; background-size: contain; mix-blend-mode: multiply;
-  opacity: .25;
-}
-/* Area 1: the tile detail bridges the upper edges of photo and copy. */
-.alfa-site .hero::before {
-  width: clamp(245px, 23vw, 355px); aspect-ratio: 2048 / 682;
-  left: 33.5%; top: -12px;
-  background-image: url('/assets/reference-visuals/guide-roof-tiles.webp');
-  opacity: .40;
-  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 88%, transparent);
-}
-/* Only the main stair plan, without its two separate handrail details. */
-.alfa-site .hero::after {
-  width: clamp(240px, 25vw, 360px); aspect-ratio: 1080 / 920;
-  left: 39%; bottom: 10%;
-  background-image: url('/assets/reference-visuals/guide-stair-plan.webp');
-  background-size: 148.15% auto; background-position: left top;
-  mask-image: radial-gradient(ellipse at 50% 50%, #000 35%, transparent 85%);
-}
-/* Area 2 and area 5: Florence rooflines, independent of slideshow transforms. */
-.alfa-site .hero-rooftops, .alfa-site .why-section::after {
-  width: clamp(230px, 20vw, 310px); aspect-ratio: 2048 / 682;
-  left: calc(-1 * var(--gutter)); bottom: clamp(24px, 3vw, 44px);
-  background-image: url('/assets/reference-visuals/guide-florentine-rooftops.webp');
-  background-position: left bottom; opacity: .36;
-  mask-image: linear-gradient(90deg, #000 0%, #000 78%, transparent 100%);
-}
-/* Area 3: crop out the single lower flight that climbs towards the photo.
-   The original drawing remains untouched; the surrounding flights and labels
-   are clipped out by the decorative layer. */
-.alfa-site .introduction::after {
-  --flight-width: min(65vw, 920px);
-  width: var(--flight-width); aspect-ratio: 1600 / 1417;
-  left: calc(37% - var(--flight-width) * .21875); bottom: calc(var(--flight-width) * -.095);
-  background-image: url('/assets/reference-visuals/guide-stair-section.webp');
-  background-size: 100% 100%;
-  clip-path: polygon(21.7% 75.9%, 73.5% 57.5%, 73.5% 68.5%, 21.7% 87.2%);
-  transform: rotate(-16deg); transform-origin: 22% 87%;
-  opacity: .22;
-  mask-image: linear-gradient(90deg, transparent 20%, #000 32%, #000 64%, transparent 75%);
-}
-/* Area 4: shift the arch behind the photo and copy instead of the far right. */
-.alfa-site .why-section::before {
-  width: clamp(280px, 29vw, 420px); aspect-ratio: 1600 / 1319;
-  left: 39%; top: 10px;
-  background-image: url('/assets/reference-visuals/guide-arch-perspective.webp');
-  mask-image: radial-gradient(ellipse at 48% 45%, #000 26%, transparent 84%);
-}
-.alfa-site .why-section::after { width: clamp(270px, 24vw, 370px); bottom: clamp(30px, 4vw, 60px); }
 .alfa-site .why-copy {
   --why-card-padding: clamp(16px, 1.65vw, 26px);
   position: relative; z-index: 1; min-width: 0;
@@ -422,21 +367,192 @@
   padding: var(--why-card-padding);
   background: #fff; box-shadow: var(--raised-card-shadow);
 }
-@media (max-width: 800px) {
-  /* The mobile hero is itself the photo, so its drawings remain behind it. */
-  .alfa-site .hero::before, .alfa-site .hero::after, .alfa-site .hero-rooftops { display: none; }
-  .alfa-site .introduction::after {
-    --flight-width: max(540px, 90vw);
-    left: calc(9% - var(--flight-width) * .21875);
-    bottom: calc(var(--flight-width) * -.055); opacity: .17;
-  }
-  .alfa-site .why-section::before { left: 22%; top: 6px; width: min(68vw, 340px); opacity: .18; }
-  .alfa-site .why-section::after { width: min(78vw, 360px); bottom: 3px; opacity: .28; }
-  .alfa-site .why-copy { margin: 0; }
-}
+@media (max-width: 800px) { .alfa-site .why-copy { margin: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   .alfa-site *, .alfa-site *::before, .alfa-site *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
   .alfa-site .page-loader { display: none; }
   .alfa-site [data-scroll-photo] { transform: none !important; }
 }
+
+/* Full-bleed photographic hero. The existing sequence, entry wipe and scrolling
+   photo motion are kept, but the-image layer always covers the entire section. */
+.alfa-site .hero.page-width {
+  position: relative; isolation: isolate; overflow: hidden;
+  width: 100%; max-width: none; margin: 0;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr;
+  place-items: center; min-height: calc(100svh - 88px);
+  padding: clamp(42px, 6vw, 90px) var(--gutter);
+  background: #171717; color: #fff; --wipe-color: #fff;
+}
+.alfa-site .hero-visual {
+  position: absolute; inset: 0; display: block; z-index: -1;
+  transform: none; will-change: auto;
+}
+.alfa-site .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; z-index: auto; }
+.alfa-site .hero-project-slides { transform: scale(calc(2 - var(--photo-scale, 1))); transform-origin: center; transition: transform 110ms linear; }
+.alfa-site .hero-image { object-fit: cover; object-position: var(--desktop-position, center); }
+.alfa-site .hero-photo::before { content: ''; position: absolute; inset: 0; z-index: 2; background: rgba(0,0,0,.29); pointer-events: none; }
+.alfa-site .hero-copy {
+  isolation: isolate; width: min(100%, 880px); margin: 0;
+  padding: clamp(28px, 4vw, 62px); color: #fff; --wipe-color: #fff;
+  background: transparent; box-shadow: none; text-align: left;
+}
+.alfa-site .hero-copy::before {
+  content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, rgba(0,0,0,.67), rgba(0,0,0,.48));
+  animation: contact-panel-reveal .7s ease-in-out 2.22s both;
+}
+.alfa-site .hero-title { font-size: clamp(44px, 4.7vw, 74px); line-height: 1.07; }
+.alfa-site .hero-title .hero-line-one { font-weight: 900; }
+.alfa-site .hero-title .hero-line-two { font-weight: 400; }
+.alfa-site .hero-details, .alfa-site .hero-details h3, .alfa-site .hero-visit-link, .alfa-site .hero-works-button { color: #fff; }
+.alfa-site .hero-details .hero-statement { font-size: clamp(19px, 1.7vw, 24px); font-weight: 700; }
+.alfa-site .hero-email { position: static; width: auto; max-width: none; padding: 0; margin-top: 6px; color: #fff; text-align: left; }
+.alfa-site .hero-email a { color: inherit; }
+.alfa-site .intro-reading { max-width: 1080px; margin: 0 0 clamp(58px, 6vw, 94px); }
+.alfa-site .intro-reading .section-eyebrow { color: #000; }
+.alfa-site .intro-reading .section-copy { max-width: 940px; }
+.alfa-site .advantages-section { margin-top: clamp(54px, 6vw, 90px); }
+.alfa-site .advantages-list { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1200px; }
+.alfa-site .advantage-item { padding: clamp(12px, 1.4vw, 22px); }
+.alfa-site .final-section { background: #000; }
+.alfa-site .final-inner { max-width: none; padding: 0; }
+.alfa-site .final-inner::before { background: linear-gradient(90deg, #101010 0%, #000 88%); inset: -20px -20px -20px -20px; }
+.alfa-site .final-section .section-title { max-width: 900px; }
+@media (max-width: 800px) {
+  .alfa-site .hero.page-width { min-height: calc(100svh - 76px); padding: 36px var(--gutter) 54px; }
+  .alfa-site .hero-visual { position: absolute; inset: 0; display: block; }
+  .alfa-site .hero-image { object-position: var(--mobile-position, center); }
+  .alfa-site .hero-photo::before { background: rgba(0,0,0,.36); }
+  .alfa-site .hero-copy { padding: clamp(21px, 4.5vw, 40px); }
+  .alfa-site .hero-title { font-size: clamp(35px, 7.3vw, 56px); }
+  .alfa-site .advantages-list { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
+}
+@media (max-width: 540px) {
+  .alfa-site .hero.page-width { padding: 32px 18px 55px; }
+  .alfa-site .hero-copy { padding: 22px 18px; }
+  .alfa-site .hero-title { font-size: clamp(31px, 8.4vw, 45px); margin-bottom: 20px; }
+  .alfa-site .hero-details { gap: 16px; }
+  .alfa-site .hero-email { font-size: 15px; }
+  .alfa-site .advantages-list { gap: 20px; }
+  .alfa-site .advantage-item { padding: 12px 8px; min-height: calc((100vw - 2 * var(--gutter) - 20px) / 2); }
+}
+
+/* Imported Alfa service and gallery content: Satoshi, black/white palette,
+   the site's existing animated wipes, and original photographs. */
+@font-face {
+  font-family: Satoshi;
+  src: url('/assets/fonts/satoshi-variable.ttf') format('truetype');
+  font-style: normal; font-weight: 300 900; font-display: swap;
+}
+.alfa-site .imported-type { font-family: Satoshi, Lato, Arial, sans-serif; }
+.alfa-site .imported-type .section-title { font-weight: 800; letter-spacing: -.045em; }
+.alfa-site .dark-surface { --ink: #fff; --body: #d3d3d3; --wipe-color: #fff; background: #000; color: #fff; }
+.alfa-site .dark-surface .eyebrow-marker::before { background: #fff; }
+.alfa-site .dark-surface .photo-frame[data-reveal]::after { background: #fff; }
+.alfa-site .service-card-grid { margin-top: clamp(28px, 4vw, 52px); display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px,2.1vw,30px); }
+.alfa-site .service-card { display: flex; flex-direction: column; justify-content: flex-end; color: #fff; aspect-ratio: 3/4; isolation: isolate; }
+.alfa-site .service-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .75s var(--ease); }
+.alfa-site .service-card:hover img, .alfa-site .service-card:focus-visible img { transform: scale(1.05); }
+.alfa-site .service-card::before { position: absolute; content: ''; inset: 0; z-index: 1; background: linear-gradient(0deg,rgba(0,0,0,.87),rgba(0,0,0,.22) 63%,transparent); pointer-events: none; }
+.alfa-site .service-card-content { position: relative; z-index: 2; padding: clamp(18px,2.3vw,36px); }
+.alfa-site .service-card-number { font-size: 14px; letter-spacing: .12em; }
+.alfa-site .service-card h3 { font-size: clamp(23px,2.2vw,34px); font-weight: 600; line-height: 1.12; letter-spacing: -.03em; margin: 8px 0 23px; }
+.alfa-site .service-card-link { display: inline-flex; gap: 10px; align-items: center; font-size: 14px; font-weight: 700; }
+.alfa-site .service-card-link svg { transition: transform .45s var(--ease); }
+.alfa-site .service-card:hover .service-card-link svg { transform: translateX(5px); }
+.alfa-site .service-feature { --feature-bg: #fff; }
+.alfa-site .service-feature.dark-surface { --feature-bg: #000; }
+.alfa-site .service-feature-row { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: clamp(40px,6.25vw,100px); align-items: center; }
+.alfa-site .service-flip .service-collage { order: 2; }
+.alfa-site .service-collage { position: relative; aspect-ratio: 1/1.02; }
+.alfa-site .service-collage-photo { position: absolute; overflow: hidden; box-shadow: 0 8px 28px rgba(0,0,0,.12); }
+.alfa-site .service-collage-photo img { width: 100%; height: 100%; object-fit: cover; }
+.alfa-site .service-collage .c1 { top: 0; left: 0; width: 62%; height: 64%; }
+.alfa-site .service-collage .c2 { top: 10%; right: 0; width: 34%; height: 42%; }
+.alfa-site .service-collage .c3 { bottom: 0; left: 28%; width: 46%; height: 46%; border: 8px solid var(--feature-bg); }
+.alfa-site .service-flip .service-collage .c1 { left: auto; right: 0; }
+.alfa-site .service-flip .service-collage .c2 { right: auto; left: 0; }
+.alfa-site .service-flip .service-collage .c3 { left: auto; right: 28%; }
+.alfa-site .collage-bagni .c1 { width: 64%; height: 56%; }
+.alfa-site .collage-bagni .c2 { top: 6%; width: 40%; height: 58%; }
+.alfa-site .collage-bagni .c3 { left: 16%; width: 44%; height: 42%; }
+.alfa-site .collage-esterni .c2 { top: 14%; width: 44%; height: 36%; }
+.alfa-site .service-big-number { display: block; font-size: clamp(45px,5vw,76px); font-weight: 300; line-height: 1; color: #919191; margin-bottom: 12px; }
+.alfa-site .service-feature-copy .section-copy { max-width: 640px; }
+.alfa-site .service-feature-copy .visit-button { margin-top: 8px; }
+.alfa-site .project-heading { max-width: 790px; margin: 0 0 clamp(32px,5vw,76px); }
+.alfa-site .project-heading p, .alfa-site .gallery-heading p:not(.section-eyebrow) { margin-top: 20px; color: #d3d3d3; }
+.alfa-site .project-main { display: grid; place-items: center; aspect-ratio: 16/9; width: 100%; background: #171717; }
+.alfa-site .project-main-img, .alfa-site .project-comparison img { width: 100%; height: 100%; object-fit: contain; }
+.alfa-site .project-main-img { animation: project-fade .45s ease both; }
+@keyframes project-fade { from { opacity: .35; } to { opacity: 1; } }
+.alfa-site .project-comparison { position: absolute; inset: 0; pointer-events: none; background: #171717; }
+.alfa-site .project-divider { position: absolute; inset-block: 0; width: 2px; background: #fff; pointer-events: none; }
+.alfa-site .project-divider span { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); height: 36px; width: 36px; display: grid; place-items: center; background: #fff; color: #000; border-radius: 50%; }
+.alfa-site .project-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; }
+.alfa-site .project-main:focus-within .project-divider span { outline: 2px solid #fff; outline-offset: 3px; }
+.alfa-site .project-arrow, .alfa-site .lightbox-control { position: absolute; z-index: 3; width: 44px; height: 44px; display: grid; place-items: center; background: rgba(0,0,0,.72); color: #fff; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; }
+.alfa-site .project-arrow { top: 50%; transform: translateY(-50%); }
+.alfa-site .project-prev { left: 14px; }
+.alfa-site .project-next { right: 14px; }
+.alfa-site .project-before { position: absolute; bottom: 16px; left: 16px; padding: 7px 12px; color: #fff; background: #000; }
+.alfa-site .project-description { padding-top: clamp(28px,4vw,55px); }
+.alfa-site .project-meta { display: flex; align-items: flex-start; gap: clamp(16px,3vw,40px); }
+.alfa-site .project-meta .section-eyebrow { color: #ccc; margin-bottom: 8px; }
+.alfa-site .project-description > p { max-width: 860px; color: #d3d3d3; margin-top: 26px; }
+.alfa-site .project-thumbnails { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 10px; margin-top: 30px; }
+.alfa-site .project-thumbnails button { position: relative; padding: 0; border: 2px solid transparent; background: #171717; opacity: .72; aspect-ratio: 4/3; overflow: hidden; transition: opacity .25s, border-color .25s; }
+.alfa-site .project-thumbnails button[aria-pressed="true"], .alfa-site .project-thumbnails button:hover { opacity: 1; border-color: #fff; }
+.alfa-site .project-thumbnails img { width: 100%; height: 100%; object-fit: cover; }
+.alfa-site .project-thumbnails span { position: absolute; bottom: 5px; left: 5px; color: #fff; background: rgba(0,0,0,.8); font-size: 12px; padding: 2px 6px; }
+.alfa-site .gallery-heading { border-top: 1px solid #343434; padding: clamp(54px,8vw,112px) 0; }
+.alfa-site .gallery-heading .section-eyebrow { color: #ccc; }
+.alfa-site .gallery-heading p:not(.section-eyebrow) { max-width: 720px; }
+.alfa-site .gallery-filters { display: grid; gap: 14px; margin-bottom: 36px; }
+.alfa-site .gallery-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.alfa-site .gallery-filter-row > span { flex: 0 0 92px; color: #6e6e6e; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.alfa-site .gallery-chip { border: 1px solid #bcbcbc; color: #000; background: transparent; padding: 9px 16px; border-radius: 30px; font-size: 14px; font-weight: 500; transition: background .2s, color .2s; }
+.alfa-site .gallery-chip small { opacity: .65; margin-left: 4px; }
+.alfa-site .gallery-chip[aria-pressed="true"] { border-color: #000; background: #000; color: #fff; }
+.alfa-site .gallery-chip:hover { border-color: #000; }
+.alfa-site .gallery-count { margin-bottom: 24px; color: #6e6e6e; font-size: 14px; }
+.alfa-site .gallery-grid { columns: 3 300px; column-gap: 18px; }
+.alfa-site .gallery-tile { position: relative; display: block; width: 100%; padding: 0; border: 0; margin: 0 0 18px; break-inside: avoid; cursor: zoom-in; }
+.alfa-site .gallery-tile img { width: 100%; height: auto; transition: transform .8s var(--ease); }
+.alfa-site .gallery-tile:hover img { transform: scale(1.04); }
+.alfa-site .gallery-tag { position: absolute; bottom: 12px; left: 12px; color: #fff; background: rgba(0,0,0,.72); border-radius: 20px; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; padding: 4px 10px; }
+.alfa-site .gallery-lightbox { position: fixed; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 18px; border: 0; background: rgba(0,0,0,.96); color: #fff; }
+.alfa-site .gallery-lightbox[open] { display: grid; grid-template-rows: minmax(0,1fr) auto; place-items: center; }
+.alfa-site .gallery-lightbox::backdrop { background: #000; }
+.alfa-site .gallery-lightbox img { width: auto; height: auto; max-width: 92vw; max-height: 83dvh; object-fit: contain; }
+.alfa-site .gallery-lightbox-caption { text-align: center; font-size: 14px; padding: 14px 26px; }
+.alfa-site .lightbox-close { top: 18px; right: 18px; }
+.alfa-site .lightbox-prev { top: 50%; left: 18px; transform: translateY(-50%); }
+.alfa-site .lightbox-next { top: 50%; right: 18px; transform: translateY(-50%); }
+@media (max-width: 800px) {
+  .alfa-site .service-card-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+  .alfa-site .service-card-content { padding: 14px; }
+  .alfa-site .service-card h3 { font-size: 19px; margin-bottom: 12px; }
+  .alfa-site .service-feature-row { grid-template-columns: 1fr; gap: 35px; }
+  .alfa-site .service-flip .service-collage { order: 0; }
+  .alfa-site .service-collage { width: min(100%, 620px); margin-inline: auto; }
+  .alfa-site .gallery-grid { columns: 2 210px; column-gap: 12px; }
+  .alfa-site .gallery-tile { margin-bottom: 12px; }
+}
+@media (max-width: 540px) {
+  .alfa-site .service-card-grid { grid-template-columns: 1fr; gap: 20px; }
+  .alfa-site .service-card { aspect-ratio: 4/3; }
+  .alfa-site .service-card-content { padding: 20px; }
+  .alfa-site .service-card h3 { font-size: 25px; }
+  .alfa-site .service-collage .c3 { border-width: 5px; }
+  .alfa-site .project-main { aspect-ratio: 4/3; }
+  .alfa-site .project-arrow { width: 34px; height: 34px; }
+  .alfa-site .project-thumbnails { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+  .alfa-site .gallery-filter-row > span { flex: 0 0 100%; }
+  .alfa-site .gallery-chip { padding: 7px 11px; font-size: 13px; }
+  .alfa-site .gallery-grid { columns: 2; }
+  .alfa-site .gallery-tag { font-size: 10px; left: 6px; bottom: 6px; padding: 3px 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .alfa-site .hero-project-slides { transform: none; } }

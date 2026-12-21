@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowUpRight, ClipboardList, House, Menu, MessagesSquare, Phone, Ruler, X } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
+import { ServiceOverview, ServicesContent, GalleryContent } from './components/ImportedContent';
 import { copy, contact } from './copy';
 import { HeroProjectSlideshow, ReferenceTeamSlideshow, WorkUnderlineLink } from './components/ReferenceVisuals';
 import './homepage.css';
@@ -9,8 +10,29 @@ const advantageIcons = [ClipboardList, MessagesSquare, Ruler, House] as const;
 
 type BlankPage = 'servizi' | 'lavori' | 'richiedi-un-sopralluogo';
 
-function WipeLine({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function WipeLine({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <span className={`wipe-line ${className}`}><span className="wipe-ink">{children}</span></span>;
+}
+
+function FinalCTA() {
+  return (
+    <section id="sopralluogo" className="final-section" aria-labelledby="final-title">
+          <div className="page-width final-inner" data-reveal>
+            <p className="section-eyebrow eyebrow-marker">CONTATTACI</p>
+            <h2 id="final-title" className="section-title"><WipeLine>{copy.finalTitle}</WipeLine></h2>
+            <div className="final-bottom" data-fade>
+              <div className="section-copy contact-copy">
+                <h3>{copy.finalIntro}</h3><h3>{copy.finalPrompt}</h3>
+              </div>
+              <div className="contact-actions">
+                <a className="visit-button sheen-cta" href={contact.phone}><Phone size={18} aria-hidden="true" /><span>Chiama</span></a>
+                <a className="visit-button sheen-cta" href={contact.whatsapp} target="_blank" rel="noreferrer"><img src="/assets/whatsapp-contact.svg" width="22" height="22" alt="" /><span>Scrivi su WhatsApp</span></a>
+              </div>
+              <p className="contact-email">preferisci tramite email? Scrivici a <a href={contact.gmail} target="_blank" rel="noreferrer">alfaedilfirenze@alfaedil.it</a></p>
+            </div>
+          </div>
+        </section>
+  );
 }
 
 export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
@@ -44,6 +66,7 @@ export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     update();
+    if (location.hash) requestAnimationFrame(() => { document.getElementById(location.hash.slice(1))?.scrollIntoView(); });
     const navObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) setActiveSection(entry.target.getAttribute('data-nav-section') || 'home');
@@ -78,7 +101,7 @@ export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
   const homeHref = blankPage ? '/#home' : '#home';
   const visitLinkLabel = 'Richiedi il nostro sopralluogo';
   return (
-    <div ref={site} className={blankPage ? 'alfa-site blank-page' : 'alfa-site home-page'}>
+    <div ref={site} className={blankPage ? `alfa-site ${blankPage === 'richiedi-un-sopralluogo' ? 'blank-page' : 'content-page'}` : 'alfa-site home-page'}>
       {!blankPage && <div className="page-loader" aria-hidden="true">
         <div className="loader-mark">
           <div className="loader-dots"><i /><i /><i /></div>
@@ -101,63 +124,56 @@ export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
         </div>
       </header>
 
-      {blankPage ? <main className="blank-page-content" /> : <main>
+      {blankPage === "servizi" ? <main><ServicesContent /><FinalCTA /></main> : blankPage === "lavori" ? <main><GalleryContent /><FinalCTA /></main> : blankPage ? <main className="blank-page-content" /> : <main>
         <section id="home" className="hero page-width" data-nav-section="home" aria-labelledby="hero-title">
-          <span className="hero-rooftops" aria-hidden="true" />
           <div className="hero-visual" data-scroll-photo>
             <div className="hero-photo photo-frame">
               <HeroProjectSlideshow />
             </div>
-            <p className="hero-email hero-tail">Preferisci tramite email? Scrivici a <a href={contact.gmail} target="_blank" rel="noreferrer">alfaedilfirenze@alfaedil.it</a></p>
           </div>
           <div className="hero-copy">
-            <p className="hero-eyebrow eyebrow-marker">{copy.heroService}</p>
-            <h1 id="hero-title" className="hero-title" aria-label={copy.heroTitle}>
-              <WipeLine className="hero-line-one">Immagina la Casa che desideri.</WipeLine>
-              <WipeLine className="hero-line-two">La realizziamo <span className="light-title">noi!</span></WipeLine>
+            <h1 id="hero-title" className="hero-title" aria-label={copy.heroTitle + " — " + copy.heroSubtitle}>
+              <WipeLine className="hero-line-one">{copy.heroTitle}</WipeLine>
+              <WipeLine className="hero-line-two"><span className="light-title">{copy.heroSubtitle}</span></WipeLine>
             </h1>
             <div className="hero-tail hero-details">
-              <div className="hero-message-box">
-                <p>{copy.heroBody}</p>
-                <h3>{copy.heroFollowup}<br />{copy.heroFollowupEnd}</h3>
-              </div>
-              <p><a className="hero-visit-link" href="/richiedi-un-sopralluogo/">{visitLinkLabel}</a>{copy.heroContact.slice(visitLinkLabel.length)}</p>
+              <h3 className="hero-statement">{copy.heroBody}</h3>
+              <p><a className="hero-visit-link" href="#sopralluogo">{visitLinkLabel}</a>{copy.heroContact.slice(visitLinkLabel.length)}</p>
               <div className="hero-actions">
                 <a className="visit-button hero-call-button sheen-cta" href={contact.phone}><Phone size={18} aria-hidden="true" /><span>CHIAMA</span></a>
                 <WorkUnderlineLink className="hero-works-button" href="/lavori/">Vedi lavori</WorkUnderlineLink>
               </div>
+              <p className="hero-email">Preferisci tramite email? Scrivici a <a href={contact.gmail} target="_blank" rel="noreferrer">alfaedilfirenze@alfaedil.it</a></p>
             </div>
           </div>
         </section>
 
         <section id="una-casa" className="introduction page-width section-space" aria-labelledby="intro-title">
-          <div className="intro-feature-grid">
-            <div className="intro-text-column">
-              <div className="intro-reading" data-reveal>
-                <h2 id="intro-title" className="section-title"><WipeLine>{copy.introTitle}</WipeLine></h2>
-                <div className="section-copy" data-fade>
-                  <p>{copy.introOne}</p>
-                  <p>{copy.introTwo}</p>
-                </div>
-              </div>
-              <section className="advantages-section" aria-label="Vantaggi" data-reveal>
-                <div className="advantages-list" data-fade>
-                  {copy.advantageItems.map((item, index) => {
-                    const Icon = advantageIcons[index];
-                    return (
-                      <article className="advantage-item" key={item.title}>
-                        <Icon className="advantage-icon" size={30} strokeWidth={1.45} aria-hidden="true" />
-                        <h3>{item.title}</h3><p>{item.body}</p>
-                      </article>
-                    );
-                  })}
-                </div>
-              </section>
-            </div>
-            <div className="intro-photo photo-frame" data-reveal data-scroll-photo>
-              <img src="/assets/reference-visuals/intro-sculptural-partition.png" alt="Divisorio scultoreo con nicchie espositive realizzato in un interno" width="966" height="1629" loading="lazy" />
+          <div className="intro-reading" data-reveal>
+            <p className="section-eyebrow eyebrow-marker">{copy.introLabel}</p>
+            <h2 id="intro-title" className="section-title"><WipeLine>{copy.introTitle}</WipeLine></h2>
+            <div className="section-copy" data-fade>
+              <p>{copy.introOne}</p>
+              <p>{copy.introTwo}</p>
+              <p>{copy.introThree}</p>
+              <p>{copy.introFour}</p>
+              <p>{copy.introFive}</p>
             </div>
           </div>
+          <ServiceOverview />
+          <section className="advantages-section" aria-label="Vantaggi" data-reveal>
+            <div className="advantages-list" data-fade>
+              {copy.advantageItems.map((item, index) => {
+                const Icon = advantageIcons[index];
+                return (
+                  <article className="advantage-item" key={item.title}>
+                    <Icon className="advantage-icon" size={30} strokeWidth={1.45} aria-hidden="true" />
+                    <h3>{item.title}</h3><p>{item.body}</p>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
         </section>
 
         <section id="opzioni-comuni" className="common-options-section section-space" aria-labelledby="common-options-title">
@@ -189,28 +205,12 @@ export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
                 <WipeLine>Chiavi in mano a <strong>370°.</strong></WipeLine>
                 <WipeLine className="later-wipe"><span className="light-title">La cura fa quel giro in più.</span></WipeLine>
               </h2>
-              <div className="section-copy" data-fade><p>{copy.whyIntro}</p><p>{copy.whyEnergy}</p><p>{copy.whyThree}</p></div>
+              <div className="section-copy" data-fade><p>{copy.whyIntro}</p><p>{copy.whyEnergy}</p></div>
             </div>
           </div>
         </section>
 
-        <div id="servizi" className="services-anchor" aria-hidden="true" />
-        <section id="sopralluogo" className="final-section" aria-labelledby="final-title">
-          <div className="page-width final-inner" data-reveal>
-            <p className="section-eyebrow eyebrow-marker">CONTATTACI</p>
-            <h2 id="final-title" className="section-title"><WipeLine>{copy.finalTitle}</WipeLine></h2>
-            <div className="final-bottom" data-fade>
-              <div className="section-copy contact-copy">
-                <h3>{copy.finalIntro}</h3><h3>{copy.finalPrompt}</h3>
-              </div>
-              <div className="contact-actions">
-                <a className="visit-button sheen-cta" href={contact.phone}><Phone size={18} aria-hidden="true" /><span>Chiama</span></a>
-                <a className="visit-button sheen-cta" href={contact.whatsapp} target="_blank" rel="noreferrer"><img src="/assets/whatsapp-contact.svg" width="22" height="22" alt="" /><span>Scrivi su WhatsApp</span></a>
-              </div>
-              <p className="contact-email">preferisci tramite email? Scrivici a <a href={contact.gmail} target="_blank" rel="noreferrer">alfaedilfirenze@alfaedil.it</a></p>
-            </div>
-          </div>
-        </section>
+        <FinalCTA />
       </main>}
 
       <footer className="site-footer"><div className="page-width footer-inner"><a href={homeHref} aria-label="Alfa Restauri Firenze — HOME"><img src="/assets/slots/brand.logo.png" width="140" height="70" alt="Alfa Restauri Firenze" /></a><span>{copy.service}</span><a className="footer-top sheen-cta sheen-icon-only" href={homeHref} aria-label="Torna a HOME"><ArrowUpRight size={24} aria-hidden="true" /></a></div></footer>

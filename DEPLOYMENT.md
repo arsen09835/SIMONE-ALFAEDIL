@@ -1,6 +1,6 @@
 # Alfa Restauri Firenze — deployment
 
-This repository contains the complete editable site source and the production static build from the published Alfa Restauri Firenze Site, version 36 (source commit `7f2607f1dd91871c446a07db14473475593f3ac6`).
+This repository contains the complete editable site source and the production static build of the GitHub edition of Alfa Restauri Firenze, independently updated from the version 36 baseline.
 
 ## Deploy the exact current version
 
