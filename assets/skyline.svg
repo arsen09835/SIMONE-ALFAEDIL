@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 100">
+    <defs>
+      <pattern id="diagonal-lines" width="20" height="7" patternUnits="userSpaceOnUse">
+        <rect x="0" y="0" width="5" height="10" fill="#8EC654"/>
+        <line x1="0" y1="10" x2="10" y2="0" stroke="gray" stroke-width="1.75"/>
+      </pattern>
+<pattern id="horizontal-lines" width="20" height="5" patternUnits="userSpaceOnUse">
+  <rect x="0" y="0" width="5" height="10" fill="#8EC654"/>
+  <line x1="20" y1="3.5" x2="10" y2="3.5" stroke="gray" stroke-width="1.75"/>
+</pattern>
+    </defs>
+    <path id="cityscape-path" d="M0,100 L40,100 L40,80 L60,70 L60,100 L80,100 L80,50 L100,50 L100,100 L120,100 L120,40 L140,40 L140,100 L160,100 L160,50 L180,40 L180,100 L200,100 L200,50 L210,40 L220,50 L220,100 L240,100 L240,90 L260,90 L260,100 L280,100 L280,60 L300,40 L300,100 L320,100 L320,70 L340,80 L340,100 L360,100 L360,70 L380,70 L380,100 L400,100 L400,50 L420,50 L420,100 L440,100 L440,90 L460,90 L460,100 L480,100 L480,60 L500,60 L500,100 L520,100 L520,80 L540,70 L540,100 L560,100 L560,50 L580,50 L580,100 L600,100 L600,80 L620,80 L620,100 L640,100 L640,70 L660,70 L660,100 L680,100 L680,60 L700,60 L700,100 L720,100 L720,90 L740,90 L740,100 L760,100 L760,70 L780,80 L780,100 L800,100 L800,50 L820,50 L820,100 L840,100 L840,80 L860,80 L860,100 L880,100 L880,60 L900,60 L900,100 L920,100 L920,90 L940,90 L940,100 L960,100 L960,70 L980,70 L980,100 L1000,100 L1020,100 L1020,80 L1040,80 L1040,100 L1060,100 L1060,70 L1080,70 L1080,100 L1100,100 L1100,50 L1120,60 L1120,100 L1140,100 L1140,80 L1160,90 L1160,100 L1180,100 L1180,70 L1200,70 L1200,100 L1220,100 L1220,50 L1240,50 L1240,100 L1260,100 L1260,80 L1280,80 L1280,100 L1300,100 L1300,70 L1320,70 L1320,100 L1340,100 L1340,60 L1360,60 L1360,100 L1380,100 L1380,90 L1400,90 L1400,100 L1420,100 L1420,20 L1440,30 L1440,100 L1460,100 L1460,60 L1480,60 L1480,100 L1500,100 Z"/>
+    
+    <!-- Apply pattern to every other building -->
+    <g class="pattern-buildings">
+    
+      <rect x="80" y="50" width="20" height="50"/>
+      <rect x="120" y="40" width="20" height="60"/>
+      <rect x="200" y="50" width="20" height="50"/>
+      <rect x="280" y="60" width="20" height="50"/>
+      <rect x="360" y="70" width="20" height="80"/>
+      <rect x="400" y="50" width="20" height="80"/>
+      <rect x="440" y="90" width="20" height="80"/>
+      <rect x="480" y="60" width="20" height="80"/>
+      <rect x="680" y="60" width="20" height="80"/>
+      <rect x="720" y="90" width="20" height="80"/>
+      <rect x="760" y="80" width="20" height="80"/>
+      <rect x="800" y="50" width="20" height="80"/>
+      <rect x="840" y="80" width="20" height="80"/>
+      <rect x="880" y="60" width="20" height="80"/>
+      <rect x="640" y="70" width="20" height="80"/>
+      <rect x="1060" y="70" width="20" height="80"/>
+      <rect x="1180" y="80" width="20" height="80"/>
+      <rect x="1220" y="50" width="20" height="80"/>
+      <rect x="1260" y="80" width="20" height="80"/>
+      <rect x="1300" y="70" width="20" height="80"/>
+      <rect x="1340" y="60" width="20" height="80"/>
+      <rect x="1380" y="90" width="20" height="80"/>
+      
+      <!-- Add more buildings here -->
+    </g>
+    <g class="horizontal-lines">
+      <rect x="40" y="80" width="20" height="80"/>
+      <rect x="160" y="50" width="20" height="80"/>
+      <rect x="240" y="95" width="20" height="80"/>
+      <rect x="320" y="85" width="20" height="50"/>
+      <rect x="520" y="85" width="20" height="50"/>
+      <rect x="560" y="55" width="20" height="80"/>
+      <rect x="600" y="85" width="20" height="80"/>
+      <rect x="920" y="95" width="20" height="80"/>
+      <rect x="960" y="75" width="20" height="80"/>
+      <rect x="1020" y="85" width="20" height="80"/>
+      <rect x="1100" y="55" width="20" height="80"/>
+      <rect x="1140" y="85" width="20" height="80"/>
+      <rect x="1420" y="25" width="20" height="80"/>
+      <rect x="1460" y="65" width="20" height="80"/>
+    </g>
+  </svg>

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "source": "src/App.tsx",
+  "generatedAt": "2026-12-18T20:12:57.161Z",
+  "routes": [
+    "/",
+    "/auth",
+    "/lavori",
+    "/richiedi-un-sopralluogo",
+    "/servizi"
+  ]
+}
