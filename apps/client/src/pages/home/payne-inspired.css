@@ -205,7 +205,7 @@
 .alfa-site .advantage-item p { color: #44413d; font-size: 15px; line-height: 1.75; }
 
 /* Services retain the exact existing images and copy in a restrained editorial layout. */
-.alfa-site .home-services { background: var(--alfa-stone); }
+.alfa-site .home-services { background: #fff; }
 .alfa-site .home-services .imported-type, .alfa-site.services-page .service-details { font-family: var(--alfa-body); }
 /* Keep the original three service cards and links; re-skin only. */
 .alfa-site .service-overview .section-title { font-family: var(--alfa-heading); font-size: clamp(54px,7vw,100px); font-weight: 700; line-height: 1; letter-spacing: -.045em; }
