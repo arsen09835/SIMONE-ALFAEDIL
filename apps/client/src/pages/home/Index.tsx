@@ -180,7 +180,9 @@ export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
           </div>
         </section>
 
-        <RecentWorks />
+        <div className="home-services service-overview-section section-space" data-nav-section="servizi">
+          <div className="page-width"><ServiceOverview /></div>
+        </div>
 
         <section id="una-casa" data-nav-section="home" className="introduction page-width section-space" aria-labelledby="intro-title">
           <div className="intro-reading">
@@ -220,9 +222,7 @@ export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
           </section>
         </section>
 
-        <div className="home-services service-overview-section section-space" data-nav-section="servizi">
-          <div className="page-width"><ServiceOverview /></div>
-        </div>
+        <RecentWorks />
 
         <FinalCTA />
       </main>}
