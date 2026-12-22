@@ -152,6 +152,7 @@
 .alfa-site .hero-heading-part + .hero-heading-part > span { animation-delay: 1.48s; }
 .alfa-site .hero-details { color: #fff; gap: 23px; animation: alfa-rise .8s var(--alfa-reveal) 1.8s both; }
 .alfa-site .hero-details .hero-statement { font-size: clamp(16px,1.3vw,19px); line-height: 1.65; font-weight: 400; color: #fff; max-width: 560px; }
+.alfa-site .hero-statement-cta { display: block; margin-top: .75em; font-weight: 700; }
 .alfa-site .hero-actions { margin-top: 2px; gap: 22px; }
 .alfa-site .hero-details .hero-contact-note {
   max-width: 520px; padding-top: 23px; border-top: 1px solid rgba(255,255,255,.28);

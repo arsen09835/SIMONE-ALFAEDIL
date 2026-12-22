@@ -168,7 +168,7 @@ export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
                 <span className="hero-heading-part"><span>{copy.heroSubtitle}</span></span>
               </h1>
               <div className="hero-details">
-                <p className="hero-statement">{copy.heroBody}</p>
+                <p className="hero-statement">{copy.heroBody}<strong className="hero-statement-cta">{copy.heroBodyCTA}</strong></p>
                 <div className="hero-actions">
                   <a className="visit-button hero-call-button alfa-gold-button" href={contact.phone}><Phone size={17} aria-hidden="true" /><span>CHIAMA</span></a>
                   <a className="visit-button hero-works-button alfa-gold-button" href="#lavori-recenti"><span>Vedi lavori</span><ArrowRight size={17} aria-hidden="true" /></a>
