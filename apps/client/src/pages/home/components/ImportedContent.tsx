@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type PointerEvent as ReactPointerEvent } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { serviceOverview, serviceDetails, galleryEnvironments, galleryStates, galleryPhotos } from './importedData';
 
@@ -62,9 +62,31 @@ const projectPhotos = Array.from({ length: 7 }, (_, i) => {
 
 function ProjectShowcase() {
   const [active, setActive] = useState(0);
-  const [compare, setCompare] = useState(12);
+  const [compare, setCompare] = useState(50);
+  const range = useRef<HTMLInputElement>(null);
+  const dragPointer = useRef<number | null>(null);
   const comparison = active === 0 ? projectPhotos[6] : active === 2 ? projectPhotos[5] : null;
-  const choose = (n: number) => { setActive((n + projectPhotos.length) % projectPhotos.length); setCompare(12); };
+  const choose = (n: number) => { setActive((n + projectPhotos.length) % projectPhotos.length); setCompare(50); };
+  const adjustComparison = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (rect.width) setCompare(Math.max(0, Math.min(100, Math.round((event.clientX - rect.left) / rect.width * 100))));
+  };
+  const beginComparison = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!comparison || !event.isPrimary || event.button !== 0 || (event.target as Element).closest('button')) return;
+    dragPointer.current = event.pointerId;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    range.current?.focus({ preventScroll: true });
+    adjustComparison(event);
+  };
+  const moveComparison = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (dragPointer.current === event.pointerId) adjustComparison(event);
+  };
+  const endComparison = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (dragPointer.current !== event.pointerId) return;
+    if (event.type === 'pointerup') adjustComparison(event);
+    dragPointer.current = null;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+  };
   return (
     <section id="progetto-cascina" className="project-showcase dark-surface section-space" aria-labelledby="project-title">
       <div className="page-width">
@@ -72,10 +94,10 @@ function ProjectShowcase() {
           <h1 id="project-title" className="section-title"><Wipe>I nostri lavori</Wipe></h1>
           <p data-fade>Ogni cantiere è seguito dalla stessa squadra, dalla demolizione all'ultima finitura. Ecco alcuni progetti che abbiamo curato dall'inizio alla consegna, a Firenze e dintorni.</p>
         </div>
-        <div className="project-main photo-frame" data-reveal>
-          <img key={projectPhotos[active].src} src={projectPhotos[active].src} alt={`Da cascina a casa su misura — foto ${active + 1}${projectPhotos[active].before ? ', prima dei lavori' : ''}`} className="project-main-img" />
-          {comparison && <div className="project-comparison" style={{ clipPath: `inset(0 ${100 - compare}% 0 0)` }}><img src={comparison.src} alt="Prima dei lavori" /></div>}
-          {comparison && <><div className="project-divider" style={{ left: `${compare}%` }} aria-hidden="true"><span>↔</span></div><input className="project-range" type="range" min="0" max="100" value={compare} onChange={e => setCompare(Number(e.target.value))} aria-label="Confronta prima e dopo i lavori" /></>}
+        <div className={`project-main photo-frame${comparison ? ' has-comparison' : ''}`} data-reveal onPointerDown={beginComparison} onPointerMove={moveComparison} onPointerUp={endComparison} onPointerCancel={endComparison} onLostPointerCapture={endComparison}>
+          <img key={projectPhotos[active].src} src={projectPhotos[active].src} alt={`Da cascina a casa su misura — foto ${active + 1}${projectPhotos[active].before ? ', prima dei lavori' : ''}`} className="project-main-img" draggable={false} />
+          {comparison && <div className="project-comparison" style={{ clipPath: `inset(0 ${100 - compare}% 0 0)` }}><img src={comparison.src} alt="Prima dei lavori" draggable={false} /></div>}
+          {comparison && <><div className="project-divider" style={{ left: `${compare}%` }} aria-hidden="true" /><input ref={range} className="project-range" type="range" min="0" max="100" value={compare} onChange={e => setCompare(Number(e.target.value))} aria-label="Confronta prima e dopo i lavori" /><span className="project-handle" style={{ left: `clamp(18px, ${compare}%, calc(100% - 18px))` }} aria-hidden="true">↔</span></>}
           {projectPhotos[active].before && <span className="project-before">Prima</span>}
           <button className="project-arrow project-prev" onClick={() => choose(active - 1)} aria-label="Foto precedente"><ChevronLeft /></button>
           <button className="project-arrow project-next" onClick={() => choose(active + 1)} aria-label="Foto successiva"><ChevronRight /></button>
@@ -98,7 +120,8 @@ function GalleryFilters() {
   const [selected, setSelected] = useState<number | null>(null);
   const grid = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const pointer = useRef<number | null>(null);
+  const pointer = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
   const inState = galleryPhotos.filter(f => state === 'tutti' || f.stato === state);
   const visible = inState.filter(f => environment === 'tutti' || f.ambiente === environment);
 
@@ -160,8 +183,8 @@ function GalleryFilters() {
           </button>)}
         </div>
       </div>
-      <dialog ref={dialog} className="gallery-lightbox" aria-label="Foto ingrandita" onClose={() => setSelected(null)} onClick={e => { if (e.target === e.currentTarget) setSelected(null); }} onKeyDown={e => { if (e.key === 'ArrowLeft') advance(-1); if (e.key === 'ArrowRight') advance(1); }} onPointerDown={e => { pointer.current = e.clientX; }} onPointerUp={e => { if (pointer.current !== null && Math.abs(e.clientX - pointer.current) > 50) advance(e.clientX < pointer.current ? 1 : -1); pointer.current = null; }}>
-        {photo && <><img src={photo.src} alt={photoName(photo)} /><p className="gallery-lightbox-caption">{photoName(photo)} — {selected! + 1} di {visible.length}</p></>}
+      <dialog ref={dialog} className="gallery-lightbox" aria-label="Foto ingrandita" onClose={() => setSelected(null)} onClick={e => { if (!swiped.current && e.target === e.currentTarget) setSelected(null); swiped.current = false; }} onKeyDown={e => { if (e.key === 'ArrowLeft') advance(-1); if (e.key === 'ArrowRight') advance(1); }} onPointerDown={e => { swiped.current = false; if (e.isPrimary && !(e.target as Element).closest('button')) pointer.current = { x: e.clientX, y: e.clientY }; }} onPointerUp={e => { const start = pointer.current; pointer.current = null; if (!start) return; const dx = e.clientX - start.x; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(e.clientY - start.y)) { swiped.current = true; advance(dx < 0 ? 1 : -1); } }} onPointerCancel={() => { pointer.current = null; }}>
+        {photo && <><img src={photo.src} alt={photoName(photo)} draggable={false} /><p className="gallery-lightbox-caption">{photoName(photo)} — {selected! + 1} di {visible.length}</p></>}
         <button className="lightbox-control lightbox-close" onClick={() => setSelected(null)} aria-label="Chiudi"><X /></button>
         <button className="lightbox-control lightbox-prev" onClick={() => advance(-1)} aria-label="Foto precedente"><ChevronLeft /></button>
         <button className="lightbox-control lightbox-next" onClick={() => advance(1)} aria-label="Foto successiva"><ChevronRight /></button>

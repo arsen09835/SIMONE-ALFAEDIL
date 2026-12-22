@@ -490,12 +490,14 @@
 @keyframes project-fade { from { opacity: .35; } to { opacity: 1; } }
 .alfa-site .project-comparison { position: absolute; inset: 0; pointer-events: none; background: #171717; }
 .alfa-site .project-divider { position: absolute; inset-block: 0; width: 2px; background: #fff; pointer-events: none; }
-.alfa-site .project-divider span { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); height: 36px; width: 36px; display: grid; place-items: center; background: #fff; color: #000; border-radius: 50%; }
-.alfa-site .project-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; }
-.alfa-site .project-main:focus-within .project-divider span { outline: 2px solid #fff; outline-offset: 3px; }
+.alfa-site .project-main.has-comparison { touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+.alfa-site .project-handle { position: absolute; z-index: 2; top: 50%; transform: translate(-50%,-50%); height: 36px; width: 36px; display: grid; place-items: center; background: #fff; color: #000; border-radius: 50%; touch-action: none; }
+.alfa-site .project-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.alfa-site .project-range:focus-visible + .project-handle { outline: 2px solid #fff; outline-offset: 3px; }
 .alfa-site .project-arrow, .alfa-site .lightbox-control { position: absolute; z-index: 3; width: 44px; height: 44px; display: grid; place-items: center; background: rgba(0,0,0,.72); color: #fff; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; }
 .alfa-site .project-arrow { top: 50%; transform: translateY(-50%); }
 .alfa-site .project-prev { left: 14px; }
+.alfa-site .project-main.has-comparison .project-arrow { top: 14px; transform: none; cursor: pointer; }
 .alfa-site .project-next { right: 14px; }
 .alfa-site .project-before { position: absolute; bottom: 16px; left: 16px; padding: 7px 12px; color: #fff; background: #000; }
 .alfa-site .project-description { padding-top: clamp(28px,4vw,55px); }
@@ -524,7 +526,7 @@
 .alfa-site .gallery-tile:hover img { transform: scale(1.04); }
 .alfa-site .gallery-tag { position: absolute; bottom: 12px; left: 12px; color: #fff; background: rgba(0,0,0,.72); border-radius: 20px; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; padding: 4px 10px; }
 .alfa-site .gallery-lightbox { position: fixed; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 18px; border: 0; background: rgba(0,0,0,.96); color: #fff; }
-.alfa-site .gallery-lightbox[open] { display: grid; grid-template-rows: minmax(0,1fr) auto; place-items: center; }
+.alfa-site .gallery-lightbox[open] { touch-action: pan-y; display: grid; grid-template-rows: minmax(0,1fr) auto; place-items: center; }
 .alfa-site .gallery-lightbox::backdrop { background: #000; }
 .alfa-site .gallery-lightbox img { width: auto; height: auto; max-width: 92vw; max-height: 83dvh; object-fit: contain; }
 .alfa-site .gallery-lightbox-caption { text-align: center; font-size: 14px; padding: 14px 26px; }
