@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowRight, ArrowUpRight, ChevronDown, Mail, Menu, Phone, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, Mail, Phone } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { GalleryContent, ServiceOverview, ServicesContent } from './components/ImportedContent';
 import { ReferenceTeamSlideshow } from './components/ReferenceVisuals';
@@ -60,7 +60,6 @@ function RecentWorks() {
 }
 
 export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [expandedAdvantage, setExpandedAdvantage] = useState<number | null>(null);
   const [activeSection, setActiveSection] = useState<string>(blankPage ?? 'home');
   const site = useRef<HTMLDivElement>(null);
@@ -122,7 +121,6 @@ export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
     };
   }, []);
 
-  const closeMenu = () => setMenuOpen(false);
   const homeHref = blankPage ? '/#home' : '#home';
   return (
     <div ref={site} className={blankPage ? `alfa-site ${blankPage === "servizi" ? "content-page services-page" : blankPage === "lavori" ? "content-page gallery-page" : "blank-page"}` : 'alfa-site home-page'}>
@@ -135,19 +133,20 @@ export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
       <div ref={progress} className="reading-progress" aria-hidden="true" />
       <header className="site-header">
         <div className="header-inner">
-          <a href={homeHref} className="brand" onClick={closeMenu} aria-label="Alfa Restauri Firenze — HOME">
+          <a href={homeHref} className="brand" aria-label="Alfa Restauri Firenze — HOME">
             <img data-image-slot="brand.logo" src="/assets/slots/brand.logo.png" alt="Alfa Restauri Firenze" width="154" height="77" />
           </a>
-          <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Navigazione principale">
-            <a href={homeHref} onClick={closeMenu} aria-current={activeSection === 'home' ? 'location' : undefined}>HOME</a>
-            <a href="/servizi/" onClick={closeMenu} aria-current={activeSection === 'servizi' ? 'location' : undefined}>SERVIZI</a>
-            <a href="/lavori/" onClick={closeMenu} aria-current={activeSection === 'lavori' ? 'location' : undefined}>GALLERIA LAVORI</a>
-          </nav>
-          <button type="button" className="menu-toggle sheen-cta sheen-icon-only" aria-label={menuOpen ? 'Chiudi navigazione' : 'Apri navigazione'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+          <div className="header-contact-bar">
+            <a href="mailto:alfaedilfirenze@alfaedil.it"><Mail size={18} aria-hidden="true" /><span>alfaedilfirenze@alfaedil.it</span></a>
+            <a href={contact.phone}><Phone size={18} aria-hidden="true" /><span>+39 392 970 9615</span></a>
+          </div>
         </div>
-        <div className="header-contact-bar">
-          <a href="mailto:alfaedilfirenze@alfaedil.it"><Mail size={15} aria-hidden="true" /><span>alfaedilfirenze@alfaedil.it</span></a>
-          <a href={contact.phone}><Phone size={15} aria-hidden="true" /><span>+39 392 970 9615</span></a>
+        <div className="header-nav-bar">
+          <nav className="main-nav" aria-label="Navigazione principale">
+            <a href={homeHref} aria-current={activeSection === 'home' ? 'location' : undefined}>HOME</a>
+            <a href="/servizi/" aria-current={activeSection === 'servizi' ? 'location' : undefined}>SERVIZI</a>
+            <a href="/lavori/" aria-current={activeSection === 'lavori' ? 'location' : undefined}>GALLERIA LAVORI</a>
+          </nav>
         </div>
       </header>
 

@@ -332,24 +332,42 @@
   .alfa-site .hero-photo::after { display: none; }
 }
 
-/* Two-tier header: the existing navigation sits above a compact contact strip. */
-.alfa-site { --header-upper: 88px; --header-lower: 44px; --header-total: calc(var(--header-upper) + var(--header-lower)); }
+/* Two-tier header: prominent contact links above the always-visible menu. */
+.alfa-site { --header-upper: 96px; --header-lower: 54px; --header-total: calc(var(--header-upper) + var(--header-lower)); }
 .alfa-site .site-header { height: var(--header-total); border-bottom: 0; }
-.alfa-site .header-inner { height: var(--header-upper); grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
-.alfa-site .header-inner .brand { margin-left: clamp(16px,5vw,76px); }
-.alfa-site .header-contact-bar {
-  display: grid; grid-template-columns: 1fr 1fr; height: var(--header-lower);
-  background: var(--paper); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+.alfa-site .header-inner {
+  height: var(--header-upper); grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  column-gap: clamp(16px,3vw,42px);
 }
+.alfa-site .header-inner .brand { grid-area: 1 / 2; justify-self: center; margin-left: 0; }
+.alfa-site .header-contact-bar { display: contents; }
 .alfa-site .header-contact-bar a {
-  display: flex; align-items: center; justify-content: center; gap: 10px;
-  min-width: 0; padding: 0 12px; color: var(--alfa-black);
-  font-size: 13px; font-weight: 500; line-height: 1.2; text-align: center;
-  transition: color .25s ease;
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  min-width: 0; min-height: 44px; color: var(--alfa-gold);
+  font-size: 16px; font-weight: 700; line-height: 1.4; text-align: center;
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(202,175,2,.55);
+  transition: text-decoration-color .2s ease;
 }
-.alfa-site .header-contact-bar a + a { border-left: 1px solid var(--rule); }
-.alfa-site .header-contact-bar svg { color: var(--alfa-gold-text); flex: 0 0 auto; }
-.alfa-site .header-contact-bar a:hover, .alfa-site .header-contact-bar a:focus-visible { color: var(--alfa-gold-text); text-decoration: underline; text-underline-offset: 3px; }
+.alfa-site .header-contact-bar a:first-child { grid-area: 1 / 1; }
+.alfa-site .header-contact-bar a:last-child { grid-area: 1 / 3; }
+.alfa-site .header-contact-bar svg { color: currentColor; flex: 0 0 auto; }
+.alfa-site .header-contact-bar a:is(:hover,:focus-visible) { text-decoration-color: currentColor; }
+.alfa-site .header-nav-bar {
+  display: flex; justify-content: center; align-items: center;
+  height: var(--header-lower); background: var(--paper); color: var(--alfa-black);
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+}
+.alfa-site .header-nav-bar .main-nav {
+  position: static; display: flex; flex-direction: row; align-items: center;
+  justify-content: center; gap: clamp(22px,4vw,60px); padding: 0;
+  background: transparent; border: 0; color: var(--alfa-black);
+}
+.alfa-site .header-nav-bar .main-nav a {
+  font-size: 14px; font-weight: 700; line-height: 1.3; letter-spacing: .075em;
+  padding-block: 14px;
+}
+.alfa-site .header-nav-bar .main-nav a:is([aria-current],:hover,:focus-visible) { color: var(--alfa-gold-text); }
+.alfa-site .header-nav-bar .main-nav a::after { background: var(--alfa-gold-text); }
 .alfa-site section, .alfa-site #lavori { scroll-margin-top: calc(var(--header-total) + 18px); }
 .alfa-site .hero.page-width { min-height: max(630px,calc(100svh - var(--header-total))); }
 @media (min-width: 801px) {
@@ -425,8 +443,13 @@
   font-family: var(--alfa-body);
 }
 @media (max-width: 800px) {
-  .alfa-site .final-section {
-    background-image: linear-gradient(90deg, rgba(28,26,23,.82), rgba(28,26,23,.69)), url('/assets/slots/contact.construction-yard.webp');
+  .alfa-site .final-section { position: relative; isolation: isolate; overflow: hidden; background: var(--alfa-black); }
+  /* Keep the same photo and gradient, but cover a wider canvas anchored left.
+     The visible part never extends past the left 56% of the photograph. */
+  .alfa-site .final-section::before {
+    content: ''; position: absolute; z-index: -1; pointer-events: none; inset: 0 -80% 0 0;
+    background: linear-gradient(90deg, rgba(28,26,23,.82) 0%, rgba(28,26,23,.69) 55.5556%, rgba(28,26,23,.69) 100%),
+      url('/assets/slots/contact.construction-yard.webp') left center / cover no-repeat;
   }
 }
 .alfa-site .final-inner::before { background: linear-gradient(90deg,rgba(255,255,255,.025),transparent 90%); }
@@ -467,10 +490,9 @@
 .alfa-site.motion-ready :is(.recent-works,.gallery-page .imported-type,.final-section) [data-reveal].is-revealed [data-fade] { animation: alfa-rise .75s var(--alfa-reveal) .2s both; }
 
 @media (max-width: 800px) {
-  .alfa-site { --header-upper: 76px; --header-lower: 38px; }
-  .alfa-site .header-inner .brand { margin-left: 0; }
-  .alfa-site .header-contact-bar a { font-size: 11px; padding-inline: 5px; gap: 5px; }
-  .alfa-site .header-contact-bar svg { width: 12px; height: 12px; }
+  .alfa-site { --header-upper: 100px; --header-lower: 50px; }
+  .alfa-site .header-nav-bar .main-nav { gap: clamp(12px,4vw,34px); }
+  .alfa-site .header-nav-bar .main-nav a { font-size: 13px; letter-spacing: .035em; }
   .alfa-site .hero.page-width { min-height: max(580px,calc(100svh - var(--header-total))); }
   .alfa-site .intro-desktop-paragraph { display: none; }
   .alfa-site .advantages-list { grid-template-columns: minmax(0,1fr); gap: 30px; max-width: none; }
@@ -483,16 +505,27 @@
   .alfa-site .recent-work-caption { padding-block: 14px; }
   .alfa-site .whatsapp-float.alfa-gold-button { min-height: 48px; padding: 8px 12px; }
 }
-@media (max-width: 760px) {
-  .alfa-site .header-inner { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
-  .alfa-site .header-inner .brand { grid-column: 2; justify-self: center; }
-  .alfa-site .menu-toggle { grid-column: 3; justify-self: end; }
-  .alfa-site .main-nav { inset: var(--header-total) 0 auto; }
+@media (max-width: 650px) {
+  .alfa-site .header-inner {
+    width: calc(100% - 28px); grid-template-columns: minmax(64px,104px) minmax(0,1fr);
+    gap: 12px;
+  }
+  .alfa-site .header-inner .brand { grid-area: 1 / 1; justify-self: start; width: 100%; }
+  .alfa-site .header-inner .brand img { width: 100%; height: auto; }
+  .alfa-site .header-contact-bar { display: grid; grid-area: 1 / 2; gap: 5px; justify-items: end; }
+  .alfa-site .header-contact-bar a:first-child, .alfa-site .header-contact-bar a:last-child { grid-area: auto; }
+  .alfa-site .header-contact-bar a { font-size: 15px; min-height: 38px; gap: 6px; white-space: nowrap; }
+  .alfa-site .header-contact-bar svg { width: 16px; height: 16px; }
 }
-@media (max-width: 420px) {
-  .alfa-site .header-contact-bar { grid-template-columns: 1.13fr .87fr; }
-  .alfa-site .header-contact-bar a { font-size: clamp(9px,2.65vw,11px); gap: 4px; padding-inline: 3px; white-space: nowrap; letter-spacing: -.025em; }
-  .alfa-site .header-contact-bar svg { width: 11px; height: 11px; }
+@media (max-width: 380px) {
+  .alfa-site .header-inner { width: calc(100% - 22px); grid-template-columns: minmax(54px,72px) minmax(0,1fr); gap: 8px; }
+  .alfa-site .header-contact-bar a { letter-spacing: -.025em; gap: 4px; }
+  .alfa-site .header-contact-bar svg { width: 14px; height: 14px; }
+  .alfa-site .header-nav-bar .main-nav { gap: 13px; }
+  .alfa-site .header-nav-bar .main-nav a { font-size: 12px; letter-spacing: .015em; }
+}
+@media (max-width: 350px) {
+  .alfa-site .header-inner { grid-template-columns: minmax(48px,59px) minmax(0,1fr); }
 }
 
 /* Only the newly added welding shot is anchored to the bottom-left, so cover

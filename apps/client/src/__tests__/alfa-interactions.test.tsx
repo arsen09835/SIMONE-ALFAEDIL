@@ -97,14 +97,16 @@ describe('Alfa Restauri interactive features', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Chiudi' }));
     expect(dialog.open).toBe(false);
   });
-  it('opens and closes the mobile menu and each accordion, and retains navigation and contact destinations', () => {
+  it('shows direct navigation and contact links in the two header rows, and opens and closes each accordion', () => {
     vi.useFakeTimers();
     const { container } = render(<Index />);
-    const menu = container.querySelector('.menu-toggle')!;
-    fireEvent.click(menu);
-    expect(menu.getAttribute('aria-expanded')).toBe('true');
-    fireEvent.click(container.querySelector('.main-nav a')!);
-    expect(menu.getAttribute('aria-expanded')).toBe('false');
+    const top = container.querySelector('.header-inner')!;
+    const bottom = container.querySelector('.header-nav-bar')!;
+    expect(top.querySelector('.brand')).not.toBeNull();
+    expect(top.querySelector('a[href^="mailto:"]')?.getAttribute('href')).toBe('mailto:alfaedilfirenze@alfaedil.it');
+    expect(top.querySelector('a[href^="tel:"]')?.getAttribute('href')).toBe('tel:+393929709615');
+    expect([...bottom.querySelectorAll('nav a')].map(a => a.getAttribute('href'))).toEqual(['#home', '/servizi/', '/lavori/']);
+    expect(bottom.querySelector('a[aria-current]')?.textContent).toBe('HOME');
     const toggles = [...container.querySelectorAll('.advantage-toggle')];
     expect(toggles).toHaveLength(4);
     for (const toggle of toggles) {
