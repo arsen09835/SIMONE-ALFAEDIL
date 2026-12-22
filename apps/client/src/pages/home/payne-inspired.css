@@ -59,31 +59,32 @@
 .alfa-site .header-call,
 .alfa-site .alfa-gold-button,
 .alfa-site .footer-top {
-  background: linear-gradient(var(--alfa-gold),var(--alfa-gold)) bottom / 100% 0 no-repeat;
-  color: var(--alfa-gold);
-  border: 2px solid var(--alfa-gold);
-  border-radius: 0;
+  background: var(--alfa-gold);
+  color: var(--alfa-black);
+  border: 1px solid var(--alfa-gold);
+  border-radius: 10px;
   box-shadow: none;
-  min-height: 52px;
-  padding: 14px 22px;
+  min-height: 46px;
+  padding: 10px 19px;
+  gap: 11px;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: .14em;
   text-transform: uppercase;
   text-align: center;
   line-height: 1.3;
-  transition: background-size .35s var(--alfa-reveal), color .35s ease, transform .2s ease;
+  transition: filter .25s ease, color .35s ease, transform .2s ease;
 }
 .alfa-site .header-call:is(:hover,:active,:focus-visible),
 .alfa-site .alfa-gold-button:is(:hover,:active,:focus-visible),
 .alfa-site .footer-top:is(:hover,:active,:focus-visible) {
   color: var(--alfa-black);
-  background: linear-gradient(var(--alfa-gold),var(--alfa-gold)) bottom / 100% 100% no-repeat;
+  background: var(--alfa-gold);
   border-color: var(--alfa-gold);
-  filter: none;
+  filter: brightness(.94);
 }
 .alfa-site .header-call svg:last-child { display: none; }
-.alfa-site .footer-top { padding: 0; width: 52px; }
+.alfa-site .footer-top { padding: 0; width: 46px; height: 46px; }
 .alfa-site .site-footer { background: var(--alfa-black); }
 .alfa-site .footer-inner img { filter: brightness(0) invert(1); }
 .alfa-site .footer-inner > span { color: var(--alfa-muted); letter-spacing: .12em; }
@@ -104,7 +105,7 @@
   min-width: 0; overflow: hidden;
 }
 .alfa-site .hero-photo { position: absolute; inset: 0; background: var(--alfa-charcoal); }
-.alfa-site .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 47% center; }
+.alfa-site .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
 .alfa-site .hero-photo::before { display: none; }
 .alfa-site .hero-photo::after {
   background: var(--alfa-charcoal);
@@ -151,7 +152,7 @@
 .alfa-site .hero-heading-part + .hero-heading-part > span { animation-delay: 1.48s; }
 .alfa-site .hero-details { color: #fff; gap: 23px; animation: alfa-rise .8s var(--alfa-reveal) 1.8s both; }
 .alfa-site .hero-details .hero-statement { font-size: clamp(16px,1.3vw,19px); line-height: 1.65; font-weight: 400; color: #fff; max-width: 560px; }
-.alfa-site .hero-actions { margin-top: 2px; gap: 14px; }
+.alfa-site .hero-actions { margin-top: 2px; gap: 22px; }
 .alfa-site .hero-details .hero-contact-note {
   max-width: 520px; padding-top: 23px; border-top: 1px solid rgba(255,255,255,.28);
   color: #eee9e7; font-size: 14px; line-height: 1.65;
@@ -228,7 +229,6 @@
 .alfa-site :is(.home-services,.service-details) .service-big-number::after { content: ''; width: 44px; height: 2px; background: var(--alfa-gold); }
 .alfa-site :is(.home-services,.service-details) .service-feature-copy .section-copy { color: #44413d; gap: 22px; }
 .alfa-site :is(.home-services,.service-details) .service-feature-copy .section-copy p { font-size: 16px; line-height: 1.75; }
-.alfa-site :is(.home-services,.service-details) .service-feature:not(.dark-surface) .alfa-gold-button:not(:hover):not(:focus-visible):not(:active) { color: var(--alfa-gold-text); }
 .alfa-site :is(.home-services,.service-details) .dark-surface .section-title { color: #fff; }
 .alfa-site :is(.home-services,.service-details) .dark-surface .section-copy { color: #e1e1e1; }
 .alfa-site :is(.home-services,.service-details) .dark-surface .service-big-number { color: var(--alfa-gold); }
@@ -274,7 +274,7 @@
   }
   .alfa-site .hero-photo { position: absolute; inset: 0; z-index: auto; }
   .alfa-site .hero-photo img {
-    object-position: 45% 100%; transform: scale(1.10); transform-origin: 45% 100%;
+    object-position: center bottom; transform: none;
   }
   .alfa-site .hero-photo::before {
     display: block; background: linear-gradient(110deg,rgba(28,26,23,.88),rgba(28,26,23,.62) 70%,rgba(28,26,23,.60));
@@ -304,8 +304,8 @@
   .alfa-site .hero-title { font-size: clamp(39px,10.6vw,54px); margin-bottom: 20px; }
   .alfa-site .hero-details { gap: 19px; }
   .alfa-site .hero-details .hero-statement { font-size: 16px; line-height: 1.55; }
-  .alfa-site .hero-actions { gap: 10px; }
-  .alfa-site .hero-actions .alfa-gold-button { padding: 12px 14px; font-size: 11px; letter-spacing: .07em; min-height: 47px; gap: 7px; }
+  .alfa-site .hero-actions { gap: 14px; }
+  .alfa-site .hero-actions .alfa-gold-button { padding: 10px 19px; font-size: 11px; letter-spacing: .07em; min-height: 46px; gap: 11px; }
   .alfa-site .hero-details .hero-contact-note { font-size: 13px; padding-top: 17px; }
   .alfa-site .introduction .section-title { font-size: clamp(34px,8.5vw,46px); }
   .alfa-site .intro-reading .section-copy p { font-size: 15px; }
@@ -320,7 +320,7 @@
   .alfa-site .header-call { padding-inline: 8px; }
   .alfa-site .hero-copy { padding-inline: 20px; }
   .alfa-site .hero-title { font-size: 36px; }
-  .alfa-site .hero-actions .alfa-gold-button { padding-inline: 10px; }
+  .alfa-site .hero-actions .alfa-gold-button { padding-inline: 14px; }
   .alfa-site .advantages-list { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -338,17 +338,17 @@
 .alfa-site .header-inner .brand { margin-left: clamp(16px,5vw,76px); }
 .alfa-site .header-contact-bar {
   display: grid; grid-template-columns: 1fr 1fr; height: var(--header-lower);
-  background: var(--alfa-black); border-top: 1px solid rgba(255,255,255,.14);
+  background: var(--paper); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
 }
 .alfa-site .header-contact-bar a {
   display: flex; align-items: center; justify-content: center; gap: 10px;
-  min-width: 0; padding: 0 12px; color: #fff;
+  min-width: 0; padding: 0 12px; color: var(--alfa-black);
   font-size: 13px; font-weight: 500; line-height: 1.2; text-align: center;
   transition: color .25s ease;
 }
-.alfa-site .header-contact-bar a + a { border-left: 1px solid rgba(255,255,255,.14); }
-.alfa-site .header-contact-bar svg { color: var(--alfa-gold); flex: 0 0 auto; }
-.alfa-site .header-contact-bar a:hover, .alfa-site .header-contact-bar a:focus-visible { color: var(--alfa-gold); }
+.alfa-site .header-contact-bar a + a { border-left: 1px solid var(--rule); }
+.alfa-site .header-contact-bar svg { color: var(--alfa-gold-text); flex: 0 0 auto; }
+.alfa-site .header-contact-bar a:hover, .alfa-site .header-contact-bar a:focus-visible { color: var(--alfa-gold-text); text-decoration: underline; text-underline-offset: 3px; }
 .alfa-site section, .alfa-site #lavori { scroll-margin-top: calc(var(--header-total) + 18px); }
 .alfa-site .hero.page-width { min-height: max(630px,calc(100svh - var(--header-total))); }
 @media (min-width: 801px) {
@@ -407,7 +407,6 @@
   color: var(--alfa-black); font-family: var(--alfa-heading);
   font-size: clamp(36px,4vw,64px); line-height: 1.05; letter-spacing: -.045em; font-weight: 700;
 }
-.alfa-site .recent-works-heading .alfa-gold-button:not(:hover):not(:active):not(:focus-visible) { color: var(--alfa-gold-text); }
 .alfa-site .recent-works-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(17px,2.4vw,36px); }
 .alfa-site .recent-work-photo { aspect-ratio: 4/3; background: var(--alfa-stone); }
 .alfa-site .recent-work-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .75s var(--alfa-reveal); }
@@ -429,12 +428,12 @@
 .alfa-site .final-section .contact-email a { color: #fff; }
 .alfa-site .final-section .alfa-gold-button { font-family: var(--alfa-body); }
 .alfa-site .whatsapp-float.alfa-gold-button {
-  background: linear-gradient(var(--alfa-gold),var(--alfa-gold)) bottom / 100% 0 no-repeat, var(--alfa-black);
-  color: var(--alfa-gold); border-color: var(--alfa-gold);
-  font-family: var(--alfa-body); font-size: 11px; letter-spacing: .075em; padding: 10px 15px;
+  background: #25d366;
+  color: #fff; border-color: #25d366;
+  font-family: var(--alfa-body); font-size: 11px; letter-spacing: .075em; padding: 10px 19px;
 }
 .alfa-site .whatsapp-float.alfa-gold-button:is(:hover,:active,:focus-visible) {
-  background: linear-gradient(var(--alfa-gold),var(--alfa-gold)) bottom / 100% 100% no-repeat, var(--alfa-black); color: var(--alfa-black);
+  background: #25d366; color: #fff; border-color: #25d366; filter: brightness(.94);
 }
 
 /* The existing gallery and its filters have the same editorial typography
@@ -485,6 +484,10 @@
   .alfa-site .header-contact-bar a { font-size: clamp(9px,2.65vw,11px); gap: 4px; padding-inline: 3px; white-space: nowrap; letter-spacing: -.025em; }
   .alfa-site .header-contact-bar svg { width: 11px; height: 11px; }
 }
+
+/* Only the newly added welding shot is anchored to the bottom-left, so cover
+   cropping removes excess wall from the top and right, not the worker. */
+.alfa-site .reference-team-slides img[src$="/worker-welding-steel-beam.webp"] { object-position: left bottom; }
 
 /* Crossfades keep the outgoing photo fully visible beneath the incoming one. */
 .alfa-site .reference-team-slides img { z-index: 0; transition: none; }

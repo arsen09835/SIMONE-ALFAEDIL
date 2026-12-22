@@ -145,7 +145,7 @@ export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
           <button type="button" className="menu-toggle sheen-cta sheen-icon-only" aria-label={menuOpen ? 'Chiudi navigazione' : 'Apri navigazione'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
         </div>
         <div className="header-contact-bar">
-          <a href={contact.gmail} target="_blank" rel="noreferrer"><Mail size={15} aria-hidden="true" /><span>alfaedilfirenze@alfaedil.it</span></a>
+          <a href="mailto:alfaedilfirenze@alfaedil.it"><Mail size={15} aria-hidden="true" /><span>alfaedilfirenze@alfaedil.it</span></a>
           <a href={contact.phone}><Phone size={15} aria-hidden="true" /><span>+39 392 970 9615</span></a>
         </div>
       </header>
@@ -154,7 +154,7 @@ export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
         <section id="home" className="hero page-width" data-nav-section="home" aria-labelledby="hero-title">
           <div className="hero-visual">
             <div className="hero-photo photo-frame">
-              <img src="/assets/slots/home.hero-mezzanine.webp" alt="Soggiorno ristrutturato con parete in mattoni e soppalco" width="1600" height="899" fetchPriority="high" />
+              <img src="/assets/slots/home.hero-tuscan-loft.webp" alt="Soggiorno ristrutturato con mattoni a vista, travi in legno, scala e pouf blu" width="1024" height="1536" fetchPriority="high" />
             </div>
           </div>
           <div className="hero-copy">

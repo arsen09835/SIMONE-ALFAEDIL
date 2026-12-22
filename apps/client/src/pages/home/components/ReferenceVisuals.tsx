@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 // Only the two visual elements requested from the supplied Alfa Restauri archive.
 const root = '/assets/reference-visuals/';
 const photographs = [
+  { image: 'worker-welding-steel-beam.webp', alt: 'Artigiano Alfa Restauri salda una trave in acciaio', width: 1087, height: 1447 },
   { image: 'operai-trave-acciaio-pioggia.jpg', alt: 'La squadra Alfa Edil posa una trave in acciaio sotto la pioggia', width: 1600, height: 1387 },
   { image: 'gru-ponteggio-centro.jpg', alt: 'Cantiere in centro: camion con gru davanti a un palazzo con ponteggio', width: 1448, height: 1086 },
   { image: 'escavatore-cantiere-giardino.jpg', alt: 'Miniescavatore sollevato dalla gru del camion in un cantiere con giardino', width: 1448, height: 1086 },
