@@ -43,7 +43,7 @@ export function ServicesContent() {
               {index === 0 ? <h1 id={`service-${service.id}`} className="section-title"><Wipe>{service.title}</Wipe></h1> : <h2 id={`service-${service.id}`} className="section-title"><Wipe>{service.title}</Wipe></h2>}
               <div className="section-copy" data-fade>
                 {service.paragraphs.map(p => <p key={p}>{p}</p>)}
-                <div><a className="visit-button sheen-cta" href="#sopralluogo">Richiedi un sopralluogo <ArrowRight size={17} aria-hidden="true" /></a></div>
+                <div><a className="visit-button alfa-gold-button" href="#sopralluogo">Richiedi un sopralluogo <ArrowRight size={17} aria-hidden="true" /></a></div>
               </div>
             </div>
           </div>

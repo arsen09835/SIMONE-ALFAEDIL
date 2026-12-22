@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowUpRight, ClipboardList, House, Menu, MessagesSquare, Phone, Ruler, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Menu, Phone, X } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
-import { ServiceOverview, ServicesContent, GalleryContent } from './components/ImportedContent';
+import { ServiceOverview, ServicesContent } from './components/ImportedContent';
 import { copy, contact } from './copy';
-import { HeroProjectSlideshow, ReferenceTeamSlideshow, WorkUnderlineLink } from './components/ReferenceVisuals';
 import './homepage.css';
-
-const advantageIcons = [ClipboardList, MessagesSquare, Ruler, House] as const;
+import './payne-inspired.css';
 
 type BlankPage = 'servizi' | 'lavori' | 'richiedi-un-sopralluogo';
 
@@ -99,9 +97,8 @@ export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
 
   const closeMenu = () => setMenuOpen(false);
   const homeHref = blankPage ? '/#home' : '#home';
-  const visitLinkLabel = 'Richiedi il nostro sopralluogo';
   return (
-    <div ref={site} className={blankPage ? `alfa-site ${blankPage === 'richiedi-un-sopralluogo' ? 'blank-page' : 'content-page'}` : 'alfa-site home-page'}>
+    <div ref={site} className={blankPage ? `alfa-site ${blankPage === "servizi" ? "content-page services-page" : "blank-page"}` : 'alfa-site home-page'}>
       {!blankPage && <div className="page-loader" aria-hidden="true">
         <div className="loader-mark">
           <div className="loader-dots"><i /><i /><i /></div>
@@ -117,98 +114,68 @@ export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
           <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Navigazione principale">
             <a href={homeHref} onClick={closeMenu} aria-current={activeSection === 'home' ? 'location' : undefined}>HOME</a>
             <a href="/servizi/" onClick={closeMenu} aria-current={activeSection === 'servizi' ? 'location' : undefined}>SERVIZI</a>
-            <a href="/lavori/" onClick={closeMenu} aria-current={activeSection === 'lavori' ? 'location' : undefined}>GALLERIA LAVORI</a>
+            <a href="/lavori/" onClick={closeMenu} aria-current={activeSection === 'lavori' ? 'location' : undefined}>LAVORI RECENTI</a>
           </nav>
           <a className="header-call sheen-cta" href={contact.phone}><Phone size={16} aria-hidden="true" /><span className="header-call-label">{copy.call}</span><span className="header-phone-number">+39 392 970 9615</span><ArrowUpRight size={16} aria-hidden="true" /></a>
           <button type="button" className="menu-toggle sheen-cta sheen-icon-only" aria-label={menuOpen ? 'Chiudi navigazione' : 'Apri navigazione'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
         </div>
       </header>
 
-      {blankPage === "servizi" ? <main><ServicesContent /><FinalCTA /></main> : blankPage === "lavori" ? <main><GalleryContent /><FinalCTA /></main> : blankPage ? <main className="blank-page-content" /> : <main>
+      {blankPage === "servizi" ? <main><ServicesContent /><FinalCTA /></main> : blankPage ? <main className="blank-page-content" aria-label={blankPage === 'lavori' ? 'Lavori recenti' : 'Richiedi un sopralluogo'} /> : <main>
         <section id="home" className="hero page-width" data-nav-section="home" aria-labelledby="hero-title">
-          <div className="hero-visual" data-scroll-photo>
+          <div className="hero-visual">
             <div className="hero-photo photo-frame">
-              <HeroProjectSlideshow />
+              <img src="/assets/slots/home.hero-mezzanine.webp" alt="Soggiorno ristrutturato con parete in mattoni e soppalco" width="1600" height="899" fetchPriority="high" />
             </div>
           </div>
           <div className="hero-copy">
-            <h1 id="hero-title" className="hero-title" aria-label={copy.heroTitle + " — " + copy.heroSubtitle}>
-              <WipeLine className="hero-line-one">{copy.heroTitle}</WipeLine>
-              <WipeLine className="hero-line-two"><span className="light-title">{copy.heroSubtitle}</span></WipeLine>
-            </h1>
-            <div className="hero-tail hero-details">
-              <h3 className="hero-statement">{copy.heroBody}</h3>
-              <p><a className="hero-visit-link" href="#sopralluogo">{visitLinkLabel}</a>{copy.heroContact.slice(visitLinkLabel.length)}</p>
-              <div className="hero-actions">
-                <a className="visit-button hero-call-button sheen-cta" href={contact.phone}><Phone size={18} aria-hidden="true" /><span>CHIAMA</span></a>
-                <WorkUnderlineLink className="hero-works-button" href="/lavori/">Vedi lavori</WorkUnderlineLink>
+            <div className="hero-worker-photo" aria-hidden="true">
+              <img src="/assets/slots/home.hero-welding.webp" alt="" width="1600" height="1600" fetchPriority="high" />
+            </div>
+            <div className="hero-content-inner">
+              <p className="hero-eyebrow">{copy.service}</p>
+              <h1 id="hero-title" className="hero-title">
+                <span className="hero-heading-part"><span>{copy.heroTitle}</span></span>
+                <span className="hero-heading-part"><span>{copy.heroSubtitle}</span></span>
+              </h1>
+              <div className="hero-details">
+                <p className="hero-statement">{copy.heroBody}</p>
+                <div className="hero-actions">
+                  <a className="visit-button hero-call-button alfa-gold-button" href={contact.phone}><Phone size={17} aria-hidden="true" /><span>CHIAMA</span></a>
+                  <a className="visit-button hero-works-button alfa-gold-button" href="/lavori/"><span>Vedi lavori</span><ArrowRight size={17} aria-hidden="true" /></a>
+                </div>
+                <p className="hero-contact-note">{copy.heroContact}</p>
               </div>
-              <p className="hero-email">Preferisci tramite email? Scrivici a <a href={contact.gmail} target="_blank" rel="noreferrer">alfaedilfirenze@alfaedil.it</a></p>
             </div>
           </div>
         </section>
 
-        <section id="una-casa" className="introduction page-width section-space" aria-labelledby="intro-title">
+        <section id="una-casa" data-nav-section="home" className="introduction page-width section-space" aria-labelledby="intro-title">
           <div className="intro-reading" data-reveal>
-            <p className="section-eyebrow eyebrow-marker">{copy.introLabel}</p>
-            <h2 id="intro-title" className="section-title"><WipeLine>{copy.introTitle}</WipeLine></h2>
+            <div className="intro-head">
+              <p className="section-eyebrow">{copy.introLabel}</p>
+              <h2 id="intro-title" className="section-title"><WipeLine>{copy.introTitle}</WipeLine></h2>
+            </div>
             <div className="section-copy" data-fade>
               <p>{copy.introOne}</p>
               <p>{copy.introTwo}</p>
-              <p>{copy.introThree}</p>
-              <p>{copy.introFour}</p>
-              <p>{copy.introFive}</p>
+              <p>Fornire <strong>lavori di qualità senza contestazioni</strong> {copy.introThree}</p>
             </div>
           </div>
-          <ServiceOverview />
-          <section className="advantages-section" aria-label="Vantaggi" data-reveal>
-            <div className="advantages-list" data-fade>
-              {copy.advantageItems.map((item, index) => {
-                const Icon = advantageIcons[index];
-                return (
-                  <article className="advantage-item" key={item.title}>
-                    <Icon className="advantage-icon" size={30} strokeWidth={1.45} aria-hidden="true" />
-                    <h3>{item.title}</h3><p>{item.body}</p>
-                  </article>
-                );
-              })}
+          <section className="advantages-section" aria-label="I nostri punti di forza">
+            <div className="advantages-list">
+              {copy.advantageItems.map(item => (
+                <article className="advantage-item" key={item.title} data-reveal>
+                  <h3>{item.title}</h3><div data-fade><p>{item.body}</p></div>
+                </article>
+              ))}
             </div>
           </section>
         </section>
 
-        <section id="opzioni-comuni" className="common-options-section section-space" aria-labelledby="common-options-title">
-          <div className="page-width">
-            <div className="options-intro" data-reveal>
-              <h2 id="common-options-title" className="section-title"><WipeLine>{copy.optionsTitle}</WipeLine></h2>
-              <div className="section-copy" data-fade><p>{copy.optionsIntroOne}</p><p>{copy.optionsIntroTwo}</p></div>
-            </div>
-            <div className="common-options-grid">
-              <article className="common-option" data-reveal>
-                <h3>{copy.optionsTwoTitle}</h3><div data-fade><p>{copy.optionsTwoBody}</p></div>
-              </article>
-              <article className="common-option" data-reveal>
-                <h3>{copy.optionsThreeTitle}</h3><div data-fade><p>{copy.optionsThreeQuote}</p><p>{copy.optionsThreeBody}</p></div>
-              </article>
-              <article className="common-option" data-reveal>
-                <h3>{copy.optionsOneTitle}</h3><div data-fade><p>{copy.optionsOneBody}</p></div>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section className="why-section section-space page-width" aria-labelledby="why-title">
-          <div className="why-layout">
-            <div className="why-photo photo-frame" data-reveal data-scroll-photo><ReferenceTeamSlideshow /></div>
-            <div className="why-copy" data-reveal>
-              <p className="section-eyebrow eyebrow-marker">{copy.whyLabel}</p>
-              <h2 id="why-title" className="section-title">
-                <WipeLine>Chiavi in mano a <strong>370°.</strong></WipeLine>
-                <WipeLine className="later-wipe"><span className="light-title">La cura fa quel giro in più.</span></WipeLine>
-              </h2>
-              <div className="section-copy" data-fade><p>{copy.whyIntro}</p><p>{copy.whyEnergy}</p></div>
-            </div>
-          </div>
-        </section>
+        <div className="home-services service-overview-section section-space" data-nav-section="servizi">
+          <div className="page-width"><ServiceOverview /></div>
+        </div>
 
         <FinalCTA />
       </main>}

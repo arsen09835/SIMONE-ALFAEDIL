@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "src/App.tsx",
-  "generatedAt": "2026-12-18T20:12:57.161Z",
+  "generatedAt": "2026-12-22T14:04:25.774Z",
   "routes": [
     "/",
     "/auth",
