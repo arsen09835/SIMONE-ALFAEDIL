@@ -2,7 +2,7 @@
  * Alfa Restauri — original design in the architectural editorial spirit of
  * the supplied reference: Montserrat body, bold Arial headings, warm charcoal,
  * muted stone and gold detailing. No third-party artwork or Webflow code.
- * The existing final contact CTA intentionally retains its original styling.
+ * The final contact CTA retains its copy and layout in the same visual system.
  */
 @font-face {
   font-family: Montserrat;
@@ -330,3 +330,165 @@
   .alfa-site .hero-details { animation: none !important; opacity: 1; transform: none; }
   .alfa-site .hero-photo::after { display: none; }
 }
+
+/* Two-tier header: the existing navigation sits above a compact contact strip. */
+.alfa-site { --header-upper: 88px; --header-lower: 44px; --header-total: calc(var(--header-upper) + var(--header-lower)); }
+.alfa-site .site-header { height: var(--header-total); border-bottom: 0; }
+.alfa-site .header-inner { height: var(--header-upper); grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
+.alfa-site .header-inner .brand { margin-left: clamp(16px,5vw,76px); }
+.alfa-site .header-contact-bar {
+  display: grid; grid-template-columns: 1fr 1fr; height: var(--header-lower);
+  background: var(--alfa-black); border-top: 1px solid rgba(255,255,255,.14);
+}
+.alfa-site .header-contact-bar a {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-width: 0; padding: 0 12px; color: #fff;
+  font-size: 13px; font-weight: 500; line-height: 1.2; text-align: center;
+  transition: color .25s ease;
+}
+.alfa-site .header-contact-bar a + a { border-left: 1px solid rgba(255,255,255,.14); }
+.alfa-site .header-contact-bar svg { color: var(--alfa-gold); flex: 0 0 auto; }
+.alfa-site .header-contact-bar a:hover, .alfa-site .header-contact-bar a:focus-visible { color: var(--alfa-gold); }
+.alfa-site section, .alfa-site #lavori { scroll-margin-top: calc(var(--header-total) + 18px); }
+.alfa-site .hero.page-width { min-height: max(630px,calc(100svh - var(--header-total))); }
+@media (min-width: 801px) {
+  /* Deliberately asymmetric shallow V: the white page shows through at the
+     bottom, with the low point left of centre to lead the eye downwards. */
+  .alfa-site .hero.page-width::after {
+    content: ''; pointer-events: none; position: absolute; z-index: 4;
+    inset: auto 0 -1px; height: clamp(65px,8vw,120px);
+    background: #fff; clip-path: polygon(0 39%,34% 100%,100% 0,100% 100%,0 100%);
+  }
+  .alfa-site .hero-copy { padding-bottom: max(115px, 10vw); }
+}
+
+/* Gold squares replace the rules in the requested labels and benefit titles. */
+.alfa-site .hero-eyebrow,
+.alfa-site .introduction .section-eyebrow,
+.alfa-site .final-section .section-eyebrow,
+.alfa-site .gallery-heading .section-eyebrow {
+  display: flex; align-items: baseline; gap: 11px;
+}
+.alfa-site .hero-eyebrow::before,
+.alfa-site .introduction .section-eyebrow::before,
+.alfa-site .final-section .eyebrow-marker::before,
+.alfa-site .gallery-heading .eyebrow-marker::before {
+  content: ''; display: inline-block; flex: 0 0 9px; width: 9px; height: 9px;
+  background: var(--alfa-gold); margin: 0; vertical-align: baseline;
+}
+.alfa-site .advantage-item { border-top: 0; padding: 0; }
+.alfa-site .advantage-item h3 {
+  display: grid; grid-template-columns: 9px minmax(0,1fr); column-gap: 11px; align-items: baseline;
+}
+.alfa-site .advantage-item h3::before {
+  content: ''; display: inline-block; width: 9px; height: 9px; background: var(--alfa-gold);
+}
+
+/* Photo entrances reveal the actual photograph, never a black wipe. The
+   readability gradient on the split hero and the mobile photo stays intact. */
+.alfa-site .page-loader { background: var(--alfa-stone); }
+.alfa-site .loader-mark img { filter: brightness(0); }
+.alfa-site .hero-photo { background: var(--alfa-stone); }
+.alfa-site .hero-photo::after,
+.alfa-site.motion-ready .photo-frame[data-reveal]::after {
+  display: none !important; animation: none !important;
+}
+.alfa-site.motion-ready .photo-frame[data-reveal]:not(.is-revealed) { opacity: 0; }
+.alfa-site.motion-ready .photo-frame[data-reveal].is-revealed { animation: alfa-image-appear .8s var(--alfa-reveal) both; }
+@keyframes alfa-image-appear {
+  from { opacity: 0; clip-path: inset(5% 0 0 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+
+/* Hero-adjacent portfolio preview. The full gallery stays on its own route. */
+.alfa-site .recent-works { font-family: var(--alfa-body); background: #fff; color: var(--alfa-black); }
+.alfa-site .recent-works-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: clamp(25px,4vw,48px); }
+.alfa-site .recent-works .section-title {
+  color: var(--alfa-black); font-family: var(--alfa-heading);
+  font-size: clamp(36px,4vw,64px); line-height: 1.05; letter-spacing: -.045em; font-weight: 700;
+}
+.alfa-site .recent-works-heading .alfa-gold-button:not(:hover):not(:active):not(:focus-visible) { color: var(--alfa-gold-text); }
+.alfa-site .recent-works-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(17px,2.4vw,36px); }
+.alfa-site .recent-work-photo { aspect-ratio: 4/3; background: var(--alfa-stone); }
+.alfa-site .recent-work-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .75s var(--alfa-reveal); }
+.alfa-site .recent-work-card:is(:hover,:focus-visible) img { transform: scale(1.045); }
+.alfa-site .recent-work-caption { display: flex; align-items: baseline; gap: 15px; justify-content: space-between; padding-block: 17px; border-bottom: 1px solid #d6d1ca; }
+.alfa-site .recent-work-caption h3 { font-family: var(--alfa-heading); font-weight: 700; font-size: clamp(20px,1.8vw,27px); line-height: 1.18; letter-spacing: -.025em; }
+.alfa-site .recent-work-caption svg { flex: 0 0 auto; color: var(--alfa-gold-text); transition: transform .25s var(--alfa-reveal); }
+.alfa-site .recent-work-card:hover .recent-work-caption svg { transform: translate(3px,-3px); }
+
+/* All contact sections use the same palette and outlined button treatment as
+   the hero. The CTA's text, arrangement and panel/title timing are retained. */
+.alfa-site .final-section { background: var(--alfa-black); font-family: var(--alfa-body); }
+.alfa-site .final-inner::before { background: linear-gradient(90deg,rgba(255,255,255,.025),transparent 90%); }
+.alfa-site .final-section .section-title { font-family: var(--alfa-heading); font-weight: 700; line-height: 1.05; letter-spacing: -.045em; }
+.alfa-site .final-section .section-eyebrow, .alfa-site .gallery-heading .section-eyebrow { color: var(--alfa-gold); font-size: 12px; font-weight: 600; letter-spacing: .16em; }
+.alfa-site .final-section .section-copy h3 { font-size: 16px; font-weight: 400; line-height: 1.75; }
+.alfa-site .final-section .section-copy h3:last-child { font-weight: 600; }
+.alfa-site .final-section .contact-email { font-size: 14px; line-height: 1.65; }
+.alfa-site .final-section .contact-email a { color: #fff; }
+.alfa-site .final-section .alfa-gold-button { font-family: var(--alfa-body); }
+.alfa-site .whatsapp-float.alfa-gold-button {
+  background: linear-gradient(var(--alfa-gold),var(--alfa-gold)) bottom / 100% 0 no-repeat, var(--alfa-black);
+  color: var(--alfa-gold); border-color: var(--alfa-gold);
+  font-family: var(--alfa-body); font-size: 11px; letter-spacing: .075em; padding: 10px 15px;
+}
+.alfa-site .whatsapp-float.alfa-gold-button:is(:hover,:active,:focus-visible) {
+  background: linear-gradient(var(--alfa-gold),var(--alfa-gold)) bottom / 100% 100% no-repeat, var(--alfa-black); color: var(--alfa-black);
+}
+
+/* The existing gallery and its filters have the same editorial typography
+   and muted gold accents, without changing its original portfolio content. */
+.alfa-site.gallery-page .imported-type { font-family: var(--alfa-body); }
+.alfa-site.gallery-page .section-title {
+  font-family: var(--alfa-heading); font-weight: 700; line-height: 1.05;
+  letter-spacing: -.045em; font-size: clamp(36px,4vw,64px);
+}
+.alfa-site.gallery-page .dark-surface { background: var(--alfa-charcoal); }
+.alfa-site.gallery-page .project-meta .service-big-number, .alfa-site.gallery-page .project-meta .section-eyebrow { color: var(--alfa-gold); }
+.alfa-site.gallery-page .gallery-chip { border-radius: 0; font-size: 13px; }
+.alfa-site.gallery-page .gallery-chip[aria-pressed="true"] { border-color: var(--alfa-gold); background: var(--alfa-gold); color: var(--alfa-black); }
+.alfa-site.gallery-page .gallery-chip:hover { border-color: var(--alfa-gold); }
+.alfa-site.gallery-page .gallery-tag { border-radius: 0; background: rgba(28,26,23,.82); }
+.alfa-site.gallery-page .project-thumbnails button[aria-pressed="true"] { border-color: var(--alfa-gold); }
+.alfa-site.motion-ready :is(.recent-works,.gallery-page .imported-type,.final-section) [data-reveal] .wipe-line::after { display: none; animation: none; }
+.alfa-site.motion-ready :is(.recent-works,.gallery-page .imported-type,.final-section) [data-reveal].is-revealed .wipe-ink {
+  display: block; transform-origin: left bottom; animation: alfa-heading-in .95s var(--alfa-reveal) both;
+}
+.alfa-site.motion-ready :is(.recent-works,.gallery-page .imported-type,.final-section) [data-reveal].is-revealed [data-fade] { animation: alfa-rise .75s var(--alfa-reveal) .2s both; }
+
+@media (max-width: 800px) {
+  .alfa-site { --header-upper: 76px; --header-lower: 38px; }
+  .alfa-site .header-inner .brand { margin-left: 0; }
+  .alfa-site .header-contact-bar a { font-size: 11px; padding-inline: 5px; gap: 5px; }
+  .alfa-site .header-contact-bar svg { width: 12px; height: 12px; }
+  .alfa-site .hero.page-width { min-height: max(580px,calc(100svh - var(--header-total))); }
+  .alfa-site .intro-desktop-paragraph { display: none; }
+  .alfa-site .advantages-list { grid-template-columns: minmax(0,1fr); gap: 30px; max-width: none; }
+  .alfa-site .advantage-item { min-height: 0; padding: 0; }
+  .alfa-site .advantage-item h3 { font-size: 23px; margin-bottom: 10px; }
+  .alfa-site .advantage-item p { font-size: 15px; }
+  .alfa-site .recent-works-heading { align-items: flex-start; flex-direction: column; }
+  .alfa-site .recent-works-grid { grid-template-columns: minmax(0,1fr); gap: 27px; }
+  .alfa-site .recent-work-photo { aspect-ratio: 16/10; }
+  .alfa-site .recent-work-caption { padding-block: 14px; }
+  .alfa-site .whatsapp-float.alfa-gold-button { min-height: 48px; padding: 8px 12px; }
+}
+@media (max-width: 760px) {
+  .alfa-site .header-inner { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
+  .alfa-site .header-inner .brand { grid-column: 2; justify-self: center; }
+  .alfa-site .menu-toggle { grid-column: 3; justify-self: end; }
+  .alfa-site .main-nav { inset: var(--header-total) 0 auto; }
+}
+@media (max-width: 420px) {
+  .alfa-site .header-contact-bar { grid-template-columns: 1.13fr .87fr; }
+  .alfa-site .header-contact-bar a { font-size: clamp(9px,2.65vw,11px); gap: 4px; padding-inline: 3px; white-space: nowrap; letter-spacing: -.025em; }
+  .alfa-site .header-contact-bar svg { width: 11px; height: 11px; }
+}
+
+/* Crossfades keep the outgoing photo fully visible beneath the incoming one. */
+.alfa-site .reference-team-slides img { z-index: 0; transition: none; }
+.alfa-site .reference-team-slides img.is-behind { z-index: 1; opacity: 1; }
+.alfa-site .reference-team-slides img.is-on { z-index: 2; opacity: 1; transition: opacity .65s ease; }
+.alfa-site .hero-photo img { animation: alfa-hero-photo-in .8s var(--alfa-reveal) 1s both; }
+@keyframes alfa-hero-photo-in { from { opacity: .8; } to { opacity: 1; } }

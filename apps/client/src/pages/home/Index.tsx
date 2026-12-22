@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowRight, ArrowUpRight, Menu, Phone, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Mail, Menu, Phone, X } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
-import { ServiceOverview, ServicesContent } from './components/ImportedContent';
+import { GalleryContent, ServiceOverview, ServicesContent } from './components/ImportedContent';
 import { ReferenceTeamSlideshow } from './components/ReferenceVisuals';
 import { copy, contact } from './copy';
 import './homepage.css';
@@ -24,13 +24,38 @@ function FinalCTA() {
                 <h3>{copy.finalIntro}</h3><h3>{copy.finalPrompt}</h3>
               </div>
               <div className="contact-actions">
-                <a className="visit-button sheen-cta" href={contact.phone}><Phone size={18} aria-hidden="true" /><span>Chiama</span></a>
-                <a className="visit-button sheen-cta" href={contact.whatsapp} target="_blank" rel="noreferrer"><img src="/assets/whatsapp-contact.svg" width="22" height="22" alt="" /><span>Scrivi su WhatsApp</span></a>
+                <a className="visit-button alfa-gold-button" href={contact.phone}><Phone size={18} aria-hidden="true" /><span>Chiama</span></a>
+                <a className="visit-button alfa-gold-button" href={contact.whatsapp} target="_blank" rel="noreferrer"><FaWhatsapp size={22} aria-hidden="true" /><span>Scrivi su WhatsApp</span></a>
               </div>
               <p className="contact-email">preferisci tramite email? Scrivici a <a href={contact.gmail} target="_blank" rel="noreferrer">alfaedilfirenze@alfaedil.it</a></p>
             </div>
           </div>
         </section>
+  );
+}
+
+const recentWorks = [
+  { title: 'Da cascina a casa su misura', image: '/assets/progetti/cascina/thumb/01.jpg', alt: 'Ristrutturazione di una cascina con soppalco', href: '/lavori/#progetto-cascina' },
+  { title: 'Rifacimento del bagno', image: '/assets/thumb/bagno/finito/bagno-gres-pietra-doccia-vetro.jpg', alt: 'Bagno ristrutturato con rivestimenti in pietra e doccia in vetro', href: '/lavori/?ambiente=bagno#galleria' },
+  { title: 'Scale in ferro su misura', image: '/assets/thumb/scale/finito/scala-ferro-parapetto-vetro.jpg', alt: 'Scala in ferro con parapetto in vetro', href: '/lavori/?ambiente=scale#galleria' },
+] as const;
+
+function RecentWorks() {
+  return (
+    <section id="lavori-recenti" className="recent-works section-space" aria-labelledby="recent-works-title">
+      <div className="page-width">
+        <div className="recent-works-heading" data-reveal>
+          <h2 id="recent-works-title" className="section-title"><WipeLine>Lavori recenti</WipeLine></h2>
+          <a className="visit-button alfa-gold-button" href="/lavori/">Vedi la galleria lavori <ArrowRight size={17} aria-hidden="true" /></a>
+        </div>
+        <div className="recent-works-grid">
+          {recentWorks.map(work => <a key={work.href} className="recent-work-card" href={work.href}>
+            <div className="recent-work-photo photo-frame" data-reveal><img src={work.image} alt={work.alt} loading="lazy" decoding="async" /></div>
+            <div className="recent-work-caption" data-reveal><h3>{work.title}</h3><ArrowUpRight size={21} aria-hidden="true" /></div>
+          </a>)}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -99,7 +124,7 @@ export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
   const closeMenu = () => setMenuOpen(false);
   const homeHref = blankPage ? '/#home' : '#home';
   return (
-    <div ref={site} className={blankPage ? `alfa-site ${blankPage === "servizi" ? "content-page services-page" : "blank-page"}` : 'alfa-site home-page'}>
+    <div ref={site} className={blankPage ? `alfa-site ${blankPage === "servizi" ? "content-page services-page" : blankPage === "lavori" ? "content-page gallery-page" : "blank-page"}` : 'alfa-site home-page'}>
       {!blankPage && <div className="page-loader" aria-hidden="true">
         <div className="loader-mark">
           <div className="loader-dots"><i /><i /><i /></div>
@@ -115,14 +140,17 @@ export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
           <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label="Navigazione principale">
             <a href={homeHref} onClick={closeMenu} aria-current={activeSection === 'home' ? 'location' : undefined}>HOME</a>
             <a href="/servizi/" onClick={closeMenu} aria-current={activeSection === 'servizi' ? 'location' : undefined}>SERVIZI</a>
-            <a href="/lavori/" onClick={closeMenu} aria-current={activeSection === 'lavori' ? 'location' : undefined}>LAVORI RECENTI</a>
+            <a href="/lavori/" onClick={closeMenu} aria-current={activeSection === 'lavori' ? 'location' : undefined}>GALLERIA LAVORI</a>
           </nav>
-          <a className="header-call sheen-cta" href={contact.phone}><Phone size={16} aria-hidden="true" /><span className="header-call-label">{copy.call}</span><span className="header-phone-number">+39 392 970 9615</span><ArrowUpRight size={16} aria-hidden="true" /></a>
           <button type="button" className="menu-toggle sheen-cta sheen-icon-only" aria-label={menuOpen ? 'Chiudi navigazione' : 'Apri navigazione'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
+        </div>
+        <div className="header-contact-bar">
+          <a href={contact.gmail} target="_blank" rel="noreferrer"><Mail size={15} aria-hidden="true" /><span>alfaedilfirenze@alfaedil.it</span></a>
+          <a href={contact.phone}><Phone size={15} aria-hidden="true" /><span>+39 392 970 9615</span></a>
         </div>
       </header>
 
-      {blankPage === "servizi" ? <main><ServicesContent /><FinalCTA /></main> : blankPage ? <main className="blank-page-content" aria-label={blankPage === 'lavori' ? 'Lavori recenti' : 'Richiedi un sopralluogo'} /> : <main>
+      {blankPage === "servizi" ? <main><ServicesContent /><FinalCTA /></main> : blankPage === "lavori" ? <main><GalleryContent /><FinalCTA /></main> : blankPage ? <main className="blank-page-content" aria-label="Richiedi un sopralluogo" /> : <main>
         <section id="home" className="hero page-width" data-nav-section="home" aria-labelledby="hero-title">
           <div className="hero-visual">
             <div className="hero-photo photo-frame">
@@ -143,13 +171,15 @@ export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
                 <p className="hero-statement">{copy.heroBody}</p>
                 <div className="hero-actions">
                   <a className="visit-button hero-call-button alfa-gold-button" href={contact.phone}><Phone size={17} aria-hidden="true" /><span>CHIAMA</span></a>
-                  <a className="visit-button hero-works-button alfa-gold-button" href="/lavori/"><span>Vedi lavori</span><ArrowRight size={17} aria-hidden="true" /></a>
+                  <a className="visit-button hero-works-button alfa-gold-button" href="#lavori-recenti"><span>Vedi lavori</span><ArrowRight size={17} aria-hidden="true" /></a>
                 </div>
                 <p className="hero-contact-note">{copy.heroContact}</p>
               </div>
             </div>
           </div>
         </section>
+
+        <RecentWorks />
 
         <section id="una-casa" data-nav-section="home" className="introduction page-width section-space" aria-labelledby="intro-title">
           <div className="intro-reading">
@@ -159,8 +189,8 @@ export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
                 <h2 id="intro-title" className="section-title"><WipeLine>{copy.introTitle}</WipeLine></h2>
               </div>
               <div className="section-copy" data-fade>
-                <p>{copy.introOne}</p>
-                <p>{copy.introTwo}</p>
+                <p className="intro-desktop-paragraph">{copy.introOne}</p>
+                <p className="intro-desktop-paragraph">{copy.introTwo}</p>
                 <p>Fornire <strong>lavori di qualità senza contestazioni</strong> {copy.introThree}</p>
               </div>
             </div>
@@ -187,7 +217,7 @@ export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
       </main>}
 
       <footer className="site-footer"><div className="page-width footer-inner"><a href={homeHref} aria-label="Alfa Restauri Firenze — HOME"><img src="/assets/slots/brand.logo.png" width="140" height="70" alt="Alfa Restauri Firenze" /></a><span>{copy.service}</span><a className="footer-top sheen-cta sheen-icon-only" href={homeHref} aria-label="Torna a HOME"><ArrowUpRight size={24} aria-hidden="true" /></a></div></footer>
-      <a className="whatsapp-float sheen-cta" href={contact.whatsapp} target="_blank" rel="noreferrer" aria-label="Richiedi Sopralluogo tramite WhatsApp"><FaWhatsapp size={28} aria-hidden="true" /><span>Richiedi<br />Sopralluogo</span></a>
+      <a className="whatsapp-float alfa-gold-button" href={contact.whatsapp} target="_blank" rel="noreferrer" aria-label="Richiedi Sopralluogo tramite WhatsApp"><FaWhatsapp size={28} aria-hidden="true" /><span>Richiedi<br />Sopralluogo</span></a>
     </div>
   );
 }

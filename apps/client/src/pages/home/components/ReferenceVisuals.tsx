@@ -79,12 +79,12 @@ export function ReferenceWorkCollage() {
 }
 
 export function ReferenceTeamSlideshow() {
-  const [active, setActive] = useState(0);
+  const [{ active, previous }, setSlide] = useState<{ active: number; previous: number | null }>({ active: 0, previous: null });
   useEffect(() => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) return;
     const interval = window.setInterval(() => {
-      if (!document.hidden) setActive(n => (n + 1) % photographs.length);
+      if (!document.hidden) setSlide(({ active }) => ({ active: (active + 1) % photographs.length, previous: active }));
     }, 4500);
     return () => clearInterval(interval);
   }, []);
@@ -92,7 +92,7 @@ export function ReferenceTeamSlideshow() {
     <div className="reference-team-frame">
       <div className="reference-team-slides" aria-label="Foto della squadra al lavoro">
         {photographs.map((item, index) => (
-          <img key={item.image} className={index === active ? 'is-on' : undefined} src={root + item.image} alt={item.alt} aria-hidden={index !== active} width={item.width} height={item.height} loading="eager" />
+          <img key={item.image} className={index === active ? 'is-on' : index === previous ? 'is-behind' : undefined} src={root + item.image} alt={item.alt} aria-hidden={index !== active} width={item.width} height={item.height} loading="eager" />
         ))}
       </div>
     </div>

@@ -141,7 +141,7 @@ function GalleryFilters() {
     <button className="gallery-chip" type="button" aria-pressed={active} onClick={onClick} key={key}>{label} <small>{count}</small></button>;
 
   return (
-    <section className="gallery-full section-space" aria-label="Filtri della galleria">
+    <section id="galleria" className="gallery-full section-space" aria-label="Filtri della galleria">
       <div className="page-width">
         <div className="gallery-filters">
           <div className="gallery-filter-row"><span>Stato</span>
