@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, ArrowUpRight, Menu, Phone, X } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { ServiceOverview, ServicesContent } from './components/ImportedContent';
+import { ReferenceTeamSlideshow } from './components/ReferenceVisuals';
 import { copy, contact } from './copy';
 import './homepage.css';
 import './payne-inspired.css';
@@ -151,15 +152,20 @@ export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
         </section>
 
         <section id="una-casa" data-nav-section="home" className="introduction page-width section-space" aria-labelledby="intro-title">
-          <div className="intro-reading" data-reveal>
-            <div className="intro-head">
-              <p className="section-eyebrow">{copy.introLabel}</p>
-              <h2 id="intro-title" className="section-title"><WipeLine>{copy.introTitle}</WipeLine></h2>
+          <div className="intro-reading">
+            <div className="intro-text-column" data-reveal>
+              <div className="intro-head">
+                <p className="section-eyebrow">{copy.introLabel}</p>
+                <h2 id="intro-title" className="section-title"><WipeLine>{copy.introTitle}</WipeLine></h2>
+              </div>
+              <div className="section-copy" data-fade>
+                <p>{copy.introOne}</p>
+                <p>{copy.introTwo}</p>
+                <p>Fornire <strong>lavori di qualità senza contestazioni</strong> {copy.introThree}</p>
+              </div>
             </div>
-            <div className="section-copy" data-fade>
-              <p>{copy.introOne}</p>
-              <p>{copy.introTwo}</p>
-              <p>Fornire <strong>lavori di qualità senza contestazioni</strong> {copy.introThree}</p>
+            <div className="intro-team-photo photo-frame" data-reveal data-scroll-photo>
+              <ReferenceTeamSlideshow />
             </div>
           </div>
           <section className="advantages-section" aria-label="I nostri punti di forza">
