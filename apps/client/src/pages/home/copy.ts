@@ -9,7 +9,7 @@ export const copy = {
   visit: 'Richiedi un sopralluogo',
   quote: 'Richiedi un preventivo',
   introLabel: "Edilizia a regola d'arte. Professionisti dal 1997.",
-  introTitle: "Un servizio a 360° è la norma. Arrivare a 370° è la nostra missione per ogni progetto che curiamo.",
+  introTitle: "360° è lo standard. Arrivare a 370° è il nostro impegno, in ogni progetto.",
   introOne: 'Ristrutturare casa significa dedicare tempo e denaro al luogo in cui vuoi stare bene ogni giorno.',
   introTwo: "È quindi importante affidarsi a professionisti con idee chiare, che comprendano la tua idea di casa e abbiano le conoscenze specifiche per trasformarla in spazi ben rifiniti e funzionali, con una chiara visione circa i costi.",
   introThree: "è da sempre lo spirito che guida Alfa Restauri. Da oltre 20 anni mettiamo al servizio del cliente la nostra professionalità, in ristrutturazioni, impiantistica, finiture e arredo di immobili di ogni genere.",
