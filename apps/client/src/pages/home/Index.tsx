@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowRight, ArrowUpRight, Mail, Menu, Phone, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, Mail, Menu, Phone, X } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { GalleryContent, ServiceOverview, ServicesContent } from './components/ImportedContent';
 import { ReferenceTeamSlideshow } from './components/ReferenceVisuals';
@@ -61,6 +61,7 @@ function RecentWorks() {
 
 export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [expandedAdvantage, setExpandedAdvantage] = useState<number | null>(null);
   const [activeSection, setActiveSection] = useState<string>(blankPage ?? 'home');
   const site = useRef<HTMLDivElement>(null);
   const progress = useRef<HTMLDivElement>(null);
@@ -200,11 +201,21 @@ export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
           </div>
           <section className="advantages-section" aria-label="I nostri punti di forza">
             <div className="advantages-list">
-              {copy.advantageItems.map(item => (
-                <article className="advantage-item" key={item.title} data-reveal>
-                  <h3>{item.title}</h3><div data-fade><p>{item.body}</p></div>
-                </article>
-              ))}
+              {copy.advantageItems.map((item, index) => {
+                const expanded = expandedAdvantage === index;
+                const panelId = `advantage-description-${index + 1}`;
+                return (
+                  <article className="advantage-item" key={item.title} data-reveal data-expanded={expanded}>
+                    <h3>
+                      <span className="advantage-desktop-title">{item.title}</span>
+                      <button type="button" className="advantage-toggle" aria-expanded={expanded} aria-controls={panelId} onClick={() => setExpandedAdvantage(expanded ? null : index)}>
+                        <span>{item.title}</span><ChevronDown size={20} aria-hidden="true" />
+                      </button>
+                    </h3>
+                    <div data-fade><div id={panelId} className="advantage-body"><div className="advantage-body-clip"><p>{item.body}</p></div></div></div>
+                  </article>
+                );
+              })}
             </div>
           </section>
         </section>
