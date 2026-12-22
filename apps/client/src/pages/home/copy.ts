@@ -6,7 +6,7 @@ export const copy = {
   heroSubtitle: "Al resto pensiamo noi.",
   heroBody: "Dal progetto alla consegna, ci occupiamo di ogni dettaglio.",
   heroBodyCTA: "Per ricevere un preventivo, contattaci per un sopralluogo.",
-  heroContact: "Conoscere l'ambiente permette a noi di valutare correttamente l'impatto economico di un lavoro.",
+  heroContact: "Conoscere l'ambiente ci permette di capire quali interventi servono e di stimare il costo dei lavori con maggiore precisione.",
   visit: 'Richiedi un sopralluogo',
   quote: 'Richiedi un preventivo',
   introLabel: "Edilizia a regola d'arte. Professionisti dal 1997.",
