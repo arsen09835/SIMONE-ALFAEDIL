@@ -84,6 +84,10 @@
   border-color: var(--alfa-gold);
   filter: brightness(.94);
 }
+.alfa-site .alfa-gold-button,
+.alfa-site .alfa-gold-button:is(:hover,:active,:focus-visible) {
+  color: #fff;
+}
 /* The two portfolio links keep the existing button geometry, but use outlines
    suited to their dark and light backgrounds. */
 .alfa-site .hero-works-button.alfa-gold-button {
@@ -502,7 +506,7 @@
 .alfa-site.gallery-page .project-heading { margin-bottom: clamp(26px,4vw,48px); }
 .alfa-site.gallery-page .project-meta .service-big-number, .alfa-site.gallery-page .project-meta .section-eyebrow { color: var(--alfa-gold); }
 .alfa-site.gallery-page .gallery-chip { border-radius: 0; font-size: 13px; }
-.alfa-site.gallery-page .gallery-chip[aria-pressed="true"] { border-color: var(--alfa-gold); background: var(--alfa-gold); color: var(--alfa-black); }
+.alfa-site.gallery-page .gallery-chip[aria-pressed="true"] { border-color: var(--alfa-gold); background: var(--alfa-gold); color: #fff; }
 .alfa-site.gallery-page .gallery-chip:hover { border-color: var(--alfa-gold); }
 .alfa-site.gallery-page .gallery-tag { border-radius: 0; background: rgba(28,26,23,.82); }
 .alfa-site.gallery-page .project-thumbnails button[aria-pressed="true"] { border-color: var(--alfa-gold); }
