@@ -389,6 +389,13 @@
   }
   .alfa-site .hero-copy { padding-bottom: max(115px, 10vw); }
 }
+@media (max-width: 800px) {
+  .alfa-site .hero.page-width::after {
+    content: ''; pointer-events: none; position: absolute; z-index: 4;
+    inset: auto 0 -1px; height: clamp(54px,19vw,72px);
+    background: var(--paper); clip-path: polygon(0 55%,27% 100%,100% 0,100% 100%,0 100%);
+  }
+}
 
 /* Gold squares replace the rules in the requested labels and benefit titles. */
 .alfa-site .hero-eyebrow,
