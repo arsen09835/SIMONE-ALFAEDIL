@@ -56,6 +56,7 @@ export function ServicesContent() {
 type Photo = { src: string; thumb: string; ambiente: string; stato: string; titolo: string; w: number; h: number };
 const photoName = (f: Photo) => `${f.titolo} · ${environments[f.ambiente]}, ${states[f.stato].toLowerCase()}`;
 const projectPhotos = Array.from({ length: 7 }, (_, i) => {
+  if (i === 0) return { src: '/assets/progetti/cascina/01-corrected.webp', thumb: '/assets/progetti/cascina/thumb/01-corrected.webp', before: false };
   const num = String(i + 1).padStart(2, '0');
   return { src: `/assets/progetti/cascina/${num}.jpg`, thumb: `/assets/progetti/cascina/thumb/${num}.jpg`, before: i >= 5 };
 });

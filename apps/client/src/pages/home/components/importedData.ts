@@ -159,29 +159,11 @@ export const galleryPhotos = [
     "h": 1161
   },
   {
-    "src": "/assets/foto/bagno/finito/bagno-vasca-pietra-quadrato.jpg",
-    "thumb": "/assets/thumb/bagno/finito/bagno-vasca-pietra-quadrato.jpg",
-    "ambiente": "bagno",
-    "stato": "finito",
-    "titolo": "Bagno vasca pietra quadrato",
-    "w": 960,
-    "h": 960
-  },
-  {
     "src": "/assets/foto/bagno/finito/doccia-effetto-marmo.jpg",
     "thumb": "/assets/thumb/bagno/finito/doccia-effetto-marmo.jpg",
     "ambiente": "bagno",
     "stato": "finito",
     "titolo": "Doccia effetto marmo",
-    "w": 1200,
-    "h": 1600
-  },
-  {
-    "src": "/assets/foto/bagno/finito/doccia-gres-pietra-nicchia-2.jpg",
-    "thumb": "/assets/thumb/bagno/finito/doccia-gres-pietra-nicchia-2.jpg",
-    "ambiente": "bagno",
-    "stato": "finito",
-    "titolo": "Doccia gres pietra nicchia",
     "w": 1200,
     "h": 1600
   },
@@ -195,29 +177,11 @@ export const galleryPhotos = [
     "h": 1600
   },
   {
-    "src": "/assets/foto/bagno/finito/doccia-mosaico-geometrico.jpg",
-    "thumb": "/assets/thumb/bagno/finito/doccia-mosaico-geometrico.jpg",
-    "ambiente": "bagno",
-    "stato": "finito",
-    "titolo": "Doccia mosaico geometrico",
-    "w": 1200,
-    "h": 1600
-  },
-  {
     "src": "/assets/foto/bagno/finito/doccia-nicchia-dettaglio.jpg",
     "thumb": "/assets/thumb/bagno/finito/doccia-nicchia-dettaglio.jpg",
     "ambiente": "bagno",
     "stato": "finito",
     "titolo": "Doccia nicchia dettaglio",
-    "w": 1600,
-    "h": 1200
-  },
-  {
-    "src": "/assets/foto/bagno/finito/doccia-retro-piastrelle-decorate.jpg",
-    "thumb": "/assets/thumb/bagno/finito/doccia-retro-piastrelle-decorate.jpg",
-    "ambiente": "bagno",
-    "stato": "finito",
-    "titolo": "Doccia retro piastrelle decorate",
     "w": 1600,
     "h": 1200
   },
@@ -240,15 +204,6 @@ export const galleryPhotos = [
     "h": 1200
   },
   {
-    "src": "/assets/foto/bagno/finito/mobile-legno-specchio-led.jpg",
-    "thumb": "/assets/thumb/bagno/finito/mobile-legno-specchio-led.jpg",
-    "ambiente": "bagno",
-    "stato": "finito",
-    "titolo": "Mobile legno specchio led",
-    "w": 1600,
-    "h": 1200
-  },
-  {
     "src": "/assets/foto/bagno/finito/rivestimento-verde-cannettato.jpg",
     "thumb": "/assets/thumb/bagno/finito/rivestimento-verde-cannettato.jpg",
     "ambiente": "bagno",
@@ -267,15 +222,6 @@ export const galleryPhotos = [
     "h": 1200
   },
   {
-    "src": "/assets/foto/bagno/finito/sanitari-sospesi-mobile-legno.jpg",
-    "thumb": "/assets/thumb/bagno/finito/sanitari-sospesi-mobile-legno.jpg",
-    "ambiente": "bagno",
-    "stato": "finito",
-    "titolo": "Sanitari sospesi mobile legno",
-    "w": 1600,
-    "h": 1200
-  },
-  {
     "src": "/assets/foto/bagno/finito/soffione-parete-verde.jpg",
     "thumb": "/assets/thumb/bagno/finito/soffione-parete-verde.jpg",
     "ambiente": "bagno",
@@ -285,13 +231,31 @@ export const galleryPhotos = [
     "h": 1200
   },
   {
-    "src": "/assets/foto/bagno/finito/vasca-idromassaggio-piastrelle-bianche.jpg",
-    "thumb": "/assets/thumb/bagno/finito/vasca-idromassaggio-piastrelle-bianche.jpg",
+    "src": "/assets/slots/services.bagno-lavabo-ovale.webp",
+    "thumb": "/assets/slots/services.bagno-lavabo-ovale.webp",
     "ambiente": "bagno",
     "stato": "finito",
-    "titolo": "Vasca idromassaggio piastrelle bianche",
-    "w": 1200,
-    "h": 1600
+    "titolo": "Lavabo ovale e doccia in vetro",
+    "w": 414,
+    "h": 414
+  },
+  {
+    "src": "/assets/slots/services.bagno-vasca-decorata.webp",
+    "thumb": "/assets/slots/services.bagno-vasca-decorata.webp",
+    "ambiente": "bagno",
+    "stato": "finito",
+    "titolo": "Vasca con rivestimento a foglie blu",
+    "w": 414,
+    "h": 414
+  },
+  {
+    "src": "/assets/slots/services.bagno-vasca-freestanding.webp",
+    "thumb": "/assets/slots/services.bagno-vasca-freestanding.webp",
+    "ambiente": "bagno",
+    "stato": "finito",
+    "titolo": "Vasca freestanding e lavabo ovale",
+    "w": 414,
+    "h": 414
   },
   {
     "src": "/assets/foto/bagno/cantiere/bagno-demolizione-pavimento.jpg",
@@ -339,47 +303,11 @@ export const galleryPhotos = [
     "h": 1200
   },
   {
-    "src": "/assets/foto/soggiorno/finito/camino-libreria-cartongesso.jpg",
-    "thumb": "/assets/thumb/soggiorno/finito/camino-libreria-cartongesso.jpg",
-    "ambiente": "soggiorno",
-    "stato": "finito",
-    "titolo": "Camino libreria cartongesso",
-    "w": 1600,
-    "h": 1200
-  },
-  {
     "src": "/assets/foto/soggiorno/finito/soggiorno-bancone-bar.jpg",
     "thumb": "/assets/thumb/soggiorno/finito/soggiorno-bancone-bar.jpg",
     "ambiente": "soggiorno",
     "stato": "finito",
     "titolo": "Soggiorno bancone bar",
-    "w": 1600,
-    "h": 1200
-  },
-  {
-    "src": "/assets/foto/soggiorno/finito/soggiorno-bancone-sera-01.webp",
-    "thumb": "/assets/thumb/soggiorno/finito/soggiorno-bancone-sera-01.jpg",
-    "ambiente": "soggiorno",
-    "stato": "finito",
-    "titolo": "Soggiorno bancone sera",
-    "w": 1449,
-    "h": 1086
-  },
-  {
-    "src": "/assets/foto/soggiorno/finito/soggiorno-bancone-sera-02.png",
-    "thumb": "/assets/thumb/soggiorno/finito/soggiorno-bancone-sera-02.jpg",
-    "ambiente": "soggiorno",
-    "stato": "finito",
-    "titolo": "Soggiorno bancone sera",
-    "w": 674,
-    "h": 636
-  },
-  {
-    "src": "/assets/foto/soggiorno/finito/soggiorno-camino-elettrico-tv.jpg",
-    "thumb": "/assets/thumb/soggiorno/finito/soggiorno-camino-elettrico-tv.jpg",
-    "ambiente": "soggiorno",
-    "stato": "finito",
-    "titolo": "Soggiorno camino elettrico tv",
     "w": 1600,
     "h": 1200
   },
@@ -400,6 +328,24 @@ export const galleryPhotos = [
     "titolo": "Camino in costruzione",
     "w": 1600,
     "h": 1200
+  },
+  {
+    "src": "/assets/slots/services.interni-cucina-toscana.webp",
+    "thumb": "/assets/thumb/cucina/finito/cucina-isola-mattoni-travi.webp",
+    "ambiente": "cucina",
+    "stato": "finito",
+    "titolo": "Cucina con isola, mattoni e travi a vista",
+    "w": 1536,
+    "h": 1024
+  },
+  {
+    "src": "/assets/slots/services.interni-cucina-contemporanea.webp",
+    "thumb": "/assets/thumb/cucina/finito/cucina-contemporanea.webp",
+    "ambiente": "cucina",
+    "stato": "finito",
+    "titolo": "Cucina contemporanea con pavimento effetto legno",
+    "w": 1086,
+    "h": 1448
   },
   {
     "src": "/assets/foto/cucina/prima/cucina-prima.jpg",
@@ -429,24 +375,6 @@ export const galleryPhotos = [
     "h": 1200
   },
   {
-    "src": "/assets/foto/stanze-e-corridoi/finito/controsoffitto-luce-led.jpg",
-    "thumb": "/assets/thumb/stanze-e-corridoi/finito/controsoffitto-luce-led.jpg",
-    "ambiente": "stanze-e-corridoi",
-    "stato": "finito",
-    "titolo": "Controsoffitto luce led",
-    "w": 1200,
-    "h": 1600
-  },
-  {
-    "src": "/assets/foto/stanze-e-corridoi/finito/nicchie-cartongesso.jpg",
-    "thumb": "/assets/thumb/stanze-e-corridoi/finito/nicchie-cartongesso.jpg",
-    "ambiente": "stanze-e-corridoi",
-    "stato": "finito",
-    "titolo": "Nicchie cartongesso",
-    "w": 1200,
-    "h": 1600
-  },
-  {
     "src": "/assets/foto/stanze-e-corridoi/finito/parete-bianca-parquet.jpg",
     "thumb": "/assets/thumb/stanze-e-corridoi/finito/parete-bianca-parquet.jpg",
     "ambiente": "stanze-e-corridoi",
@@ -461,33 +389,6 @@ export const galleryPhotos = [
     "ambiente": "stanze-e-corridoi",
     "stato": "finito",
     "titolo": "Parete ottanio porta legno",
-    "w": 1600,
-    "h": 1200
-  },
-  {
-    "src": "/assets/foto/stanze-e-corridoi/finito/placca-interruttori.jpg",
-    "thumb": "/assets/thumb/stanze-e-corridoi/finito/placca-interruttori.jpg",
-    "ambiente": "stanze-e-corridoi",
-    "stato": "finito",
-    "titolo": "Placca interruttori",
-    "w": 1200,
-    "h": 1600
-  },
-  {
-    "src": "/assets/foto/stanze-e-corridoi/finito/stanza-parquet-pilastro.jpg",
-    "thumb": "/assets/thumb/stanze-e-corridoi/finito/stanza-parquet-pilastro.jpg",
-    "ambiente": "stanze-e-corridoi",
-    "stato": "finito",
-    "titolo": "Stanza parquet pilastro",
-    "w": 1600,
-    "h": 1200
-  },
-  {
-    "src": "/assets/foto/stanze-e-corridoi/finito/termosifone-ghisa-gres.jpg",
-    "thumb": "/assets/thumb/stanze-e-corridoi/finito/termosifone-ghisa-gres.jpg",
-    "ambiente": "stanze-e-corridoi",
-    "stato": "finito",
-    "titolo": "Termosifone ghisa gres",
     "w": 1600,
     "h": 1200
   },
@@ -654,15 +555,6 @@ export const galleryPhotos = [
     "h": 1200
   },
   {
-    "src": "/assets/foto/scale/finito/scala-ferro-gradini.jpg",
-    "thumb": "/assets/thumb/scale/finito/scala-ferro-gradini.jpg",
-    "ambiente": "scale",
-    "stato": "finito",
-    "titolo": "Scala ferro gradini",
-    "w": 1600,
-    "h": 1200
-  },
-  {
     "src": "/assets/foto/scale/finito/scala-ferro-parapetto-vetro.jpg",
     "thumb": "/assets/thumb/scale/finito/scala-ferro-parapetto-vetro.jpg",
     "ambiente": "scale",
@@ -681,40 +573,13 @@ export const galleryPhotos = [
     "h": 1200
   },
   {
-    "src": "/assets/foto/scale/finito/scala-libreria-ferro.jpg",
-    "thumb": "/assets/thumb/scale/finito/scala-libreria-ferro.jpg",
+    "src": "/assets/slots/services.interni-scala-sospesa.webp",
+    "thumb": "/assets/thumb/scale/finito/scala-sospesa-ferro.webp",
     "ambiente": "scale",
     "stato": "finito",
-    "titolo": "Scala libreria ferro",
-    "w": 1200,
-    "h": 1600
-  },
-  {
-    "src": "/assets/foto/scale/finito/scala-sbalzo-dettaglio.jpg",
-    "thumb": "/assets/thumb/scale/finito/scala-sbalzo-dettaglio.jpg",
-    "ambiente": "scale",
-    "stato": "finito",
-    "titolo": "Scala sbalzo dettaglio",
-    "w": 1600,
-    "h": 1200
-  },
-  {
-    "src": "/assets/foto/scale/finito/scala-sbalzo-ringhiera-tondini.jpg",
-    "thumb": "/assets/thumb/scale/finito/scala-sbalzo-ringhiera-tondini.jpg",
-    "ambiente": "scale",
-    "stato": "finito",
-    "titolo": "Scala sbalzo ringhiera tondini",
-    "w": 1600,
-    "h": 1200
-  },
-  {
-    "src": "/assets/foto/scale/finito/scala-vetro-cactus.jpg",
-    "thumb": "/assets/thumb/scale/finito/scala-vetro-cactus.jpg",
-    "ambiente": "scale",
-    "stato": "finito",
-    "titolo": "Scala vetro cactus",
-    "w": 1600,
-    "h": 1200
+    "titolo": "Scala sospesa in ferro con parapetto a elementi verticali",
+    "w": 1448,
+    "h": 1086
   },
   {
     "src": "/assets/foto/scale/cantiere/scala-ferro-in-posa.jpg",

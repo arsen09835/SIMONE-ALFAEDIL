@@ -58,7 +58,7 @@ describe('Alfa Restauri interactive features', () => {
     photos.forEach((button, index) => {
       fireEvent.click(button);
       expect(button.getAttribute('aria-pressed')).toBe('true');
-      expect(frame.querySelector('.project-main-img')!.getAttribute('src')).toContain(`0${index + 1}.jpg`);
+      expect(frame.querySelector('.project-main-img')!.getAttribute('src')).toContain(index === 0 ? '01-corrected.webp' : `0${index + 1}.jpg`);
     });
     fireEvent.click(next);
     expect(range().value).toBe('50');
