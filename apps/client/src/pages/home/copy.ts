@@ -1,7 +1,7 @@
 // Locked source: the user's supplied Italian copy. Do not edit wording.
 export const copy = {
   service: 'Ristrutturazioni chiavi in mano a Firenze',
-  call: 'Chiama',
+  call: 'CHIAMACI',
   heroTitle: "Immagina la tua casa ideale.",
   heroSubtitle: "Al resto pensiamo noi.",
   heroBody: "Dal progetto alla consegna, ci occupiamo di ogni dettaglio.",

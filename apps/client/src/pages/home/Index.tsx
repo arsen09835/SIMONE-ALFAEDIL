@@ -24,7 +24,7 @@ function FinalCTA() {
                 <h3>{copy.finalIntro}</h3><h3>{copy.finalPrompt}</h3>
               </div>
               <div className="contact-actions">
-                <a className="visit-button alfa-gold-button" href={contact.phone}><Phone size={18} aria-hidden="true" /><span>Chiama</span></a>
+                <a className="visit-button alfa-gold-button" href={contact.phone}><Phone size={18} aria-hidden="true" /><span>{copy.call}</span></a>
                 <a className="visit-button alfa-gold-button" href={contact.whatsapp} target="_blank" rel="noreferrer"><FaWhatsapp size={22} aria-hidden="true" /><span>Scrivi su WhatsApp</span></a>
               </div>
               <p className="contact-email">preferisci tramite email? Scrivici a <a href={contact.gmail} target="_blank" rel="noreferrer">alfaedilfirenze@alfaedil.it</a></p>
@@ -46,7 +46,7 @@ function RecentWorks() {
       <div className="page-width">
         <div className="recent-works-heading" data-reveal>
           <h2 id="recent-works-title" className="section-title"><WipeLine>Lavori recenti</WipeLine></h2>
-          <a className="visit-button alfa-gold-button" href="/lavori/">Vedi la galleria lavori <ArrowRight size={17} aria-hidden="true" /></a>
+          <a className="visit-button alfa-gold-button recent-works-button" href="/lavori/">Vedi la galleria lavori <ArrowRight size={17} aria-hidden="true" /></a>
         </div>
         <div className="recent-works-grid">
           {recentWorks.map(work => <a key={work.href} className="recent-work-card" href={work.href}>
@@ -154,7 +154,7 @@ export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
         <section id="home" className="hero page-width" data-nav-section="home" aria-labelledby="hero-title">
           <div className="hero-visual">
             <div className="hero-photo photo-frame">
-              <img src="/assets/slots/home.hero-tuscan-loft.webp" alt="Soggiorno ristrutturato con mattoni a vista, travi in legno, scala e pouf blu" width="1024" height="1536" fetchPriority="high" />
+              <img src="/assets/slots/home.hero-cascina-right.webp" alt="Soggiorno ristrutturato con mattoni a vista, soppalco e divani" width="864" height="932" fetchPriority="high" />
             </div>
           </div>
           <div className="hero-copy">
@@ -170,7 +170,7 @@ export default function Index({ blankPage }: { blankPage?: BlankPage } = {}) {
               <div className="hero-details">
                 <p className="hero-statement">{copy.heroBody}<strong className="hero-statement-cta">{copy.heroBodyCTA}</strong></p>
                 <div className="hero-actions">
-                  <a className="visit-button hero-call-button alfa-gold-button" href={contact.phone}><Phone size={17} aria-hidden="true" /><span>CHIAMA</span></a>
+                  <a className="visit-button hero-call-button alfa-gold-button" href={contact.phone}><Phone size={17} aria-hidden="true" /><span>{copy.call}</span></a>
                   <a className="visit-button hero-works-button alfa-gold-button" href="#lavori-recenti"><span>Vedi lavori</span><ArrowRight size={17} aria-hidden="true" /></a>
                 </div>
                 <p className="hero-contact-note">{copy.heroContact}</p>
