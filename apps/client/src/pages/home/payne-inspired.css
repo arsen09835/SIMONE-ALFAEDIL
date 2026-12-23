@@ -486,6 +486,9 @@
   letter-spacing: -.045em; font-size: clamp(36px,4vw,64px);
 }
 .alfa-site.gallery-page .dark-surface { background: var(--alfa-charcoal); }
+/* Keep the first project close to its heading, with the same section rhythm as Servizi. */
+.alfa-site.gallery-page .project-showcase { padding-top: clamp(54px,7vw,110px); }
+.alfa-site.gallery-page .project-heading { margin-bottom: clamp(26px,4vw,48px); }
 .alfa-site.gallery-page .project-meta .service-big-number, .alfa-site.gallery-page .project-meta .section-eyebrow { color: var(--alfa-gold); }
 .alfa-site.gallery-page .gallery-chip { border-radius: 0; font-size: 13px; }
 .alfa-site.gallery-page .gallery-chip[aria-pressed="true"] { border-color: var(--alfa-gold); background: var(--alfa-gold); color: var(--alfa-black); }

@@ -92,9 +92,8 @@ function ProjectShowcase() {
       <div className="page-width">
         <div className="project-heading" data-reveal>
           <h1 id="project-title" className="section-title"><Wipe>I nostri lavori</Wipe></h1>
-          <p data-fade>Ogni cantiere è seguito dalla stessa squadra, dalla demolizione all'ultima finitura. Ecco alcuni progetti che abbiamo curato dall'inizio alla consegna, a Firenze e dintorni.</p>
         </div>
-        <div className={`project-main photo-frame${comparison ? ' has-comparison' : ''}`} data-reveal onPointerDown={beginComparison} onPointerMove={moveComparison} onPointerUp={endComparison} onPointerCancel={endComparison} onLostPointerCapture={endComparison}>
+        <div className={`project-main photo-frame${comparison ? ' has-comparison' : ''}`} onPointerDown={beginComparison} onPointerMove={moveComparison} onPointerUp={endComparison} onPointerCancel={endComparison} onLostPointerCapture={endComparison}>
           <img key={projectPhotos[active].src} src={projectPhotos[active].src} alt={`Da cascina a casa su misura — foto ${active + 1}${projectPhotos[active].before ? ', prima dei lavori' : ''}`} className="project-main-img" draggable={false} />
           {comparison && <div className="project-comparison" style={{ clipPath: `inset(0 ${100 - compare}% 0 0)` }}><img src={comparison.src} alt="Prima dei lavori" draggable={false} /></div>}
           {comparison && <><div className="project-divider" style={{ left: `${compare}%` }} aria-hidden="true" /><input ref={range} className="project-range" type="range" min="0" max="100" value={compare} onChange={e => setCompare(Number(e.target.value))} aria-label="Confronta prima e dopo i lavori" /><span className="project-handle" style={{ left: `clamp(18px, ${compare}%, calc(100% - 18px))` }} aria-hidden="true">↔</span></>}

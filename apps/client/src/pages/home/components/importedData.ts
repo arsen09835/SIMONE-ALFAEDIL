@@ -45,22 +45,22 @@ export const serviceDetails = [
     ],
     "photos": [
       {
-        "src": "/assets/foto/bagno/finito/lavabo-specchio-led-parete-3d.jpg",
-        "alt": "Lavabo su piano in legno, specchio con luce LED e parete tridimensionale a onde",
-        "width": 1600,
-        "height": 1200
+        "src": "/assets/slots/services.bagno-lavabo-ovale.webp",
+        "alt": "Lavabo ovale bianco su mobile in legno e doccia in vetro",
+        "width": 414,
+        "height": 414
       },
       {
-        "src": "/assets/foto/bagno/finito/doccia-mosaico-geometrico.jpg",
-        "alt": "Doccia con mosaico geometrico multicolore",
-        "width": 1200,
-        "height": 1600
+        "src": "/assets/slots/services.bagno-vasca-decorata.webp",
+        "alt": "Vasca bianca con rivestimento decorato a foglie blu",
+        "width": 414,
+        "height": 414
       },
       {
-        "src": "/assets/foto/bagno/finito/vasca-idromassaggio-piastrelle-bianche.jpg",
-        "alt": "Vasca idromassaggio incassata con piastrelle diamantate bianche",
-        "width": 1200,
-        "height": 1600
+        "src": "/assets/slots/services.bagno-vasca-freestanding.webp",
+        "alt": "Bagno con vasca freestanding, lavabo ovale e rivestimento effetto pietra",
+        "width": 414,
+        "height": 414
       }
     ]
   },
@@ -74,22 +74,22 @@ export const serviceDetails = [
     ],
     "photos": [
       {
-        "src": "/assets/foto/soggiorno/finito/soggiorno-camino-elettrico-tv.jpg",
-        "alt": "Soggiorno con parete attrezzata, camino elettrico e pavimento effetto legno",
-        "width": 1600,
-        "height": 1200
+        "src": "/assets/slots/services.interni-cucina-toscana.webp",
+        "alt": "Cucina con isola, mattoni e travi a vista",
+        "width": 1536,
+        "height": 1024
       },
       {
-        "src": "/assets/foto/scale/finito/scala-ferro-parapetto-vetro.jpg",
-        "alt": "Scala in ferro con parapetto in vetro",
-        "width": 1200,
-        "height": 1600
+        "src": "/assets/slots/services.interni-scala-sospesa.webp",
+        "alt": "Scala sospesa in ferro con parapetto a elementi verticali",
+        "width": 1448,
+        "height": 1086
       },
       {
-        "src": "/assets/foto/stanze-e-corridoi/finito/controsoffitto-luce-led.jpg",
-        "alt": "Controsoffitto in cartongesso con luce LED indiretta",
-        "width": 1200,
-        "height": 1600
+        "src": "/assets/slots/services.interni-cucina-contemporanea.webp",
+        "alt": "Cucina contemporanea con pavimento effetto legno e mobili scuri",
+        "width": 1086,
+        "height": 1448
       }
     ]
   },
