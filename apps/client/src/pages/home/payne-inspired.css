@@ -40,7 +40,7 @@
   font-family: var(--alfa-body);
 }
 .alfa-site .site-header {
-  background: var(--alfa-charcoal);
+  background: #4F6358;
   color: #fff;
   border-bottom: 1px solid rgba(255,255,255,.14);
 }
@@ -94,7 +94,7 @@
 }
 .alfa-site .header-call svg:last-child { display: none; }
 .alfa-site .footer-top { padding: 0; width: 46px; height: 46px; }
-.alfa-site .site-footer { background: var(--alfa-black); }
+.alfa-site .site-footer { background: #4F6358; }
 .alfa-site .footer-inner img { filter: brightness(0) invert(1); }
 .alfa-site .footer-inner > span { color: var(--alfa-muted); letter-spacing: .12em; }
 
