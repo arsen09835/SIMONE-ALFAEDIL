@@ -22,10 +22,10 @@
 .alfa-site {
   --alfa-charcoal: #22201d;
   --alfa-black: #1c1a17;
-  --alfa-gold: #caaf02;
+  --alfa-gold: #ff5a1f;
   --alfa-stone: #eee9e7;
   --alfa-muted: #e1e1e1;
-  --alfa-gold-text: #756400;
+  --alfa-gold-text: var(--alfa-gold);
   --alfa-heading: Arial, "Helvetica Neue", Helvetica, sans-serif;
   --alfa-hero-title-size: clamp(39px,4.5vw,76px);
   --alfa-body: Montserrat, Arial, sans-serif;
@@ -40,7 +40,7 @@
   font-family: var(--alfa-body);
 }
 .alfa-site .site-header {
-  background: #4F6358;
+  background: #6e1423;
   color: #fff;
   border-bottom: 1px solid rgba(255,255,255,.14);
 }
@@ -94,7 +94,7 @@
 }
 .alfa-site .header-call svg:last-child { display: none; }
 .alfa-site .footer-top { padding: 0; width: 46px; height: 46px; }
-.alfa-site .site-footer { background: #4F6358; }
+.alfa-site .site-footer { background: #6e1423; }
 .alfa-site .footer-inner img { filter: brightness(0) invert(1); }
 .alfa-site .footer-inner > span { color: var(--alfa-muted); letter-spacing: .12em; }
 
