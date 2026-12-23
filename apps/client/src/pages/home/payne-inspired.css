@@ -380,6 +380,10 @@
 .alfa-site section, .alfa-site #lavori { scroll-margin-top: calc(var(--header-total) + 18px); }
 .alfa-site .hero.page-width { min-height: max(630px,calc(100svh - var(--header-total))); }
 @media (min-width: 801px) {
+  .alfa-site .hero-photo::before {
+    display: block;
+    background: linear-gradient(90deg, rgba(28,26,23,.09), rgba(28,26,23,.21));
+  }
   /* Deliberately asymmetric shallow V: the white page shows through at the
      bottom, with the low point left of centre to lead the eye downwards. */
   .alfa-site .hero.page-width::after {

@@ -74,22 +74,22 @@ export const serviceDetails = [
     ],
     "photos": [
       {
-        "src": "/assets/slots/services.interni-cucina-toscana.webp",
-        "alt": "Cucina con isola, mattoni e travi a vista",
-        "width": 1536,
-        "height": 1024
-      },
-      {
         "src": "/assets/slots/services.interni-scala-sospesa.webp",
         "alt": "Scala sospesa in ferro con parapetto a elementi verticali",
         "width": 1448,
         "height": 1086
       },
       {
-        "src": "/assets/slots/services.interni-cucina-contemporanea.webp",
-        "alt": "Cucina contemporanea con pavimento effetto legno e mobili scuri",
-        "width": 1086,
-        "height": 1448
+        "src": "/assets/slots/services.interni-cucina-toscana.webp",
+        "alt": "Cucina con isola, mattoni e travi a vista",
+        "width": 1536,
+        "height": 1024
+      },
+      {
+        "src": "/assets/slots/services.interni-riscaldamento-pavimento.webp",
+        "alt": "Collettore e tubazioni del riscaldamento a pavimento durante la posa",
+        "width": 1254,
+        "height": 1254
       }
     ]
   },
@@ -258,6 +258,51 @@ export const galleryPhotos = [
     "h": 414
   },
   {
+    "src": "/assets/foto/bagno/finito/bagno-vasca-piastrelle-esagonali.webp",
+    "thumb": "/assets/thumb/bagno/finito/bagno-vasca-piastrelle-esagonali.webp",
+    "ambiente": "bagno",
+    "stato": "finito",
+    "titolo": "Vasca con paravento in vetro e piastrelle esagonali",
+    "w": 1254,
+    "h": 1254
+  },
+  {
+    "src": "/assets/foto/bagno/finito/bagno-mosaico-bronzo.webp",
+    "thumb": "/assets/thumb/bagno/finito/bagno-mosaico-bronzo.webp",
+    "ambiente": "bagno",
+    "stato": "finito",
+    "titolo": "Bagno con sanitari sospesi e mosaico color bronzo",
+    "w": 1254,
+    "h": 1254
+  },
+  {
+    "src": "/assets/foto/bagno/finito/lavabo-appoggio-cementine.webp",
+    "thumb": "/assets/thumb/bagno/finito/lavabo-appoggio-cementine.webp",
+    "ambiente": "bagno",
+    "stato": "finito",
+    "titolo": "Lavabo d’appoggio su piano in legno con rivestimento in cementine",
+    "w": 1254,
+    "h": 1254
+  },
+  {
+    "src": "/assets/foto/bagno/finito/vasca-idromassaggio-rivestimento-grigio.webp",
+    "thumb": "/assets/thumb/bagno/finito/vasca-idromassaggio-rivestimento-grigio.webp",
+    "ambiente": "bagno",
+    "stato": "finito",
+    "titolo": "Vasca idromassaggio con rivestimento grigio",
+    "w": 1254,
+    "h": 1254
+  },
+  {
+    "src": "/assets/foto/bagno/finito/bagno-doccia-rivestimento-scuro.webp",
+    "thumb": "/assets/thumb/bagno/finito/bagno-doccia-rivestimento-scuro.webp",
+    "ambiente": "bagno",
+    "stato": "finito",
+    "titolo": "Bagno con doccia in vetro e rivestimento scuro",
+    "w": 1254,
+    "h": 1254
+  },
+  {
     "src": "/assets/foto/bagno/cantiere/bagno-demolizione-pavimento.jpg",
     "thumb": "/assets/thumb/bagno/cantiere/bagno-demolizione-pavimento.jpg",
     "ambiente": "bagno",
@@ -312,6 +357,24 @@ export const galleryPhotos = [
     "h": 1200
   },
   {
+    "src": "/assets/foto/soggiorno/finito/soggiorno-parquet-divani-chiari.webp",
+    "thumb": "/assets/thumb/soggiorno/finito/soggiorno-parquet-divani-chiari.webp",
+    "ambiente": "soggiorno",
+    "stato": "finito",
+    "titolo": "Soggiorno con parquet, divani chiari e finestra",
+    "w": 1254,
+    "h": 1254
+  },
+  {
+    "src": "/assets/foto/soggiorno/finito/soggiorno-divano-grigio.webp",
+    "thumb": "/assets/thumb/soggiorno/finito/soggiorno-divano-grigio.webp",
+    "ambiente": "soggiorno",
+    "stato": "finito",
+    "titolo": "Soggiorno con divano grigio e orologio a parete",
+    "w": 1254,
+    "h": 1254
+  },
+  {
     "src": "/assets/foto/soggiorno/cantiere/camino-in-costruzione-2.jpg",
     "thumb": "/assets/thumb/soggiorno/cantiere/camino-in-costruzione-2.jpg",
     "ambiente": "soggiorno",
@@ -348,6 +411,15 @@ export const galleryPhotos = [
     "h": 1448
   },
   {
+    "src": "/assets/foto/cucina/finito/cucina-scura-cementine.webp",
+    "thumb": "/assets/thumb/cucina/finito/cucina-scura-cementine.webp",
+    "ambiente": "cucina",
+    "stato": "finito",
+    "titolo": "Cucina ad angolo con mobili scuri e pavimento in cementine",
+    "w": 1254,
+    "h": 1254
+  },
+  {
     "src": "/assets/foto/cucina/prima/cucina-prima.jpg",
     "thumb": "/assets/thumb/cucina/prima/cucina-prima.jpg",
     "ambiente": "cucina",
@@ -364,6 +436,15 @@ export const galleryPhotos = [
     "titolo": "Camera parquet finestra",
     "w": 1600,
     "h": 1200
+  },
+  {
+    "src": "/assets/foto/camera/finito/camera-fiorentina-travi-mattoni.webp",
+    "thumb": "/assets/thumb/camera/finito/camera-fiorentina-travi-mattoni.webp",
+    "ambiente": "camera",
+    "stato": "finito",
+    "titolo": "Camera con travi in legno e mattoni a vista",
+    "w": 1254,
+    "h": 1254
   },
   {
     "src": "/assets/foto/camera/cantiere/demolizione-camera.jpg",
@@ -391,6 +472,24 @@ export const galleryPhotos = [
     "titolo": "Parete ottanio porta legno",
     "w": 1600,
     "h": 1200
+  },
+  {
+    "src": "/assets/foto/stanze-e-corridoi/finito/corridoio-parquet-porte-bianche.webp",
+    "thumb": "/assets/thumb/stanze-e-corridoi/finito/corridoio-parquet-porte-bianche.webp",
+    "ambiente": "stanze-e-corridoi",
+    "stato": "finito",
+    "titolo": "Corridoio con parquet e porte bianche",
+    "w": 1254,
+    "h": 1254
+  },
+  {
+    "src": "/assets/foto/stanze-e-corridoi/finito/disimpegno-porte-legno-scuro.webp",
+    "thumb": "/assets/thumb/stanze-e-corridoi/finito/disimpegno-porte-legno-scuro.webp",
+    "ambiente": "stanze-e-corridoi",
+    "stato": "finito",
+    "titolo": "Disimpegno con porte in legno scuro",
+    "w": 1254,
+    "h": 1254
   },
   {
     "src": "/assets/foto/stanze-e-corridoi/cantiere/corridoio-mattoni.jpg",
@@ -580,6 +679,15 @@ export const galleryPhotos = [
     "titolo": "Scala sospesa in ferro con parapetto a elementi verticali",
     "w": 1448,
     "h": 1086
+  },
+  {
+    "src": "/assets/foto/scale/finito/scala-bianca-parapetto-scuro.webp",
+    "thumb": "/assets/thumb/scale/finito/scala-bianca-parapetto-scuro.webp",
+    "ambiente": "scale",
+    "stato": "finito",
+    "titolo": "Scala bianca con parapetto scuro",
+    "w": 1254,
+    "h": 1254
   },
   {
     "src": "/assets/foto/scale/cantiere/scala-ferro-in-posa.jpg",
