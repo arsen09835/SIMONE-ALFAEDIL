@@ -135,7 +135,7 @@
 .alfa-site .hero-worker-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 47% center; }
 .alfa-site .hero-worker-photo::after {
   content: ''; position: absolute; inset: 0;
-  background: linear-gradient(105deg, rgba(28,26,23,.909) 0%, rgba(28,26,23,.844) 47%, rgba(28,26,23,.688) 100%);
+  background: linear-gradient(105deg, rgba(43,25,15,.909) 0%, rgba(43,25,15,.844) 47%, rgba(43,25,15,.688) 100%);
 }
 .alfa-site .hero-content-inner { width: 100%; max-width: 760px; position: relative; }
 .alfa-site .hero-eyebrow,
@@ -291,7 +291,7 @@
     object-position: center bottom; transform: none;
   }
   .alfa-site .hero-photo::before {
-    display: block; background: linear-gradient(110deg,rgba(28,26,23,.88),rgba(28,26,23,.62) 70%,rgba(28,26,23,.60));
+    display: block; background: linear-gradient(110deg,rgba(43,25,15,.88),rgba(43,25,15,.62) 70%,rgba(43,25,15,.60));
   }
   .alfa-site .hero-copy { background: transparent; padding: 52px clamp(24px,6vw,64px) 76px; min-height: 0; }
   .alfa-site .hero-worker-photo { display: none; }
@@ -386,7 +386,7 @@
 @media (min-width: 801px) {
   .alfa-site .hero-photo::before {
     display: block;
-    background: linear-gradient(90deg, rgba(28,26,23,.09), rgba(28,26,23,.21));
+    background: linear-gradient(90deg, rgba(28,26,23,.22), rgba(28,26,23,.38));
   }
   /* Deliberately asymmetric shallow V: the white page shows through at the
      bottom, with the low point left of centre to lead the eye downwards. */
